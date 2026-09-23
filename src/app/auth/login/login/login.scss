@@ -1,0 +1,79 @@
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s ease-in-out;
+
+  h2 {
+    font-size: 2.5rem;
+    color: #050505;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    color: #444;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+  }
+
+  form {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #222;
+      font-size: 0.9rem;
+    }
+
+    input {
+      padding: 12px 15px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #e50914;
+        box-shadow: 0 0 10px rgba(229, 9, 20, 0.2);
+      }
+    }
+  }
+
+  .btn-primary {
+    margin-top: 10px;
+    background: linear-gradient(135deg, #e50914, #90040a);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

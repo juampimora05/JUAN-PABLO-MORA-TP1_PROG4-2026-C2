@@ -1,3 +1,24 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        // Al entrar a la web, carga los 3 botones
+        path: "",
+        loadComponent: () => import('./inicio/inicio').then(m => m.Inicio),
+        pathMatch: "full"
+    },
+    {
+        // Al entrar a /auth/... carga el login o el registro
+        path: "auth",
+        loadChildren: () => import("./auth/auth.routes")
+    },
+    {
+        // Dejamos lista la ruta para tu futura cartelera
+        path: "home",
+        loadComponent: () => import('./home/home/home').then(m => m.Home)
+    },
+    {
+        path: "**",
+        redirectTo: ""
+    }
+];

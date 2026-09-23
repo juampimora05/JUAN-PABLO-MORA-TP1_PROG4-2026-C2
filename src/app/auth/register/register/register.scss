@@ -1,0 +1,191 @@
+.register-card {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 10px 20px 20px;
+  position: relative;
+  animation: modalFadeIn 0.5s ease-out;
+
+  /* Barra de retroceso */
+  .btn-back {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      color: #e50914;
+      transform: translateX(-3px);
+    }
+  }
+
+  /* Encabezado */
+  .card-header {
+    text-align: center;
+    margin-bottom: 25px;
+
+    .badge-discount {
+      display: inline-block;
+      background: rgba(229, 9, 20, 0.12);
+      color: #e50914;
+      border: 1px solid rgba(229, 9, 20, 0.3);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: #111;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+  }
+
+  /* Estructura del Formulario */
+  .register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 52vh; /* Evita que desborde la pantalla del cine */
+    overflow-y: auto;
+    padding: 5px 12px 10px;
+
+    /* Scrollbar sutil e integrado */
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      &:hover {
+        background: rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+
+      @media (max-width: 600px) {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+      }
+
+      .input-wrapper {
+        position: relative;
+        width: 100%;
+
+        input,
+        select {
+          width: 100%;
+          padding: 11px 14px;
+          font-size: 0.95rem;
+          color: #222;
+          background-color: #f7f9fa;
+          border: 1.5px solid #dcdfe3;
+          border-radius: 6px;
+          outline: none;
+          box-sizing: border-box;
+          transition: all 0.25s ease;
+
+          &::placeholder {
+            color: #aaa;
+          }
+
+          &:focus {
+            background-color: #fff;
+            border-color: #e50914;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
+          }
+        }
+
+        select {
+          cursor: pointer;
+        }
+      }
+    }
+
+    /* Botón de acción principal */
+    .btn-submit {
+      margin-top: 10px;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #e50914, #a3070f);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.3);
+      transition: all 0.25s ease;
+
+      .arrow {
+        font-size: 1.2rem;
+        transition: transform 0.2s ease;
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, #f40612, #b80811);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(229, 9, 20, 0.45);
+
+        .arrow {
+          transform: translateX(4px);
+        }
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
