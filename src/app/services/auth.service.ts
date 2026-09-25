@@ -7,6 +7,12 @@ export class Auth {
 
     supabaseS = inject(Supabase);
 
+    constructor() {
+        this.supabaseS.Supabase.auth.getSession().then((data) => {
+            console.log(data)
+        })
+    }
+
     public async registrar(usuario: IUsuario){
         const respuesta = await this.supabaseS.Supabase.auth.signUp({
             email: usuario.email,
@@ -29,7 +35,13 @@ export class Auth {
 
     }
 
-    loguear(usuario: IUsuario){
+    async loguear(usuario: IUsuario){
+        const { data, error } = await this.supabaseS.Supabase.auth.signInWithPassword({
+            email: usuario.email,
+            password: usuario.password
+        })
+
+        console.log(data, error);
 
     }
 

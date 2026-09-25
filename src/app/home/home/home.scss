@@ -1,0 +1,231 @@
+
+/* Contenedor principal de la cartelera */
+.home-layout {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  background-color: #050505; /* Negro puro, elimina el grisáceo */
+  color: #fff;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    
+    &:hover {
+      background: rgba(229, 9, 20, 0.6);
+    }
+  }
+}
+
+/* Barra superior fija */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #050505; /* Mismo tono que el fondo para que se funda bien */
+  border-bottom: 1px solid #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .brand h1 {
+    margin: 0;
+    color: #e50914;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .search-container {
+    position: relative;
+    width: 250px;
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 15px 8px 35px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      outline: none;
+
+      &:focus {
+        border-color: #e50914;
+      }
+    }
+  }
+}
+
+/* Área de contenido principal */
+.content-area {
+  padding: 20px 40px 60px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #f1f1f1;
+  border-left: 4px solid #e50914;
+  padding-left: 10px;
+}
+
+/* Grillas de películas */
+.top-movies-section {
+  margin-bottom: 50px;
+}
+
+/* Grilla ajustada para 4 a 6 películas */
+.movie-grid {
+  display: grid;
+  /* minmax en 180px asegura que entren varias tarjetas por fila sin achicarse demasiado */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 0 10px;
+}
+
+.top-grid {
+  /* Para las top 3, limitamos a 3 columnas si hay espacio */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+/* Tarjeta individual de película */
+.movie-card {
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+
+    .overlay {
+      opacity: 1; /* Muestra el botón de compra al pasar el mouse */
+    }
+  }
+
+  .poster-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3; /* Proporción estándar de pósters */
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+
+      .btn-buy {
+        background-color: #e50914;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: #b20710;
+        }
+      }
+    }
+  }
+
+  .movie-info {
+    padding: 15px;
+
+    h3 {
+      margin: 0 0 5px;
+      font-size: 1.1rem;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .genres {
+      color: #aaa;
+      font-size: 0.85rem;
+      margin: 0 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .duration {
+      color: #777;
+      font-size: 0.8rem;
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Medalla para las más vendidas */
+.badge-top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #e50914, #90040a);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  z-index: 2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mensaje cuando no hay películas */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #aaa;
+  font-size: 1.1rem;
+}
+
+/* Responsividad para dispositivos móviles */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+
+    .search-container {
+      width: 100%;
+    }
+  }
+
+  .content-area {
+    padding: 20px 20px;
+  }
+}

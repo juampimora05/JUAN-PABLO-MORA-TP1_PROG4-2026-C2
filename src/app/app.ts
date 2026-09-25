@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Router } from '@angular/router';
+import { Auth } from './services/auth.service';
 
 @Component({
   imports: [RouterOutlet],
@@ -9,20 +10,8 @@ import { Router } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  /*title = 'cine-app';
 
-  constructor(private router: Router) {}
+  auth = inject(Auth);
 
-  irALogin() {
-    this.router.navigate(['/auth/login']);
-  }
 
-  irARegistro() {
-    this.router.navigate(['/auth/registro']);
-  }
-
-  entrarAnonimo() {
-    console.log('Ingresando al catálogo como Anónimo...');
-    // A futuro acá harás un this.router.navigate(['/cartelera'])
-  }*/
 }
