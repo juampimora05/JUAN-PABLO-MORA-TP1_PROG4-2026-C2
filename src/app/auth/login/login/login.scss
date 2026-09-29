@@ -6,14 +6,14 @@
 
   h2 {
     font-size: 2.5rem;
-    color: #050505;
+    color: #ffffff; /* Blanco */
     margin-bottom: 5px;
     text-transform: uppercase;
     letter-spacing: 2px;
   }
 
   .subtitle {
-    color: #444;
+    color: #cccccc; /* Gris claro */
     margin-bottom: 30px;
     font-size: 1.1rem;
   }
@@ -34,22 +34,28 @@
     label {
       font-weight: 600;
       margin-bottom: 5px;
-      color: #222;
+      color: #dddddd; /* Gris muy claro para las etiquetas */
       font-size: 0.9rem;
     }
 
     input {
       padding: 12px 15px;
-      border: 2px solid #ccc;
+      border: 1px solid #444; /* Borde sutil oscuro */
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.08); /* Fondo semi-transparente adaptado al modo oscuro */
+      color: #ffffff; /* Texto escrito en blanco */
       font-size: 1rem;
       transition: all 0.3s ease;
+
+      &::placeholder {
+        color: #888888;
+      }
 
       &:focus {
         outline: none;
         border-color: #e50914;
-        box-shadow: 0 0 10px rgba(229, 9, 20, 0.2);
+        background: rgba(0, 0, 0, 0.3);
+        box-shadow: 0 0 10px rgba(229, 9, 20, 0.3);
       }
     }
   }
@@ -69,6 +75,14 @@
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+    }
+    
+    &:disabled {
+      background: #444;
+      color: #888;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
     }
   }
 }

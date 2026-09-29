@@ -1,26 +1,40 @@
 .inicio-content {
   position: relative;
   z-index: 2;
-  animation: fadeIn 0.6s ease-out;
+  height: 100%; /* Obliga al contenedor a usar toda la altura de la pantalla negra */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centra verticalmente */
+  align-items: center; /* Centra horizontalmente */
+  animation: fadeIn 0.8s ease-out;
 
   h1 {
-    font-size: 4rem;
-    color: #050505;
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: #ffffff;
     text-transform: uppercase;
-    letter-spacing: 5px;
-    margin: 0 0 15px;
-    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    letter-spacing: 12px;
+    margin: 0 0 10px;
+    /* Efecto 3D y resplandor estilo cine */
+    text-shadow: 
+      3px 3px 0px #e50914, 
+      6px 6px 0px rgba(144, 4, 10, 0.6),
+      0 0 25px rgba(229, 9, 20, 0.5);
 
     @media (max-width: 768px) {
-      font-size: 2.5rem;
+      font-size: 3rem;
+      letter-spacing: 6px;
     }
   }
 
   .subtitle {
-    color: #333;
+    color: #cccccc;
     font-size: 1.3rem;
-    font-weight: 500;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     margin-bottom: 50px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
   }
 
   .actions {
@@ -41,7 +55,7 @@
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 
       .icon {
         font-size: 1.2rem;
@@ -49,7 +63,7 @@
 
       &:hover {
         transform: translateY(-4px) scale(1.03);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
       }
 
       &:active {
@@ -64,19 +78,19 @@
 
       /* Botón de Registrarse */
       &.btn-secondary {
-        background: linear-gradient(135deg, #333, #111);
+        background: linear-gradient(135deg, #444, #222);
         color: white;
-        border: 1px solid #555;
+        border: 1px solid #666;
       }
 
       /* Botón de Anónimo */
       &.btn-outline {
         background: transparent;
-        color: #111;
-        border: 2px solid #222;
+        color: #ffffff;
+        border: 2px solid #ffffff;
         
         &:hover {
-          background: rgba(0, 0, 0, 0.05);
+          background: rgba(255, 255, 255, 0.1);
         }
       }
     }

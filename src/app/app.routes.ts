@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { logueadoGuard } from './guards/logueado-guard';
 
 export const routes: Routes = [
     {
@@ -15,7 +16,8 @@ export const routes: Routes = [
     {
         // Dejamos lista la ruta para tu futura cartelera
         path: "home",
-        loadComponent: () => import('./home/home/home').then(m => m.Home)
+        loadComponent: () => import('./home/home/home').then(m => m.Home),
+        canActivate: [logueadoGuard],
     },
     {
         path: "**",
