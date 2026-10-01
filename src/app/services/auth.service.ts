@@ -160,20 +160,15 @@ export class Auth {
     const { error } =
       await this.supabaseS.Supabase.auth.signOut();
 
-
     if (error) {
-
       console.log('Error al cerrar sesión:', error.message);
-
       return;
-
     }
-
 
     this.usuarioActual.set(null);
 
     this.router.navigateByUrl('/auth/login');
 
-  }
+}
 
 }

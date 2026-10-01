@@ -1,0 +1,65 @@
+<div class="admin-layout">
+  
+  <!-- Barra Superior: Info del Usuario -->
+  <header class="admin-header">
+    <div class="user-info">
+      <div class="avatar">
+        <span>{{ adminUser.nombre.charAt(0) }}{{ adminUser.apellido.charAt(0) }}</span>
+      </div>
+      <div class="user-details">
+        <h3>{{ adminUser.nombre }} {{ adminUser.apellido }}</h3>
+        <p>{{ adminUser.email }}</p>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <span class="badge-admin">Panel de Control</span>
+      <button class="btn-logout" (click)="cerrarSesion()">Salir</button>
+    </div>
+  </header>
+
+  <!-- Contenido Principal: Grilla de Navegación -->
+  <main class="admin-content">
+    <h2>¿Qué deseas gestionar hoy?</h2>
+    
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card" (click)="navegarA('peliculas')">
+        <div class="card-icon">🎬</div>
+        <h3>Películas</h3>
+        <p>Gestionar películas y cartelera</p>
+      </div>
+      
+      <div class="dashboard-card" (click)="navegarA('salas')">
+        <div class="card-icon">🏛️</div>
+        <h3>Salas</h3>
+        <p>Configurar salas, columnas y filas</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navegarA('butacas')">
+        <div class="card-icon">💺</div>
+        <h3>Butacas</h3>
+        <p>Distribución VIP y accesibilidad</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navegarA('funciones')">
+        <div class="card-icon">📽️</div>
+        <h3>Funciones</h3>
+        <p>Asignación automática y películas</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navegarA('candybar')">
+        <div class="card-icon">🍿</div>
+        <h3>Candy Bar</h3>
+        <p>Productos, combos y categorías</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navegarA('promociones')">
+        <div class="card-icon">🎟️</div>
+        <h3>Promociones</h3>
+        <p>Cupones y programa de puntos</p>
+      </div>
+
+    </div>
+  </main>
+</div>
