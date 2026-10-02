@@ -189,58 +189,73 @@
         <!-- IMAGEN Y GÉNEROS                      -->
         <!-- ====================================== -->
 
-        <div class="form-row">
+        <div class="movie-data-row">
 
-          <div class="form-group">
+          <!-- COLUMNA DEL PÓSTER -->
+          <div class="poster-section">
 
             <label for="imagen">
-              URL de la Imagen (Póster)
+              Póster de la Película
             </label>
 
             <input
-              type="url"
+              type="file"
               id="imagen"
-              formControlName="imagen"
-              placeholder="https://ejemplo.com/poster.jpg"
+              accept="image/png, image/jpeg, image/webp"
+              (change)="seleccionarImagen($event)"
             >
+
+            @if (imagenPreview) {
+
+              <div class="image-preview">
+
+                <img
+                  [src]="imagenPreview"
+                  alt="Vista previa del póster"
+                >
+
+              </div>
+
+            }
 
           </div>
 
 
-          <div class="form-group">
+          <!-- COLUMNA DE INFORMACIÓN -->
+          <div class="movie-info-section">
 
-            <label for="genero">
-              Géneros (separados por coma)
-            </label>
+            <div class="form-group">
 
-            <input
-              type="text"
-              id="genero"
-              formControlName="genero"
-              placeholder="Ej: Acción, Ciencia Ficción"
-            >
+              <label for="genero">
+                Géneros (separados por coma)
+              </label>
+
+              <input
+                type="text"
+                id="genero"
+                formControlName="genero"
+                placeholder="Ej: Acción, Ciencia Ficción"
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="sinopsis">
+                Sinopsis
+              </label>
+
+              <textarea
+                id="sinopsis"
+                rows="5"
+                formControlName="sinopsis"
+                placeholder="Breve descripción de la película..."
+              ></textarea>
+
+            </div>
 
           </div>
-
-        </div>
-
-
-        <!-- ====================================== -->
-        <!-- SINOPSIS                              -->
-        <!-- ====================================== -->
-
-        <div class="form-group">
-
-          <label for="sinopsis">
-            Sinopsis
-          </label>
-
-          <textarea
-            id="sinopsis"
-            rows="4"
-            formControlName="sinopsis"
-            placeholder="Breve descripción de la película..."
-          ></textarea>
 
         </div>
 

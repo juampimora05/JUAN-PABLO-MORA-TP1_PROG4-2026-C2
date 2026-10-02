@@ -20,8 +20,10 @@ $seat-highlight: #2a2a2a;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* Centra verticalmente */
-  padding-bottom: 18vh; /* Reserva el espacio inferior para que la pantalla no choque con las butacas */
+  justify-content: center;
+
+  padding-bottom: 14vh;
+
   overflow: hidden;
 }
 
@@ -30,8 +32,16 @@ $seat-highlight: #2a2a2a;
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 12vw;
-  background: linear-gradient(to right, #1a0000, $curtain-color, #1a0000);
+
+  width: 8vw;
+
+  background: linear-gradient(
+    to right,
+    #1a0000,
+    $curtain-color,
+    #1a0000
+  );
+
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
   z-index: 20;
 
@@ -63,9 +73,12 @@ $seat-highlight: #2a2a2a;
 /* --- PANTALLA 3D --- */
 .screen-wrapper {
   perspective: 1500px;
-  width: 70vw; /* Reducido para que no pise los telones laterales */
-  max-width: 1200px;
-  height: 75vh; /* Altura controlada para dejar margen arriba y abajo */
+
+  width: 82vw;
+  max-width: 1450px;
+
+  height: 78vh;
+
   z-index: 10;
 }
 
@@ -101,8 +114,29 @@ $seat-highlight: #2a2a2a;
     width: 100%;
     height: 100%;
     border-radius: 6px;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     background-color: #050505;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #555 #111;
+
+    .screen-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .screen-content::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    .screen-content::-webkit-scrollbar-thumb {
+      background: #555;
+      border-radius: 10px;
+    }
+
+    .screen-content::-webkit-scrollbar-thumb:hover {
+      background: #777;
+    }
 
     h1 {
       font-size: 4rem;

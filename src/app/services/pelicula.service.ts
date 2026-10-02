@@ -19,7 +19,11 @@ export class PeliculaService {
 
 
     if (error) {
-      console.log('Error al obtener películas:', error.message);
+      console.log(
+        'Error al obtener películas:',
+        error.message
+      );
+
       return [];
     }
 
@@ -46,12 +50,20 @@ export class PeliculaService {
 
 
     if (error) {
-      console.log('Error al agregar película:', error.message);
+      console.log(
+        'Error al agregar película:',
+        error.message
+      );
+
       return null;
     }
 
 
-    console.log('Película agregada correctamente:', data);
+    console.log(
+      'Película agregada correctamente:',
+      data
+    );
+
 
     return data;
   }
@@ -76,21 +88,30 @@ export class PeliculaService {
 
 
     if (error) {
-      console.log('Error al editar película:', error.message);
+      console.log(
+        'Error al editar película:',
+        error.message
+      );
+
       return null;
     }
 
 
-    console.log('Película editada correctamente:', data);
+    console.log(
+      'Película editada correctamente:',
+      data
+    );
+
 
     return data;
   }
 
 
-  // CAMBIAR ESTADO
+  // CAMBIAR ESTADO DE LA PELÍCULA
   async cambiarEstado(pelicula: IPelicula) {
 
-    const nuevoEstado = !pelicula.activa;
+    const nuevoEstado =
+      !pelicula.activa;
 
 
     const { error } =
@@ -103,7 +124,11 @@ export class PeliculaService {
 
 
     if (error) {
-      console.log('Error al cambiar estado:', error.message);
+      console.log(
+        'Error al cambiar estado:',
+        error.message
+      );
+
       return false;
     }
 
@@ -112,7 +137,7 @@ export class PeliculaService {
   }
 
 
-  // ELIMINAR PELÍCULA
+  // ELIMINAR UNA PELÍCULA
   async eliminarPelicula(id: number) {
 
     const { error } =
@@ -123,12 +148,165 @@ export class PeliculaService {
 
 
     if (error) {
-      console.log('Error al eliminar película:', error.message);
+      console.log(
+        'Error al eliminar película:',
+        error.message
+      );
+
       return false;
     }
 
 
+    console.log(
+      'Película eliminada correctamente'
+    );
+
+
     return true;
   }
+
+
+  // SUBIR IMAGEN A STORAGE
+  async subirImagen(archivo: File) {
+
+    const nombreArchivo =
+      Date.now() + '-' + archivo.name;
+
+
+    const { error } =
+      await this.supabaseS.Supabase.storage
+        .from('peliculas')
+        .upload(nombreArchivo, archivo);
+
+
+    if (error) {
+
+      console.log(
+        'Error al subir imagen:',
+        error.message
+      );
+
+      return null;
+    }
+
+
+    const { data } =
+      this.supabaseS.Supabase.storage
+        .from('peliculas')
+        .getPublicUrl(nombreArchivo);
+
+
+    console.log(
+      'Imagen subida correctamente:',
+      data.publicUrl
+    );
+
+
+    return data.publicUrl;
+  }
+
+
+  // ELIMINAR IMAGEN DE STORAGE
+  async eliminarImagen(urlImagen: string) {
+
+    if (!urlImagen) {
+      return false;
+    }
+
+
+    const textoBuscar =
+      '/storage/v1/object/public/peliculas/';
+
+
+    const posicion =
+      urlImagen.indexOf(textoBuscar);
+
+
+    if (posicion === -1) {
+
+      console.log(
+        'No se pudo obtener el path de la imagen'
+      );
+
+      return false;
+    }
+
+
+    let pathImagen =
+      urlImagen.substring(
+        posicion + textoBuscar.length
+      );
+
+
+    // Por si la URL contiene caracteres codificados
+    pathImagen =
+      decodeURIComponent(pathImagen);
+
+
+    console.log(
+      'Path que se intentará eliminar:',
+      pathImagen
+    );
+
+    // COMPROBAR SESIÓN
+    const { data: sesion } =
+      await this.supabaseS.Supabase.auth.getSession();
+
+
+    console.log(
+      'Usuario autenticado:',
+      sesion.session?.user?.email
+    );
+
+    console.log(
+      'Rol:',
+      sesion.session?.user?.role
+    );
+
+
+
+    const { data, error } =
+      await this.supabaseS.Supabase.storage
+        .from('peliculas')
+        .remove([pathImagen]);
+
+
+    console.log(
+      'Respuesta DELETE Storage:',
+      data,
+      error
+    );
+
+
+    if (error) {
+
+      console.log(
+        'Error al eliminar imagen:',
+        error.message
+      );
+
+      return false;
+    }
+
+
+    if (!data || data.length === 0) {
+
+      console.log(
+        'Supabase no encontró la imagen en Storage'
+      );
+
+      return false;
+    }
+
+
+    console.log(
+      'Imagen eliminada correctamente:',
+      pathImagen
+    );
+
+
+    return true;
+  }
+
 
 }

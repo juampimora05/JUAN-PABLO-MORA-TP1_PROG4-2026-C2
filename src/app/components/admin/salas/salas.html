@@ -1,1 +1,107 @@
-<p>salas works!</p>
+<div class="admin-section">
+  
+  <!-- ========================================== -->
+  <!-- VISTA 1: LISTADO DE SALAS                  -->
+  <!-- ========================================== -->
+  @if (vistaActual === 'lista') {
+    <div class="header-section">
+      <div>
+        <h2>Gestión de Salas</h2>
+        <p class="subtitle">Administrá las salas disponibles</p>
+      </div>
+      <button class="btn-add" (click)="abrirAgregar()">+ Nueva Sala</button>
+    </div>
+
+    <div class="table-container">
+      <!-- Cabecera de la tabla -->
+      <div class="table-header">
+        <div class="col title-col">SALA</div>
+        <div class="col center">DISTRIBUCIÓN</div>
+        <div class="col center">CAPACIDAD</div>
+        <div class="col">ESTADO</div>
+        <div class="col actions-col">ACCIÓN</div>
+      </div>
+
+      <!-- Cuerpo de la tabla -->
+      <div class="table-body">
+        @for (sala of salas; track sala.id) {
+          <div class="table-row">
+            <div class="col title-col">{{ sala.nombre }}</div>
+            <div class="col center">{{ sala.filas }} x {{ sala.columnas }}</div>
+            <div class="col center">{{ sala.filas * sala.columnas }}</div>
+            
+            <div class="col">
+              <span class="badge" [class.active]="sala.activa" [class.inactive]="!sala.activa">
+                {{ sala.activa ? 'Activa' : 'Inactiva' }}
+              </span>
+            </div>
+            
+            <div class="col actions-col">
+              <button class="action-btn edit" (click)="abrirEditar(sala)" title="Editar">✏️</button>
+              <button class="action-btn toggle" (click)="toggleEstado(sala)" [title]="sala.activa ? 'Desactivar' : 'Activar'">
+                {{ sala.activa ? '👁️' : '🙈' }}
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">No hay salas configuradas.</div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ========================================== -->
+  <!-- VISTA 2: FORMULARIO ALTA/EDICIÓN           -->
+  <!-- ========================================== -->
+  @if (vistaActual === 'formulario') {
+    <div class="form-view">
+      
+      <!-- Contenedor con borde tipo wireframe -->
+      <div class="form-card">
+        <h2 class="form-title">{{ modoFormulario === 'agregar' ? 'Nueva Sala' : 'Editar Sala' }}</h2>
+
+        <form class="admin-form" (submit)="guardarSala($event)">
+          
+          <div class="form-group full-width">
+            <label>Nombre de la sala</label>
+            <input type="text" name="nombre" [(ngModel)]="salaActual.nombre" placeholder="Ej: Sala 1" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cantidad de filas</label>
+              <input type="number" name="filas" [(ngModel)]="salaActual.filas" min="1" required>
+            </div>
+            <div class="form-group">
+              <label>Cantidad columnas</label>
+              <input type="number" name="columnas" [(ngModel)]="salaActual.columnas" min="1" required>
+            </div>
+          </div>
+
+          <!-- Muestra el cálculo en tiempo real -->
+          <div class="capacity-display">
+            <p>Capacidad estimada: <strong>{{ capacidadEstimada }} butacas</strong></p>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="activa" [(ngModel)]="salaActual.activa">
+              <span class="checkmark"></span>
+              {{ modoFormulario === 'agregar' ? 'Sala activa' : 'Activa' }}
+            </label>
+          </div>
+
+          <!-- Botonera inferior centrada -->
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="volverALista()">Cancelar</button>
+            <button type="submit" class="btn-save">
+              {{ modoFormulario === 'agregar' ? 'Crear Sala' : 'Guardar cambios' }}
+            </button>
+          </div>
+          
+        </form>
+      </div>
+
+    </div>
+  }
+</div>

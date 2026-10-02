@@ -145,29 +145,69 @@
 /* --- VISTA DE FORMULARIO --- */
 
 .form-view {
-  max-width: 650px;
+  width: 90%;
+  max-width: 1050px;
   margin: 0 auto;
+  padding: 20px 0 35px;
 
   .btn-back {
     background: transparent;
     border: none;
     color: #aaa;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     cursor: pointer;
     font-weight: 600;
-    
-    &:hover { color: #fff; }
+
+    &:hover {
+      color: #fff;
+    }
   }
 
   h2 {
     color: #fff;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
   }
 
   .admin-form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
+    
+    .movie-data-row {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .poster-section {
+      width: 220px;
+      flex-shrink: 0;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      label {
+        color: #ccc;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      input[type="file"] {
+        width: 100%;
+        color: #aaa;
+        font-size: 0.85rem;
+      }
+    }
+
+    .movie-info-section {
+      flex: 1;
+
+      display: flex;
+      flex-direction: column;
+
+      gap: 20px;
+    }
 
     .form-row {
       display: flex;
@@ -244,6 +284,20 @@
       }
     }
 
+    .image-preview {
+      margin-top: 5px;
+      width: 160px;
+    }
+
+    .image-preview img {
+      width: 160px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #444;
+      display: block;
+    }
+
     .btn-save {
       margin-top: 15px;
       background: linear-gradient(135deg, #e50914, #90040a);
@@ -263,4 +317,20 @@
       }
     }
   }
+}
+
+@media (max-width: 800px) {
+
+  .movie-data-row {
+    flex-direction: column;
+  }
+
+  .poster-section {
+    width: 100%;
+  }
+
+  .movie-info-section {
+    width: 100%;
+  }
+
 }
