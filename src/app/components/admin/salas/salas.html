@@ -41,6 +41,7 @@
               <button class="action-btn toggle" (click)="toggleEstado(sala)" [title]="sala.activa ? 'Desactivar' : 'Activar'">
                 {{ sala.activa ? '👁️' : '🙈' }}
               </button>
+              <button class="action-btn delete" (click)="eliminar(sala)" title="Eliminar">🗑️</button>
             </div>
           </div>
         } @empty {
