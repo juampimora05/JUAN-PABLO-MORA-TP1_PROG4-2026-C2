@@ -1,0 +1,39 @@
+.contenedor-mensajes {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.mensaje {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  border-left: 5px solid;
+  background: #1c1c1c;
+  animation: entrar 0.25s ease-out;
+}
+
+.mensaje.exito { border-color: #2ecc71; }
+.mensaje.error { border-color: #e74c3c; }
+.mensaje.info  { border-color: #f1c40f; }
+
+.icono { font-weight: bold; }
+.exito .icono { color: #2ecc71; }
+.error .icono { color: #e74c3c; }
+.info .icono  { color: #f1c40f; }
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}

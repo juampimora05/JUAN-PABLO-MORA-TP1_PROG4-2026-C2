@@ -1,0 +1,16 @@
+@if (confirmacionS.pregunta(); as pregunta) {
+  <div class="fondo" (click)="confirmacionS.cerrar(false)">
+    <!-- stopPropagation: que un click dentro del cuadro no lo cierre -->
+    <div class="cuadro" (click)="$event.stopPropagation()">
+      <h3>{{ pregunta.titulo }}</h3>
+      <p>{{ pregunta.mensaje }}</p>
+
+      <div class="botones">
+        <button class="btn-cancelar" (click)="confirmacionS.cerrar(false)">Cancelar</button>
+        <button class="btn-aceptar" (click)="confirmacionS.cerrar(true)">
+          {{ pregunta.textoAceptar }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

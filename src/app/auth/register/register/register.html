@@ -40,6 +40,7 @@
             placeholder="Ej: Lucas"
           >
         </div>
+        <app-error-campo [control]="formulario.controls.nombre" />
       </div>
 
 
@@ -56,6 +57,7 @@
             placeholder="Ej: Gómez"
           >
         </div>
+        <app-error-campo [control]="formulario.controls.apellido" />
       </div>
 
     </div>
@@ -74,6 +76,7 @@
           placeholder="usuario@cineflex.com"
         >
       </div>
+        <app-error-campo [control]="formulario.controls.email" />
     </div>
 
 
@@ -90,6 +93,7 @@
           placeholder="*******"
         >
       </div>
+        <app-error-campo [control]="formulario.controls.password" />
     </div>
 
 
@@ -108,6 +112,7 @@
             formControlName="cumpleanos"
           >
         </div>
+        <app-error-campo [control]="formulario.controls.cumpleanos" />
       </div>
 
 
@@ -127,6 +132,7 @@
             placeholder="Ej: 14"
           >
         </div>
+        <app-error-campo [control]="formulario.controls.vacaciones" />
       </div>
 
     </div>
@@ -159,6 +165,7 @@
             <option value="O-">O-</option>
           </select>
         </div>
+        <app-error-campo [control]="formulario.controls.tipo_sangre" />
       </div>
 
 
@@ -175,6 +182,7 @@
             placeholder="Ej: Marrones"
           >
         </div>
+        <app-error-campo [control]="formulario.controls.color_ojos" />
       </div>
 
     </div>
@@ -184,9 +192,9 @@
     <button
       type="submit"
       class="btn-submit"
-      [disabled]="!formulario.valid"
+      [disabled]="cargando()"
     >
-      <span>Confirmar Registro</span>
+      <span>{{ cargando() ? 'Registrando...' : 'Confirmar Registro' }}</span>
       <span class="arrow">→</span>
     </button>
 

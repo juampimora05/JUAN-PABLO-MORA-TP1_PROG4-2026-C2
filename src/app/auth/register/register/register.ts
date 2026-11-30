@@ -1,69 +1,48 @@
-import { Component, inject } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators
-} from '@angular/forms';
-
+import { Component, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+
 import { Auth } from '../../../services/auth.service';
 import IUsuario from '../../../interfaces/Usuario';
+import { ErrorCampo } from '../../../components/compartidos/error-campo/error-campo';
+import { edadEntre, fechaNoFutura, soloLetras } from '../../../validadores/validadores';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ErrorCampo],
   selector: 'app-register',
   templateUrl: './register.html',
-  styleUrls: ['./register.scss']
+  styleUrls: ['./register.scss'],
 })
 export class RegisterComponent {
-
   authS = inject(Auth);
+  router = inject(Router);
 
-  constructor(private router: Router) {}
+  cargando = signal(false);
 
   formulario = new FormGroup({
-
-    nombre: new FormControl('', Validators.required),
-
-    apellido: new FormControl('', Validators.required),
-
-    email: new FormControl('', [
-      Validators.email,
-      Validators.required
-    ]),
-
-    password: new FormControl('', Validators.required),
-
-    cumpleanos: new FormControl('', Validators.required),
-
-    vacaciones: new FormControl(0, [
-      Validators.required,
-      Validators.min(0)
-    ]),
-
+    nombre: new FormControl('', [Validators.required, Validators.minLength(2), soloLetras()]),
+    apellido: new FormControl('', [Validators.required, Validators.minLength(2), soloLetras()]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+    cumpleanos: new FormControl('', [Validators.required, fechaNoFutura(), edadEntre(0, 120)]),
+    vacaciones: new FormControl(0, [Validators.required, Validators.min(0), Validators.max(365)]),
     tipo_sangre: new FormControl('', Validators.required),
-
-    color_ojos: new FormControl('', Validators.required)
-
+    color_ojos: new FormControl('', [Validators.required, soloLetras()]),
   });
 
-
-  registrarUsuario() {
-
-    if (this.formulario.valid) {
-
-      this.authS.registrar(
-        this.formulario.value as IUsuario
-      );
-
+  async registrarUsuario() {
+    if (this.formulario.invalid) {
+      // Marca todos los campos para que aparezcan los mensajes de error
+      this.formulario.markAllAsTouched();
+      return;
     }
 
+    this.cargando.set(true);
+    await this.authS.registrar(this.formulario.value as IUsuario);
+    this.cargando.set(false);
   }
-
 
   volver() {
     this.router.navigate(['/']);
   }
-
 }

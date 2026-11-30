@@ -1,0 +1,14 @@
+<div class="contenedor-mensajes">
+  @for (mensaje of mensajesS.lista(); track mensaje.id) {
+    <div class="mensaje" [class]="mensaje.tipo" (click)="mensajesS.quitar(mensaje.id)">
+      <span class="icono">
+        @switch (mensaje.tipo) {
+          @case ('exito') { ✔ }
+          @case ('error') { ✖ }
+          @default { ℹ }
+        }
+      </span>
+      <span>{{ mensaje.texto }}</span>
+    </div>
+  }
+</div>

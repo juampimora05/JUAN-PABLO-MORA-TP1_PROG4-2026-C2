@@ -1,174 +1,163 @@
-import { inject, Service, signal, WritableSignal } from '@angular/core';
+import { computed, inject, Service, signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { User } from '@supabase/supabase-js';
 
-import IUsuario from '../interfaces/Usuario';
+import IUsuario, { IPerfil } from '../interfaces/Usuario';
 import { Supabase } from './supabase.service';
+import { Mensajes } from './mensajes.service';
 
 @Service()
 export class Auth {
+  private supabaseS = inject(Supabase);
+  private router = inject(Router);
+  private mensajes = inject(Mensajes);
 
-  supabaseS = inject(Supabase);
-  router = inject(Router);
+  // Usuario de Authentication (email, id, etc.)
+  public usuarioActual: WritableSignal<User | null> = signal<User | null>(null);
 
-  public usuarioActual: WritableSignal<User | null> =
-    signal<User | null>(null);
+  // Perfil de la tabla "usuarios" (nombre, rol, etc.)
+  public perfil: WritableSignal<IPerfil | null> = signal<IPerfil | null>(null);
 
+  // Señales calculadas: se actualizan solas cuando cambia "perfil"
+  public esAdmin = computed(() => this.perfil()?.rol === 'admin');
+  public esEmpleado = computed(() => this.perfil()?.rol === 'empleado');
 
   constructor() {
-
-    // Comprobar si ya existe una sesión cuando inicia la aplicación
-    this.supabaseS.Supabase.auth.getSession().then((respuesta) => {
-
-      const usuario = respuesta.data.session?.user || null;
-
-      this.usuarioActual.set(usuario);
-
-    });
-
-
-    // Escuchar cambios en la autenticación
+    // Cada vez que se inicia sesión, se cierra o se refresca el token
     this.supabaseS.Supabase.auth.onAuthStateChange((event, session) => {
+      this.usuarioActual.set(session?.user ?? null);
 
-      if (session?.user) {
-
-        this.usuarioActual.set(session.user);
-
-      } else {
-
-        this.usuarioActual.set(null);
-
+      if (!session) {
+        this.perfil.set(null);
       }
+    });
+  }
 
+  // =====================================
+  // CARGAR PERFIL (lo usan los guards)
+  // =====================================
+  async cargarPerfil(): Promise<IPerfil | null> {
+    const { data: sesion } = await this.supabaseS.Supabase.auth.getSession();
+    const usuario = sesion.session?.user;
+
+    if (!usuario) {
+      this.perfil.set(null);
+      return null;
+    }
+
+    // Si ya lo tenemos cargado y es el mismo usuario, no volvemos a consultar
+    const actual = this.perfil();
+    if (actual && actual.id === usuario.id) {
+      return actual;
+    }
+
+    const { data, error } = await this.supabaseS.Supabase
+      .from('usuarios')
+      .select('*')
+      .eq('id', usuario.id)
+      .single();
+
+    if (error) {
+      console.log('Error al cargar perfil:', error.message);
+      return null;
+    }
+
+    this.usuarioActual.set(usuario);
+    this.perfil.set(data as IPerfil);
+    return data as IPerfil;
+  }
+
+  // =====================================
+  // REGISTRO
+  // La fila en "usuarios" la crea un trigger en Supabase
+  // (ver supabase/01-roles-y-usuarios.sql)
+  // =====================================
+  async registrar(usuario: IUsuario): Promise<boolean> {
+    const { data, error } = await this.supabaseS.Supabase.auth.signUp({
+      email: usuario.email,
+      password: usuario.password,
+      options: {
+        data: {
+          nombre: usuario.nombre,
+          apellido: usuario.apellido,
+          cumpleanos: usuario.cumpleanos,
+          vacaciones: usuario.vacaciones,
+          tipo_sangre: usuario.tipo_sangre,
+          color_ojos: usuario.color_ojos,
+        },
+      },
     });
 
-  }
-
-
-  public async registrar(usuario: IUsuario) {
-
-    // 1. Crear usuario en Authentication
-    const { data, error } =
-      await this.supabaseS.Supabase.auth.signUp({
-
-        email: usuario.email,
-        password: usuario.password,
-
-        options: {
-          data: {
-            nombre: usuario.nombre,
-            apellido: usuario.apellido,
-            cumpleanos: usuario.cumpleanos,
-            vacaciones: usuario.vacaciones,
-            tipo_sangre: usuario.tipo_sangre,
-            color_ojos: usuario.color_ojos
-          }
-        }
-
-      });
-
-
-    // 2. Verificar si hubo error en el registro
     if (error) {
-      console.log('Error al registrar usuario:', error.message);
-      return;
+      this.mensajes.error(this.traducirError(error.message));
+      return false;
     }
 
-
-    // 3. Si el usuario se creó correctamente
-    if (data.user) {
-
-      // Guardar sus datos en nuestra tabla usuarios
-      const { error: errorUsuario } =
-        await this.supabaseS.Supabase
-          .from('usuarios')
-          .insert({
-
-            id: data.user.id,
-
-            nombre: usuario.nombre,
-            apellido: usuario.apellido,
-            email: usuario.email,
-            cumpleanos: usuario.cumpleanos,
-            vacaciones: usuario.vacaciones,
-            tipo_sangre: usuario.tipo_sangre,
-            color_ojos: usuario.color_ojos
-
-          });
-
-
-      // 4. Verificar si hubo error al guardar en usuarios
-      if (errorUsuario) {
-
-        console.log(
-          'Error al guardar en tabla usuarios:',
-          errorUsuario.message
-        );
-
-        return;
-      }
-
-
-      // 5. Guardamos el usuario que inició sesión
-      this.usuarioActual.set(data.user);
-
-
-      console.log('Usuario registrado correctamente');
-      console.log('Usuario actual:', this.usuarioActual());
-
-
-      // 6. Ir al home
-      this.router.navigateByUrl('/home');
-
+    // Si Supabase pide confirmar el mail, no hay sesión todavía
+    if (!data.session) {
+      this.mensajes.info('Te enviamos un mail para confirmar tu cuenta.');
+      this.router.navigateByUrl('/auth/login');
+      return true;
     }
 
+    this.mensajes.exito('¡Registro exitoso! Ya tenés tu cupón de primera compra.');
+    await this.irSegunRol();
+    return true;
   }
 
-
-  async loguear(usuario: IUsuario) {
-
-    const { data, error } =
-      await this.supabaseS.Supabase.auth.signInWithPassword({
-
-        email: usuario.email,
-
-        password: usuario.password
-
-      });
-
+  // =====================================
+  // LOGIN
+  // =====================================
+  async loguear(usuario: IUsuario): Promise<boolean> {
+    const { error } = await this.supabaseS.Supabase.auth.signInWithPassword({
+      email: usuario.email,
+      password: usuario.password,
+    });
 
     if (error) {
-
-      console.log('Error al iniciar sesión:', error.message);
-
-      return;
-
+      this.mensajes.error(this.traducirError(error.message));
+      return false;
     }
 
-
-    console.log('Login correcto:', data);
-
-    this.usuarioActual.set(data.user);
-
-    this.router.navigateByUrl('/home');
-
+    await this.irSegunRol();
+    return true;
   }
 
-
+  // =====================================
+  // CERRAR SESIÓN
+  // =====================================
   async cerrarSesion() {
-
-    const { error } =
-      await this.supabaseS.Supabase.auth.signOut();
+    const { error } = await this.supabaseS.Supabase.auth.signOut();
 
     if (error) {
-      console.log('Error al cerrar sesión:', error.message);
+      this.mensajes.error('No se pudo cerrar la sesión.');
       return;
     }
 
     this.usuarioActual.set(null);
+    this.perfil.set(null);
+    this.router.navigateByUrl('/');
+  }
 
-    this.router.navigateByUrl('/auth/login');
+  // Después de loguearse, cada rol va a su pantalla
+  private async irSegunRol() {
+    const perfil = await this.cargarPerfil();
 
-}
+    if (perfil?.rol === 'admin') {
+      this.router.navigateByUrl('/admin');
+    } else {
+      // empleado y cliente por ahora van a la cartelera
+      // (la pantalla de empleado se crea en la fase 9)
+      this.router.navigateByUrl('/home');
+    }
+  }
 
+  // Mensajes de Supabase en castellano
+  private traducirError(mensaje: string): string {
+    if (mensaje.includes('Invalid login credentials')) return 'Email o contraseña incorrectos.';
+    if (mensaje.includes('already registered')) return 'Ese email ya está registrado.';
+    if (mensaje.includes('Email not confirmed')) return 'Tenés que confirmar tu email antes de ingresar.';
+    if (mensaje.includes('Password should be')) return 'La contraseña debe tener al menos 6 caracteres.';
+    return 'Ocurrió un error: ' + mensaje;
+  }
 }

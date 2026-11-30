@@ -54,6 +54,7 @@
 
     input {
       width: 100%;
+      box-sizing: border-box;
       padding: 8px 15px 8px 35px;
       border-radius: 20px;
       border: 1px solid #333;
@@ -227,5 +228,42 @@
 
   .content-area {
     padding: 20px 20px;
+  }
+}
+.saludo {
+  color: #ddd;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.proximamente {
+  text-align: center;
+  color: #888;
+  margin-top: 60px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background: transparent;
+  color: #ddd;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #e50914;
+    color: #fff;
   }
 }

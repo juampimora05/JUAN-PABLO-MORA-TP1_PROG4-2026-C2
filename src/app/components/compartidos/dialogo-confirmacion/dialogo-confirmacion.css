@@ -1,0 +1,40 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cuadro {
+  background: #151515;
+  border: 1px solid #5c0000;
+  border-radius: 14px;
+  padding: 28px;
+  width: min(420px, 90vw);
+  color: #fff;
+  box-shadow: 0 0 40px rgba(92, 0, 0, 0.6);
+}
+
+h3 { margin: 0 0 10px; }
+p  { margin: 0 0 24px; color: #bbb; }
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancelar { background: #2a2a2a; color: #ddd; }
+.btn-aceptar  { background: #c0392b; color: #fff; }
+.btn-aceptar:hover { background: #e74c3c; }

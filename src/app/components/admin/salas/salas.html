@@ -3,9 +3,10 @@
   <!-- ========================================== -->
   <!-- VISTA 1: LISTADO DE SALAS                  -->
   <!-- ========================================== -->
-  @if (vistaActual === 'lista') {
+  @if (vistaActual() === 'lista') {
     <div class="header-section">
       <div>
+        <a routerLink="/admin" class="link-panel">← Panel</a>
         <h2>Gestión de Salas</h2>
         <p class="subtitle">Administrá las salas disponibles</p>
       </div>
@@ -24,7 +25,7 @@
 
       <!-- Cuerpo de la tabla -->
       <div class="table-body">
-        @for (sala of salas; track sala.id) {
+        @for (sala of salas(); track sala.id) {
           <div class="table-row">
             <div class="col title-col">{{ sala.nombre }}</div>
             <div class="col center">{{ sala.filas }} x {{ sala.columnas }}</div>
@@ -54,12 +55,12 @@
   <!-- ========================================== -->
   <!-- VISTA 2: FORMULARIO ALTA/EDICIÓN           -->
   <!-- ========================================== -->
-  @if (vistaActual === 'formulario') {
+  @if (vistaActual() === 'formulario') {
     <div class="form-view">
       
       <!-- Contenedor con borde tipo wireframe -->
       <div class="form-card">
-        <h2 class="form-title">{{ modoFormulario === 'agregar' ? 'Nueva Sala' : 'Editar Sala' }}</h2>
+        <h2 class="form-title">{{ modoFormulario() === 'agregar' ? 'Nueva Sala' : 'Editar Sala' }}</h2>
 
         <form class="admin-form" (submit)="guardarSala($event)">
           
@@ -88,7 +89,7 @@
             <label class="checkbox-label">
               <input type="checkbox" name="activa" [(ngModel)]="salaActual.activa">
               <span class="checkmark"></span>
-              {{ modoFormulario === 'agregar' ? 'Sala activa' : 'Activa' }}
+              {{ modoFormulario() === 'agregar' ? 'Sala activa' : 'Activa' }}
             </label>
           </div>
 
@@ -96,7 +97,7 @@
           <div class="form-actions">
             <button type="button" class="btn-cancel" (click)="volverALista()">Cancelar</button>
             <button type="submit" class="btn-save">
-              {{ modoFormulario === 'agregar' ? 'Crear Sala' : 'Guardar cambios' }}
+              {{ modoFormulario() === 'agregar' ? 'Crear Sala' : 'Guardar cambios' }}
             </button>
           </div>
           

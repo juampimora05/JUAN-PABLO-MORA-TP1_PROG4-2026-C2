@@ -1,0 +1,53 @@
+import { AbstractControl, ValidatorFn } from '@angular/forms';
+
+// Igual que en clase 04: el validador recibe el control y
+// devuelve null si está bien, o un objeto con el error si falla.
+
+// Calcula la edad a partir de una fecha 'YYYY-MM-DD'
+export function calcularEdad(fecha: string): number {
+  const nacimiento = new Date(fecha + 'T00:00:00');
+  const hoy = new Date();
+
+  let edad = hoy.getFullYear() - nacimiento.getFullYear();
+  const mes = hoy.getMonth() - nacimiento.getMonth();
+
+  // Si todavía no cumplió años este año, le restamos uno
+  if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+    edad--;
+  }
+
+  return edad;
+}
+
+// La fecha no puede ser posterior a hoy
+export function fechaNoFutura(): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+
+    const fecha = new Date(control.value + 'T00:00:00');
+    return fecha > new Date() ? { fechaFutura: true } : null;
+  };
+}
+
+// Edad entre un mínimo y un máximo (ej: entre 0 y 120)
+export function edadEntre(minima: number, maxima: number): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+
+    const edad = calcularEdad(control.value);
+
+    if (edad < minima) return { edadMinima: minima };
+    if (edad > maxima) return { edadMaxima: maxima };
+    return null;
+  };
+}
+
+// Solo letras (con tildes, ñ y espacios)
+export function soloLetras(): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+
+    const valido = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/.test(control.value);
+    return valido ? null : { soloLetras: true };
+  };
+}

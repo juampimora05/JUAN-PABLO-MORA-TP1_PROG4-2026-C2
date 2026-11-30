@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,9 +8,7 @@ import { Router } from '@angular/router';
   templateUrl: './inicio.html',
 })
 export class Inicio {
-  title = 'cine-app';
-
-  constructor(private router: Router) {}
+  router = inject(Router);
 
   irALogin() {
     this.router.navigate(['/auth/login']);
@@ -20,8 +18,8 @@ export class Inicio {
     this.router.navigate(['/auth/registro']);
   }
 
+  // El anónimo entra directo a la cartelera (puede comprar sin cuenta)
   entrarAnonimo() {
-    console.log('Ingresando al catálogo como Anónimo...');
-    // A futuro acá harás un this.router.navigate(['/cartelera'])
+    this.router.navigate(['/home']);
   }
 }

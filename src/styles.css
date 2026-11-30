@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Enlace "← Panel" de las pantallas del admin */
+.link-panel {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #ffcc66;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.link-panel:hover {
+  text-decoration: underline;
+}

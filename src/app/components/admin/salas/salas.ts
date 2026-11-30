@@ -1,292 +1,126 @@
-import {
-  Component,
-  inject,
-  OnInit,
-  ChangeDetectorRef
-} from '@angular/core';
-
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import ISala from '../../../interfaces/Sala';
 import { SalaService } from '../../../services/sala.service';
-
+import { Mensajes } from '../../../services/mensajes.service';
+import { Confirmacion } from '../../../services/confirmacion.service';
 
 @Component({
   selector: 'app-salas-admin',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './salas.html',
-  styleUrls: ['./salas.scss']
+  styleUrls: ['./salas.scss'],
 })
 export class Salas implements OnInit {
-
   salaS = inject(SalaService);
+  mensajes = inject(Mensajes);
+  confirmacion = inject(Confirmacion);
 
-  cdr = inject(ChangeDetectorRef);
+  // SIGNALS en lugar de cdr.detectChanges()
+  vistaActual = signal<'lista' | 'formulario'>('lista');
+  modoFormulario = signal<'agregar' | 'editar'>('agregar');
+  salas = signal<ISala[]>([]);
 
-
-  vistaActual: 'lista' | 'formulario' = 'lista';
-
-  modoFormulario: 'agregar' | 'editar' = 'agregar';
-
-
-  salas: ISala[] = [];
-
-
-  salaActual: ISala =
-    this.getSalaVacia();
-
-
-  // =====================================
-  // AL INICIAR
-  // =====================================
+  // Objeto enlazado con [(ngModel)] en el formulario
+  salaActual: ISala = this.getSalaVacia();
 
   ngOnInit() {
-
     this.cargarSalas();
-
   }
-
-
-  // =====================================
-  // CARGAR SALAS
-  // =====================================
 
   async cargarSalas() {
-
-    this.salas =
-      await this.salaS.obtenerSalas();
-
-    this.cdr.detectChanges();
-
+    this.salas.set(await this.salaS.obtenerSalas());
   }
 
-
-  // =====================================
-  // SALA VACÍA
-  // =====================================
-
   getSalaVacia(): ISala {
-
     return {
       nombre: '',
       filas: 0,
       columnas: 0,
-      activa: true
+      activa: true,
     };
-
   }
-
-
-  // =====================================
-  // CAPACIDAD
-  // =====================================
 
   get capacidadEstimada(): number {
-
-    const filas =
-      this.salaActual.filas || 0;
-
-    const columnas =
-      this.salaActual.columnas || 0;
-
-
-    return filas * columnas;
-
+    return (this.salaActual.filas || 0) * (this.salaActual.columnas || 0);
   }
-
-
-  // =====================================
-  // ABRIR AGREGAR
-  // =====================================
 
   abrirAgregar() {
-
-    this.salaActual =
-      this.getSalaVacia();
-
-    this.modoFormulario =
-      'agregar';
-
-    this.vistaActual =
-      'formulario';
-
-    this.cdr.detectChanges();
-
+    this.salaActual = this.getSalaVacia();
+    this.modoFormulario.set('agregar');
+    this.vistaActual.set('formulario');
   }
-
-
-  // =====================================
-  // ABRIR EDITAR
-  // =====================================
 
   abrirEditar(sala: ISala) {
-
-    this.salaActual = {
-      ...sala
-    };
-
-    this.modoFormulario =
-      'editar';
-
-    this.vistaActual =
-      'formulario';
-
-    this.cdr.detectChanges();
-
+    this.salaActual = { ...sala };
+    this.modoFormulario.set('editar');
+    this.vistaActual.set('formulario');
   }
-
-
-  // =====================================
-  // VOLVER A LISTA
-  // =====================================
 
   volverALista() {
-
-    this.vistaActual =
-      'lista';
-
-    this.cdr.detectChanges();
-
+    this.vistaActual.set('lista');
   }
-
 
   // =====================================
   // GUARDAR SALA
   // =====================================
-
   async guardarSala(event: Event) {
-
     event.preventDefault();
 
-
-    if (
-      !this.salaActual.nombre ||
-      this.salaActual.filas <= 0 ||
-      this.salaActual.columnas <= 0
-    ) {
-
-      console.log(
-        'Complete correctamente los datos'
-      );
-
+    if (!this.salaActual.nombre || this.salaActual.filas <= 0 || this.salaActual.columnas <= 0) {
+      this.mensajes.error('Completá correctamente los datos de la sala.');
       return;
     }
 
+    const resultado =
+      this.modoFormulario() === 'agregar'
+        ? await this.salaS.agregarSala(this.salaActual)
+        : await this.salaS.editarSala(this.salaActual);
 
-    // ===================================
-    // AGREGAR
-    // ===================================
-
-    if (this.modoFormulario === 'agregar') {
-
-      const resultado =
-        await this.salaS.agregarSala(
-          this.salaActual
-        );
-
-
-      if (resultado) {
-
-        this.salas =
-          await this.salaS.obtenerSalas();
-
-        this.vistaActual =
-          'lista';
-
-        this.cdr.detectChanges();
-
-      }
-
-
-      return;
+    if (resultado) {
+      this.mensajes.exito(this.modoFormulario() === 'agregar' ? 'Sala creada.' : 'Cambios guardados.');
+      await this.cargarSalas();
+      this.volverALista();
+    } else {
+      this.mensajes.error('No se pudo guardar la sala.');
     }
-
-
-    // ===================================
-    // EDITAR
-    // ===================================
-
-    if (
-      this.modoFormulario === 'editar' &&
-      this.salaActual.id
-    ) {
-
-      const resultado =
-        await this.salaS.editarSala(
-          this.salaActual
-        );
-
-
-      if (resultado) {
-
-        this.salas =
-          await this.salaS.obtenerSalas();
-
-        this.vistaActual =
-          'lista';
-
-        this.cdr.detectChanges();
-
-      }
-
-    }
-
   }
-
 
   // =====================================
   // ACTIVAR / DESACTIVAR
   // =====================================
-
   async toggleEstado(sala: ISala) {
-
-    const resultado =
-      await this.salaS.cambiarEstado(
-        sala
-      );
-
+    const resultado = await this.salaS.cambiarEstado(sala);
 
     if (resultado) {
-
-      this.salas =
-        await this.salaS.obtenerSalas();
-
-      this.cdr.detectChanges();
-
+      this.mensajes.info(sala.activa ? 'Sala desactivada.' : 'Sala activada.');
+      await this.cargarSalas();
     }
-
   }
 
-
   // =====================================
-  // ELIMINAR SALA
+  // ELIMINAR SALA (ahora con confirmación)
   // =====================================
-
   async eliminar(sala: ISala) {
+    if (!sala.id) return;
 
-    if (!sala.id) {
-      return;
-    }
+    const confirmado = await this.confirmacion.preguntar(
+      'Eliminar sala',
+      `¿Seguro que querés eliminar "${sala.nombre}"? No se puede deshacer.`,
+      'Eliminar',
+    );
 
+    if (!confirmado) return;
 
-    // TEMPORAL:
-    // después reemplazaremos esto
-    // por un modal de confirmación.
-    const resultado =
-      await this.salaS.eliminarSala(
-        sala.id
-      );
-
+    const resultado = await this.salaS.eliminarSala(sala.id);
 
     if (resultado) {
-
-      this.salas =
-        await this.salaS.obtenerSalas();
-
-      this.cdr.detectChanges();
-
+      this.mensajes.exito('Sala eliminada.');
+      await this.cargarSalas();
+    } else {
+      this.mensajes.error('No se pudo eliminar la sala.');
     }
-
   }
-
 }

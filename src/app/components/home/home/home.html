@@ -1,28 +1,39 @@
 <div class="home-layout">
   <header class="navbar">
     <div class="brand">
-      <h1>CINEFLEX</h1>
+      <h1>GRAN SALA</h1>
     </div>
-    
-    <!-- Agrupamos las acciones de la derecha -->
+
     <div class="navbar-actions">
       <div class="search-container">
         <span class="search-icon">🔍</span>
-        <input 
-          type="text" 
-          placeholder="Buscar por género (ej. Acción)..." 
+        <input
+          type="text"
+          placeholder="Buscar por nombre o género..."
           (input)="buscarPorGenero($event)"
         >
       </div>
 
-      <!-- Nuevo Botón de Cerrar Sesión -->
-      <button class="btn-logout" (click)="cerrarSesion()" title="Cerrar sesión">
-        <span class="icon">🚪</span> Salir
-      </button>
+      @if (authS.perfil(); as perfil) {
+        <span class="saludo">Hola, {{ perfil.nombre }}</span>
+
+        @if (authS.esAdmin()) {
+          <button class="btn-logout" (click)="irAlAdmin()">⚙️ Admin</button>
+        }
+
+        <button class="btn-logout" (click)="cerrarSesion()" title="Cerrar sesión">
+          <span class="icon">🚪</span> Salir
+        </button>
+      } @else {
+        <button class="btn-logout" (click)="irALogin()">
+          <span class="icon">👤</span> Ingresar
+        </button>
+      }
     </div>
   </header>
 
   <main class="content-area">
-    <!-- ... Todo el código de tu cartelera y el @for queda exactamente igual ... -->
+    <!-- La cartelera dinámica se arma en la fase 5 -->
+    <p class="proximamente">La cartelera se está preparando 🎬</p>
   </main>
 </div>

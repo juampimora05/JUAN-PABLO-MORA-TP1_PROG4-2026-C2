@@ -1,17 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Router } from '@angular/router';
-import { Auth } from './services/auth.service';
+import { MensajesComponent } from './components/compartidos/mensajes/mensajes';
+import { DialogoConfirmacion } from './components/compartidos/dialogo-confirmacion/dialogo-confirmacion';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MensajesComponent, DialogoConfirmacion],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-
-  auth = inject(Auth);
-
-
-}
+export class App {}

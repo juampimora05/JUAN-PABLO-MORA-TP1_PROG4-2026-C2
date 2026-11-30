@@ -4,11 +4,12 @@
   <!-- VISTA 1: LISTA DE PELÍCULAS                -->
   <!-- ========================================== -->
 
-  @if (vistaActual === 'lista') {
+  @if (vistaActual() === 'lista') {
 
     <div class="header-section">
 
       <div>
+        <a routerLink="/admin" class="link-panel">← Panel</a>
         <h2>Gestión de Películas</h2>
         <p class="subtitle">Administrá el catálogo del cine</p>
       </div>
@@ -35,7 +36,7 @@
 
       <div class="table-body">
 
-        @for (peli of peliculas; track peli.id) {
+        @for (peli of peliculas(); track peli.id) {
 
           <div class="table-row">
 
@@ -116,7 +117,7 @@
   <!-- VISTA 2: FORMULARIO                        -->
   <!-- ========================================== -->
 
-  @if (vistaActual === 'formulario') {
+  @if (vistaActual() === 'formulario') {
 
     <div class="form-view">
 
@@ -130,7 +131,7 @@
 
 
       <h2>
-        {{ modoFormulario === 'agregar'
+        {{ modoFormulario() === 'agregar'
           ? 'Agregar Nueva Película'
           : 'Editar Película'
         }}
@@ -162,6 +163,7 @@
               formControlName="titulo"
               placeholder="Ej: El Padrino"
             >
+            <app-error-campo [control]="formulario.controls.titulo" />
 
           </div>
 
@@ -179,6 +181,7 @@
               min="1"
               placeholder="Ej: 120"
             >
+            <app-error-campo [control]="formulario.controls.duracion" />
 
           </div>
 
@@ -205,12 +208,12 @@
               (change)="seleccionarImagen($event)"
             >
 
-            @if (imagenPreview) {
+            @if (imagenPreview()) {
 
               <div class="image-preview">
 
                 <img
-                  [src]="imagenPreview"
+                  [src]="imagenPreview()"
                   alt="Vista previa del póster"
                 >
 
@@ -236,6 +239,7 @@
                 formControlName="genero"
                 placeholder="Ej: Acción, Ciencia Ficción"
               >
+            <app-error-campo [control]="formulario.controls.genero" />
 
             </div>
 
@@ -252,6 +256,7 @@
                 formControlName="sinopsis"
                 placeholder="Breve descripción de la película..."
               ></textarea>
+            <app-error-campo [control]="formulario.controls.sinopsis" />
 
             </div>
 
@@ -289,9 +294,9 @@
         <button
           type="submit"
           class="btn-save"
-          [disabled]="!formulario.valid"
+          [disabled]="guardando()"
         >
-          {{ modoFormulario === 'agregar'
+          {{ modoFormulario() === 'agregar'
             ? 'Crear Película'
             : 'Guardar Cambios'
           }}

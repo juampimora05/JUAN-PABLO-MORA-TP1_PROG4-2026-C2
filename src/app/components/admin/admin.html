@@ -1,19 +1,22 @@
 <div class="admin-layout">
-  
-  <!-- Barra Superior: Info del Usuario -->
+
+  <!-- Barra Superior: Info del Usuario (datos reales del perfil) -->
   <header class="admin-header">
-    <div class="user-info">
-      <div class="avatar">
-        <span>{{ adminUser.nombre.charAt(0) }}{{ adminUser.apellido.charAt(0) }}</span>
+    @if (authS.perfil(); as perfil) {
+      <div class="user-info">
+        <div class="avatar">
+          <span>{{ perfil.nombre.charAt(0) }}{{ perfil.apellido.charAt(0) }}</span>
+        </div>
+        <div class="user-details">
+          <h3>{{ perfil.nombre }} {{ perfil.apellido }}</h3>
+          <p>{{ perfil.email }}</p>
+        </div>
       </div>
-      <div class="user-details">
-        <h3>{{ adminUser.nombre }} {{ adminUser.apellido }}</h3>
-        <p>{{ adminUser.email }}</p>
-      </div>
-    </div>
-    
+    }
+
     <div class="header-actions">
       <span class="badge-admin">Panel de Control</span>
+      <button class="btn-logout" (click)="irACartelera()">Cartelera</button>
       <button class="btn-logout" (click)="cerrarSesion()">Salir</button>
     </div>
   </header>
@@ -21,45 +24,22 @@
   <!-- Contenido Principal: Grilla de Navegación -->
   <main class="admin-content">
     <h2>¿Qué deseas gestionar hoy?</h2>
-    
+
     <div class="dashboard-grid">
-
-      <div class="dashboard-card" (click)="navegarA('peliculas')">
-        <div class="card-icon">🎬</div>
-        <h3>Películas</h3>
-        <p>Gestionar películas y cartelera</p>
-      </div>
-      
-      <div class="dashboard-card" (click)="navegarA('salas')">
-        <div class="card-icon">🏛️</div>
-        <h3>Salas</h3>
-        <p>Configurar salas, columnas y filas</p>
-      </div>
-
-      <div class="dashboard-card" (click)="navegarA('butacas')">
-        <div class="card-icon">💺</div>
-        <h3>Butacas</h3>
-        <p>Distribución VIP y accesibilidad</p>
-      </div>
-
-      <div class="dashboard-card" (click)="navegarA('funciones')">
-        <div class="card-icon">📽️</div>
-        <h3>Funciones</h3>
-        <p>Asignación automática y películas</p>
-      </div>
-
-      <div class="dashboard-card" (click)="navegarA('candybar')">
-        <div class="card-icon">🍿</div>
-        <h3>Candy Bar</h3>
-        <p>Productos, combos y categorías</p>
-      </div>
-
-      <div class="dashboard-card" (click)="navegarA('promociones')">
-        <div class="card-icon">🎟️</div>
-        <h3>Promociones</h3>
-        <p>Cupones y programa de puntos</p>
-      </div>
-
+      @for (seccion of secciones; track seccion.ruta) {
+        <div
+          class="dashboard-card"
+          [class.deshabilitada]="!seccion.disponible"
+          (click)="navegarA(seccion)"
+        >
+          <div class="card-icon">{{ seccion.icono }}</div>
+          <h3>{{ seccion.titulo }}</h3>
+          <p>{{ seccion.descripcion }}</p>
+          @if (!seccion.disponible) {
+            <span class="badge-pronto">Próximamente</span>
+          }
+        </div>
+      }
     </div>
   </main>
 </div>
