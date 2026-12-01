@@ -35,6 +35,14 @@
   /* Tipografía */
   --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fuente-titulo: 'Bebas Neue', 'Impact', sans-serif;
+  --fuente-mano: 'Caveat', cursive; /* libro de la sala */
+
+  /* Cabina de proyección */
+  --papel: #f1e9d6;       /* papel de entrada */
+  --papel-tinta: #1d1a16;
+  --papel-suave: #5b5346;
+  --pelicula: #050505;    /* cinta del rollo */
+  --perforacion: #cfc8b8;
 
   /* Formas */
   --radio: 8px;

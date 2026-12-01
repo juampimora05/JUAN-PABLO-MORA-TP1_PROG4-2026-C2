@@ -11,7 +11,7 @@ import { ICONOS, NombreIcono } from './iconos';
       [attr.width]="tamano()"
       [attr.height]="tamano()"
       viewBox="0 0 24 24"
-      fill="none"
+      [attr.fill]="relleno() ? 'currentColor' : 'none'"
       stroke="currentColor"
       [attr.stroke-width]="grosor()"
       stroke-linecap="round"
@@ -31,6 +31,7 @@ export class Icono {
   nombre = input.required<NombreIcono>();
   tamano = input(18);
   grosor = input(2);
+  relleno = input(false); // true = ícono pintado (ej: estrella llena)
 
   // computed: se recalcula solo cuando cambia "nombre"
   trazos = computed(() => ICONOS[this.nombre()]);

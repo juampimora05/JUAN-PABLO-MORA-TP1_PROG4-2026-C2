@@ -1,51 +1,207 @@
-<div class="pagina">
-  <header class="barra">
-    <a class="marca" href="/">Gran Sala</a>
+<main class="cabina">
 
-    <label class="buscador">
-      <app-icono nombre="buscar" [tamano]="18" />
-      <input type="search" placeholder="Buscar película o género" (input)="buscarPorGenero($event)">
-    </label>
+  <!-- ===================================================== -->
+  <!-- 1. EL PROYECTOR Y LA PANTALLA                          -->
+  <!-- ===================================================== -->
+  <section class="proyeccion" aria-label="Película en el proyector">
+    <div class="haz" aria-hidden="true"></div>
+    <div class="lente">
+      <span class="foco" aria-hidden="true"></span>
+      <span class="rotulo">Cabina 1 · proyectando</span>
+    </div>
 
-    <nav class="acciones">
-      @if (authS.perfil(); as perfil) {
-        @if (authS.esAdmin()) {
-          <button class="btn btn-fantasma" (click)="irAlAdmin()">
-            <app-icono nombre="panel" [tamano]="16" />
-            Panel admin
-          </button>
-        }
-
-        <div class="usuario">
-          <span class="avatar">{{ perfil.nombre.charAt(0) }}{{ perfil.apellido.charAt(0) }}</span>
-          <span class="nombre">{{ perfil.nombre }}</span>
-        </div>
-
-        <button class="btn btn-icono" title="Cerrar sesión" aria-label="Cerrar sesión" (click)="cerrarSesion()">
-          <app-icono nombre="salir" [tamano]="16" />
-        </button>
+    <div class="pantalla">
+      @if (cargando()) {
+        <div class="pantalla-vacia">Calentando el proyector...</div>
       } @else {
-        <button class="btn btn-fantasma" (click)="irALogin()">Iniciar sesión</button>
-        <button class="btn btn-primario" (click)="irALogin()">
-          <app-icono nombre="usuario" [tamano]="16" />
-          Ingresar
+        <!-- El @for con una sola película hace que Angular redibuje el
+             contenido al cambiar de película: así se ve el "parpadeo" -->
+        @for (peli of enProyector() ? [enProyector()!] : []; track peli.id) {
+          <div class="proyectada">
+            <img class="poster" [src]="peli.imagen" [alt]="'Póster de ' + peli.titulo" appImagenRespaldo>
+
+            <div class="info">
+              <div class="etiquetas">
+                <span class="etiqueta etiqueta-dorada">Proyectando ahora</span>
+                @if (rankingDe(peli); as n) {
+                  <span class="sello">N.º {{ n }}</span>
+                }
+              </div>
+
+              <h1>{{ peli.titulo }}</h1>
+
+              <p class="datos">
+                {{ peli.clasificacion }} · {{ peli.duracion | duracion }} · {{ peli.genero.join(', ') }}
+              </p>
+
+              @if (puntajes().get(peli.id!); as p) {
+                <p class="puntaje">
+                  <app-estrellas [valor]="p.promedio" [tamano]="16" />
+                  {{ p.promedio }} de 5 en el libro de la sala ({{ p.cantidad }})
+                </p>
+              }
+
+              <p class="sinopsis">{{ peli.sinopsis }}</p>
+
+              <div class="acciones">
+                <button class="btn btn-primario btn-grande" (click)="irATira()">
+                  <app-icono nombre="entrada" [tamano]="18" />
+                  Arrancá tu entrada
+                </button>
+                <a class="btn btn-secundario btn-grande" [routerLink]="['/pelicula', peli.id]">
+                  Ver la película
+                </a>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="pantalla-vacia">No hay películas en el rollo todavía.</div>
+        }
+      }
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 2. LATAS DE PELÍCULA (filtro por género)               -->
+  <!-- ===================================================== -->
+  <section class="seccion">
+    <h2 class="rotulo-seccion">Latas de película · tocá una para filtrar el rollo</h2>
+
+    <div class="latas" role="group" aria-label="Filtrar por género">
+      <button class="lata" [class.activa]="generosElegidos().length === 0" [attr.aria-pressed]="generosElegidos().length === 0"
+        (click)="limpiarFiltros()">
+        <span class="cinta">Todas</span>
+      </button>
+
+      @for (genero of generosDisponibles(); track genero) {
+        <button class="lata" [class.activa]="generosElegidos().includes(genero)"
+          [attr.aria-pressed]="generosElegidos().includes(genero)" (click)="alternarGenero(genero)">
+          <span class="cinta">{{ genero }}</span>
         </button>
       }
-    </nav>
-  </header>
 
-  <main class="contenido">
-    <div class="encabezado-seccion">
-      <div>
-        <h1 class="titulo-pagina">En cartelera</h1>
-        <p class="subtitulo-pagina">Elegí tu película y reservá tus butacas.</p>
+      @if (proximamente().length > 0) {
+        <button class="lata cerrada" (click)="irAEnCamino()">
+          <span class="cinta">En camino</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 3. EL ROLLO                                            -->
+  <!-- ===================================================== -->
+  <section class="seccion">
+    <div class="encabezado-rollo">
+      <h2 class="rotulo-seccion">
+        El rollo · {{ filtradas().length }} {{ filtradas().length === 1 ? 'fotograma' : 'fotogramas' }}
+        @if (busqueda.texto()) {
+          · "{{ busqueda.texto() }}"
+        }
+      </h2>
+      <div class="controles">
+        <button class="btn btn-icono" aria-label="Película anterior" (click)="moverRollo(-1)">
+          <app-icono nombre="chevron-izq" [tamano]="18" />
+        </button>
+        <button class="btn btn-icono" aria-label="Película siguiente" (click)="moverRollo(1)">
+          <app-icono nombre="chevron-der" [tamano]="18" />
+        </button>
       </div>
     </div>
 
-    <!-- La grilla de películas se arma en la fase 5 -->
-    <div class="tarjeta vacio">
-      <app-icono nombre="pelicula" [tamano]="36" [grosor]="1.5" />
-      <p>Muy pronto vas a ver acá las películas en cartelera.</p>
+    <div class="rollo">
+      <div class="perforaciones" aria-hidden="true"></div>
+
+      <!-- Directiva propia: las flechas del teclado mueven el rollo -->
+      <div class="cuadros" appNavegacionTeclado (moverse)="moverRollo($event)"
+        aria-label="Rollo de películas. Usá las flechas para recorrerlo.">
+        @if (cargando()) {
+          @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+            <div class="cuadro-cargando"></div>
+          }
+        } @else {
+          @for (peli of filtradas(); track peli.id) {
+            <app-fotograma
+              [id]="'fotograma-' + peli.id"
+              [pelicula]="peli"
+              [ranking]="rankingDe(peli)"
+              [enProyector]="peli.id === enProyector()?.id"
+              (elegir)="proyectar($event)"
+            />
+          } @empty {
+            <div class="rollo-vacio">
+              <p>El rollo está vacío con ese filtro.</p>
+              <button class="btn btn-secundario" (click)="limpiarFiltros()">Ver todas las latas</button>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="perforaciones" aria-hidden="true"></div>
     </div>
-  </main>
-</div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- 4. TIRA DE ENTRADAS                                    -->
+  <!-- ===================================================== -->
+  @if (enProyector(); as peli) {
+    <section class="seccion" id="tira">
+      <div class="encabezado-rollo">
+        <h2 class="rotulo-seccion">Tira de entradas · {{ peli.titulo }}</h2>
+        <a class="ver-todo" [routerLink]="['/pelicula', peli.id]">Todos los horarios y reseñas</a>
+      </div>
+
+      @if (compraBloqueada()) {
+        <p class="aviso-tira">
+          <app-icono nombre="info" [tamano]="16" />
+          Las entradas de esta película todavía no se pueden comprar. Mirá el detalle para saber por qué.
+        </p>
+      }
+
+      <app-tira-entradas
+        [funciones]="funcionesProyector()"
+        [vendidas]="vendidasProyector()"
+        [mostrarDia]="true"
+        [precioPreventa]="enPreventa(peli) ? peli.precio_preventa : null"
+        [bloqueada]="compraBloqueada()"
+        (elegir)="arrancarEntrada($event)"
+      />
+    </section>
+  }
+
+  <!-- ===================================================== -->
+  <!-- 5. EN CAMINO (próximamente)                            -->
+  <!-- ===================================================== -->
+  @if (proximamente().length > 0) {
+    <section class="seccion" id="en-camino">
+      <h2 class="rotulo-seccion">En camino · latas cerradas</h2>
+
+      <div class="en-camino">
+        @for (peli of proximamente(); track peli.id) {
+          <article class="lata-cerrada">
+            <div class="tapa" aria-hidden="true">
+              <strong>{{ peli.fecha_estreno | date: 'd' }}</strong>
+              <span>{{ peli.fecha_estreno | date: 'MMM' }}</span>
+            </div>
+
+            <div class="datos-lata">
+              <h3>{{ peli.titulo }}</h3>
+              <p>{{ peli.genero.join(', ') }} · {{ peli.clasificacion }}</p>
+              <p class="fecha">Estreno {{ peli.fecha_estreno | date: "d 'de' MMMM" }}</p>
+            </div>
+
+            @if (enPreventa(peli)) {
+              <a class="btn btn-primario" [routerLink]="['/pelicula', peli.id]">Comprar en preventa</a>
+            } @else {
+              <button class="btn" [class.btn-secundario]="!alertas().has(peli.id!)" [class.btn-primario]="alertas().has(peli.id!)"
+                (click)="alternarAlerta(peli)">
+                <app-icono [nombre]="alertas().has(peli.id!) ? 'campana-activa' : 'campana'" [tamano]="16" />
+                {{ alertas().has(peli.id!) ? 'Te avisamos' : 'Avisarme' }}
+              </button>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  }
+</main>

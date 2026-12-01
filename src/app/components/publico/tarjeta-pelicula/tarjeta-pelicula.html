@@ -1,0 +1,31 @@
+<a class="tarjeta-peli" [routerLink]="['/pelicula', pelicula().id]">
+  <div class="poster">
+    <img [src]="pelicula().imagen" [alt]="'Póster de ' + pelicula().titulo" loading="lazy" appImagenRespaldo>
+
+    @if (ranking()) {
+      <span class="ranking">{{ ranking() }}</span>
+    }
+
+    <span class="clasificacion">{{ pelicula().clasificacion }}</span>
+
+    @if (estado() === 'preventa') {
+      <span class="aviso preventa">Preventa</span>
+    } @else if (estado() === 'proximamente') {
+      <span class="aviso">Estreno {{ pelicula().fecha_estreno | date: 'd MMM' }}</span>
+    }
+  </div>
+
+  <div class="info">
+    <h3>{{ pelicula().titulo }}</h3>
+    <p class="datos">
+      {{ pelicula().duracion | duracion }} &middot; {{ pelicula().genero.slice(0, 2).join(', ') }}
+    </p>
+
+    @if (puntaje(); as p) {
+      <div class="puntaje">
+        <app-estrellas [valor]="p.promedio" [tamano]="14" />
+        <span>{{ p.promedio }} ({{ p.cantidad }})</span>
+      </div>
+    }
+  </div>
+</a>

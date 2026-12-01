@@ -21,9 +21,22 @@ export const routes: Routes = [
     ],
   },
   {
-    // Cartelera: PÚBLICA, porque se puede comprar como anónimo
-    path: 'home',
-    loadComponent: () => import('./components/home/home/home').then((m) => m.Home),
+    // Parte PÚBLICA (se puede comprar como anónimo): barra superior compartida
+    path: '',
+    loadComponent: () =>
+      import('./components/publico/publico-layout/publico-layout').then((m) => m.PublicoLayout),
+    children: [
+      {
+        path: 'home',
+        loadComponent: () => import('./components/home/home/home').then((m) => m.Home),
+      },
+      {
+        // El :id llega al componente como input() gracias a withComponentInputBinding
+        path: 'pelicula/:id',
+        loadComponent: () =>
+          import('./components/publico/detalle-pelicula/detalle-pelicula').then((m) => m.DetallePelicula),
+      },
+    ],
   },
   {
     // Panel de administración: solo rol admin

@@ -316,5 +316,53 @@ export class PeliculaService {
     return true;
   }
 
+  // =====================================
+  // CARTELERA PÚBLICA: solo películas activas
+  // =====================================
+  async obtenerActivas() {
+    const { data, error } = await this.supabaseS.Supabase
+      .from('peliculas')
+      .select('*')
+      .eq('activa', true)
+      .order('titulo', { ascending: true });
+
+    if (error) {
+      console.log('Error al obtener cartelera:', error.message);
+      return [];
+    }
+
+    return data as IPelicula[];
+  }
+
+  async obtenerPorId(id: number) {
+    const { data, error } = await this.supabaseS.Supabase
+      .from('peliculas')
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (error) {
+      console.log('Error al obtener película:', error.message);
+      return null;
+    }
+
+    return data as IPelicula;
+  }
+
+  // Ids de las películas ordenados de más a menos entradas vendidas
+  async obtenerMasVendidas(cantidad: number): Promise<number[]> {
+    const { data, error } = await this.supabaseS.Supabase
+      .from('peliculas_ventas')
+      .select('*')
+      .order('entradas', { ascending: false })
+      .limit(cantidad);
+
+    if (error) {
+      console.log('Error al obtener más vendidas:', error.message);
+      return [];
+    }
+
+    return (data as { pelicula_id: number }[]).map((v) => v.pelicula_id);
+  }
 
 }

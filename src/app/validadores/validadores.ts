@@ -69,3 +69,18 @@ export function fechaFutura(): ValidatorFn {
     return control.value > hoy ? null : { noEsFutura: true };
   };
 }
+
+// Validador de GRUPO: compara dos campos de fecha 'YYYY-MM-DD'.
+// "hasta" no puede ser anterior a "desde" ni el rango pasar de maxDias.
+export function rangoDeFechas(campoDesde: string, campoHasta: string, maxDias: number): ValidatorFn {
+  return (grupo: AbstractControl) => {
+    const desde = grupo.get(campoDesde)?.value as string | null;
+    const hasta = grupo.get(campoHasta)?.value as string | null;
+
+    if (!desde || !hasta) return null;
+    if (hasta < desde) return { rangoInvertido: true };
+
+    const dias = (new Date(hasta).getTime() - new Date(desde).getTime()) / 86_400_000;
+    return dias > maxDias ? { rangoLargo: maxDias } : null;
+  };
+}

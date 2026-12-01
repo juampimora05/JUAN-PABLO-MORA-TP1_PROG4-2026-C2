@@ -1,0 +1,49 @@
+<div class="pagina">
+  <header class="barra">
+    <a class="marca" routerLink="/home">Gran Sala</a>
+
+    <label class="buscador">
+      <app-icono nombre="buscar" [tamano]="18" />
+      <input
+        type="search"
+        placeholder="Buscar en el rollo"
+        aria-label="Buscar película o género en el rollo"
+        [value]="busqueda.texto()"
+        (input)="buscar($event)"
+      >
+    </label>
+
+    <nav class="acciones">
+      @if (authS.perfil(); as perfil) {
+        @if (authS.esAdmin()) {
+          <a class="btn btn-fantasma" routerLink="/admin">
+            <app-icono nombre="panel" [tamano]="16" />
+            Panel admin
+          </a>
+        }
+
+        <div class="usuario">
+          <span class="avatar">{{ perfil.nombre.charAt(0) }}{{ perfil.apellido.charAt(0) }}</span>
+          <span class="nombre">{{ perfil.nombre }}</span>
+        </div>
+
+        <button class="btn btn-icono" title="Cerrar sesión" aria-label="Cerrar sesión" (click)="cerrarSesion()">
+          <app-icono nombre="salir" [tamano]="16" />
+        </button>
+      } @else {
+        <a class="btn btn-fantasma" routerLink="/auth/registro">Registrarme</a>
+        <a class="btn btn-primario" routerLink="/auth/login">
+          <app-icono nombre="usuario" [tamano]="16" />
+          Ingresar
+        </a>
+      }
+    </nav>
+  </header>
+
+  <router-outlet />
+
+  <footer class="pie">
+    <span class="marca-pie">Gran Sala</span>
+    <span>Cine &middot; Quilmes, Buenos Aires</span>
+  </footer>
+</div>

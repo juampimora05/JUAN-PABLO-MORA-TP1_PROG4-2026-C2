@@ -1,0 +1,293 @@
+.cargando-pagina {
+  padding: 80px;
+  text-align: center;
+  color: var(--texto-tenue);
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--borde);
+}
+
+.fondo {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(40px) brightness(0.3);
+}
+
+.cabecera-contenido {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 48px;
+}
+
+.poster {
+  width: 260px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radio-grande);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 680px;
+
+  h1 {
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    letter-spacing: 0.03em;
+  }
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto-suave);
+}
+
+.clasificacion {
+  padding: 2px 8px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.puntaje {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+
+  strong {
+    color: var(--texto);
+  }
+}
+
+.sinopsis {
+  margin: 4px 0;
+  color: var(--texto-suave);
+  line-height: 1.7;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--borde-fuerte);
+  font-size: 0.88rem;
+
+  app-icono {
+    margin-top: 2px;
+  }
+
+  &.dorado {
+    border-color: var(--dorado);
+    background: var(--dorado-suave);
+  }
+
+  &.error {
+    border-color: var(--error);
+    background: var(--error-suave);
+  }
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.seccion + .seccion {
+  margin-top: 48px;
+}
+
+.titulo-pagina {
+  margin-bottom: 18px;
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px;
+  color: var(--texto-tenue);
+
+  p {
+    margin: 0;
+  }
+}
+
+/* Días */
+.dias {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 68px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: var(--fuente);
+  cursor: pointer;
+  transition: all var(--transicion);
+
+  strong {
+    font-size: 1.4rem;
+    color: var(--texto);
+  }
+
+  .dia-semana,
+  .dia-mes {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &:hover {
+    border-color: var(--borde-fuerte);
+  }
+
+  &.activo {
+    background: var(--primario);
+    border-color: var(--primario);
+    color: rgba(255, 255, 255, 0.85);
+
+    strong {
+      color: #fff;
+    }
+  }
+}
+
+/* Reseñas */
+.resenas {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.mi-resena {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h3 {
+    font-size: 1rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.contador {
+  align-self: flex-end;
+  color: var(--texto-tenue);
+  font-size: 0.75rem;
+}
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.texto-suave {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.libro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px 28px;
+  border-radius: 6px;
+  background-color: var(--papel);
+  /* Renglones de libreta */
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, #d8ccb0 31px 32px);
+  color: var(--papel-tinta);
+}
+
+.manuscrito {
+  margin: 0;
+  font-family: var(--fuente-mano);
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.pie-firma {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  color: var(--papel-suave);
+  font-size: 0.78rem;
+}
+
+.vacio-libro {
+  color: var(--papel-suave);
+}
+
+@media (max-width: 860px) {
+  .cabecera-contenido {
+    flex-direction: column;
+    padding: 24px 16px 32px;
+  }
+
+  .poster {
+    width: 160px;
+  }
+
+  .contenido {
+    padding: 32px 16px 48px;
+  }
+
+  .resenas {
+    grid-template-columns: 1fr;
+  }
+}
