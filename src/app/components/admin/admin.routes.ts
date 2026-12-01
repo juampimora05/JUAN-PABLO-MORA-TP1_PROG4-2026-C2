@@ -19,6 +19,10 @@ const adminRoutes: Routes = [
         loadComponent: () => import('./funciones/funciones').then((m) => m.Funciones),
       },
       {
+        path: 'candybar',
+        loadComponent: () => import('./candybar/candybar').then((m) => m.Candybar),
+      },
+      {
         path: 'salas',
         loadComponent: () => import('./salas/salas').then((m) => m.Salas),
       },

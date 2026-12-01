@@ -51,6 +51,9 @@ export class ErrorCampo {
     if (e['edadMaxima']) return 'Revisá la fecha, la edad no es válida.';
     if (e['minimoUno']) return 'Elegí al menos una opción.';
     if (e['noEsFutura']) return 'Tiene que ser una fecha posterior a hoy.';
+    if (e['digitosExactos']) return `Tiene que tener ${e['digitosExactos']} dígitos.`;
+    if (e['vencimiento']) return 'Usá el formato MM/AA.';
+    if (e['vencida']) return 'La tarjeta está vencida.';
     if (e['soloLetras']) return 'Solo se permiten letras.';
     return 'Valor inválido.';
   }

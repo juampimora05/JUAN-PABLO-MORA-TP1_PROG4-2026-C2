@@ -108,6 +108,12 @@ $paso: $butaca + $espacio;
     background-image: linear-gradient(45deg, transparent 45%, var(--texto-tenue) 45% 55%, transparent 55%);
   }
 
+  &.de-otro {
+    background: rgba(217, 164, 65, 0.35);
+    border-color: transparent;
+    animation: pulso 1.4s ease-in-out infinite;
+  }
+
   &.elegida {
     background: var(--primario);
     border-color: var(--primario-hover);
@@ -147,4 +153,9 @@ $paso: $butaca + $espacio;
     width: 16px;
     height: 14px;
   }
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }

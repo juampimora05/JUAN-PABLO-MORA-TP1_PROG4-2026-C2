@@ -27,6 +27,9 @@ export class MapaButacas {
   // Claves de las butacas que eligió el usuario
   seleccionadas = input<Set<string>>(new Set());
 
+  // Claves que OTRAS personas están eligiendo en este momento (tiempo real)
+  enSeleccion = input<Set<string>>(new Set());
+
   // false = solo mirar (admin); true = se pueden elegir
   seleccionable = input(false);
 
@@ -43,18 +46,22 @@ export class MapaButacas {
     return this.ocupadas().has(this.clave(butaca));
   }
 
+  laEligeOtro(butaca: IButaca) {
+    return this.enSeleccion().has(this.clave(butaca)) && !this.estaSeleccionada(butaca);
+  }
+
   estaSeleccionada(butaca: IButaca) {
     return this.seleccionadas().has(this.clave(butaca));
   }
 
   descripcion(butaca: IButaca) {
     const tipos = { normal: '', vip: ' - VIP', accesible: ' - Accesible' };
-    const estado = this.estaOcupada(butaca) ? ' (ocupada)' : '';
+    const estado = this.estaOcupada(butaca) ? ' (ocupada)' : this.laEligeOtro(butaca) ? ' (otra persona la está eligiendo)' : '';
     return `Fila ${butaca.fila}, butaca ${butaca.numero}${tipos[butaca.tipo]}${estado}`;
   }
 
   tocar(butaca: IButaca) {
-    if (!this.seleccionable() || this.estaOcupada(butaca)) return;
+    if (!this.seleccionable() || this.estaOcupada(butaca) || this.laEligeOtro(butaca)) return;
     this.alternar.emit(butaca);
   }
 }

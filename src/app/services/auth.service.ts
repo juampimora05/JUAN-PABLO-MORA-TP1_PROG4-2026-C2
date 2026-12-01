@@ -67,6 +67,12 @@ export class Auth {
     return data as IPerfil;
   }
 
+  // Vuelve a leer el perfil de la base (ej: después de una compra)
+  async recargarPerfil() {
+    this.perfil.set(null);
+    return this.cargarPerfil();
+  }
+
   // =====================================
   // REGISTRO
   // La fila en "usuarios" la crea un trigger en Supabase

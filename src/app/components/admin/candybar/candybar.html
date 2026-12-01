@@ -1,0 +1,27 @@
+<div class="encabezado-seccion">
+  <div>
+    <h1 class="titulo-pagina">Candy bar</h1>
+    <p class="subtitulo-pagina">Lo que se ofrece en la compra y se retira con el QR de la entrada.</p>
+  </div>
+</div>
+
+<div class="pestanias" role="tablist">
+  @for (p of pestanias; track p.id) {
+    <button role="tab" [attr.aria-selected]="pestania() === p.id" [class.activa]="pestania() === p.id" (click)="pestania.set(p.id)">
+      {{ p.nombre }}
+      <span class="cantidad">{{ cantidad(p.id) }}</span>
+    </button>
+  }
+</div>
+
+@switch (pestania()) {
+  @case ('combos') {
+    <app-combos-candy [combos]="combos()" [productos]="productos()" (cambio)="recargar()" />
+  }
+  @case ('productos') {
+    <app-productos-candy [productos]="productos()" [categorias]="categorias()" (cambio)="recargar()" />
+  }
+  @case ('categorias') {
+    <app-categorias-candy [categorias]="categorias()" [productos]="productos()" (cambio)="recargar()" />
+  }
+}

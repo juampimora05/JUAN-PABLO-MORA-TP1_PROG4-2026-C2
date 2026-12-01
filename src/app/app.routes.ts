@@ -36,6 +36,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/publico/detalle-pelicula/detalle-pelicula').then((m) => m.DetallePelicula),
       },
+      {
+        // Compra: abierta a anónimos (consigna: "pueden comprar siendo anónimos")
+        path: 'comprar/:id',
+        loadComponent: () => import('./components/publico/compra/compra').then((m) => m.Compra),
+      },
     ],
   },
   {

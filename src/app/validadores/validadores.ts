@@ -84,3 +84,29 @@ export function rangoDeFechas(campoDesde: string, campoHasta: string, maxDias: n
     return dias > maxDias ? { rangoLargo: maxDias } : null;
   };
 }
+
+// Exactamente N dígitos (ignora espacios): número de tarjeta, CVV
+export function digitosExactos(cantidad: number): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+    const digitos = String(control.value).replace(/\s/g, '');
+    return /^\d+$/.test(digitos) && digitos.length === cantidad ? null : { digitosExactos: cantidad };
+  };
+}
+
+// Vencimiento 'MM/AA' que no esté vencido
+export function vencimientoValido(): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+    const partes = /^(\d{2})\/(\d{2})$/.exec(control.value);
+    if (!partes) return { vencimiento: true };
+
+    const mes = Number(partes[1]);
+    const anio = 2000 + Number(partes[2]);
+    if (mes < 1 || mes > 12) return { vencimiento: true };
+
+    // Vale hasta el último día del mes de vencimiento
+    const fin = new Date(anio, mes, 0, 23, 59, 59);
+    return fin >= new Date() ? null : { vencida: true };
+  };
+}

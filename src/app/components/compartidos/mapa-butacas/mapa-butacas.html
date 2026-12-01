@@ -17,8 +17,9 @@
                 [class]="'butaca ' + butaca.tipo"
                 [class.ocupada]="estaOcupada(butaca)"
                 [class.elegida]="estaSeleccionada(butaca)"
-                [class.clickeable]="seleccionable() && !estaOcupada(butaca)"
-                [disabled]="!seleccionable() || estaOcupada(butaca)"
+                [class.de-otro]="laEligeOtro(butaca)"
+                [class.clickeable]="seleccionable() && !estaOcupada(butaca) && !laEligeOtro(butaca)"
+                [disabled]="!seleccionable() || estaOcupada(butaca) || laEligeOtro(butaca)"
                 [title]="descripcion(butaca)"
                 [attr.aria-label]="descripcion(butaca)"
                 [attr.aria-pressed]="estaSeleccionada(butaca)"
@@ -39,6 +40,7 @@
     <span><i class="butaca accesible"></i> Accesible</span>
     @if (seleccionable()) {
       <span><i class="butaca elegida"></i> Tu elección</span>
+      <span><i class="butaca de-otro"></i> La está eligiendo otra persona</span>
       <span><i class="butaca ocupada"></i> Ocupada</span>
     }
   </div>
