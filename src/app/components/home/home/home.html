@@ -1,39 +1,51 @@
-<div class="home-layout">
-  <header class="navbar">
-    <div class="brand">
-      <h1>GRAN SALA</h1>
-    </div>
+<div class="pagina">
+  <header class="barra">
+    <a class="marca" href="/">Gran Sala</a>
 
-    <div class="navbar-actions">
-      <div class="search-container">
-        <span class="search-icon">🔍</span>
-        <input
-          type="text"
-          placeholder="Buscar por nombre o género..."
-          (input)="buscarPorGenero($event)"
-        >
-      </div>
+    <label class="buscador">
+      <app-icono nombre="buscar" [tamano]="18" />
+      <input type="search" placeholder="Buscar película o género" (input)="buscarPorGenero($event)">
+    </label>
 
+    <nav class="acciones">
       @if (authS.perfil(); as perfil) {
-        <span class="saludo">Hola, {{ perfil.nombre }}</span>
-
         @if (authS.esAdmin()) {
-          <button class="btn-logout" (click)="irAlAdmin()">⚙️ Admin</button>
+          <button class="btn btn-fantasma" (click)="irAlAdmin()">
+            <app-icono nombre="panel" [tamano]="16" />
+            Panel admin
+          </button>
         }
 
-        <button class="btn-logout" (click)="cerrarSesion()" title="Cerrar sesión">
-          <span class="icon">🚪</span> Salir
+        <div class="usuario">
+          <span class="avatar">{{ perfil.nombre.charAt(0) }}{{ perfil.apellido.charAt(0) }}</span>
+          <span class="nombre">{{ perfil.nombre }}</span>
+        </div>
+
+        <button class="btn btn-icono" title="Cerrar sesión" aria-label="Cerrar sesión" (click)="cerrarSesion()">
+          <app-icono nombre="salir" [tamano]="16" />
         </button>
       } @else {
-        <button class="btn-logout" (click)="irALogin()">
-          <span class="icon">👤</span> Ingresar
+        <button class="btn btn-fantasma" (click)="irALogin()">Iniciar sesión</button>
+        <button class="btn btn-primario" (click)="irALogin()">
+          <app-icono nombre="usuario" [tamano]="16" />
+          Ingresar
         </button>
       }
-    </div>
+    </nav>
   </header>
 
-  <main class="content-area">
-    <!-- La cartelera dinámica se arma en la fase 5 -->
-    <p class="proximamente">La cartelera se está preparando 🎬</p>
+  <main class="contenido">
+    <div class="encabezado-seccion">
+      <div>
+        <h1 class="titulo-pagina">En cartelera</h1>
+        <p class="subtitulo-pagina">Elegí tu película y reservá tus butacas.</p>
+      </div>
+    </div>
+
+    <!-- La grilla de películas se arma en la fase 5 -->
+    <div class="tarjeta vacio">
+      <app-icono nombre="pelicula" [tamano]="36" [grosor]="1.5" />
+      <p>Muy pronto vas a ver acá las películas en cartelera.</p>
+    </div>
   </main>
 </div>

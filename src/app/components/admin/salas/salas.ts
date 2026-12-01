@@ -1,15 +1,16 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import ISala from '../../../interfaces/Sala';
 import { SalaService } from '../../../services/sala.service';
 import { Mensajes } from '../../../services/mensajes.service';
 import { Confirmacion } from '../../../services/confirmacion.service';
 
+import { Icono } from '../../compartidos/icono/icono';
+
 @Component({
   selector: 'app-salas-admin',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, Icono],
   templateUrl: './salas.html',
   styleUrls: ['./salas.scss'],
 })

@@ -1,27 +1,4 @@
-<div class="cinema-container">
-  <!-- Cortinas Laterales para dar contexto de sala -->
-  <div class="curtain curtain-left"></div>
-  <div class="curtain curtain-right"></div>
-
-  <!-- Haz de luz del proyector -->
-  <div class="projector-light"></div>
-
-  <!-- Contenedor con perspectiva para inclinar la pantalla -->
-  <div class="screen-wrapper">
-    <div class="cinema-screen">
-      <div class="screen-content">
-        <router-outlet></router-outlet>
-      </div>
-    </div>
-  </div>
-
-  <!-- Zona inferior con las butacas -->
-  <div class="seats-area">
-    <div class="row-of-seats"></div>
-    <div class="row-of-seats"></div>
-    <div class="row-of-seats front-row"></div>
-  </div>
-</div>
+<router-outlet />
 
 <!-- Avisos y diálogo de confirmación: disponibles en toda la app -->
 <app-mensajes />

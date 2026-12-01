@@ -1,269 +1,130 @@
-
-/* Contenedor principal de la cartelera */
-.home-layout {
-  height: 100%;
-  width: 100%;
-  overflow-y: auto;
-  background-color: #050505; /* Negro puro, elimina el grisáceo */
-  color: #fff;
-  
-  &::-webkit-scrollbar {
-    width: 8px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    
-    &:hover {
-      background: rgba(229, 9, 20, 0.6);
-    }
-  }
+.pagina {
+  min-height: 100vh;
 }
 
-/* Barra superior fija */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 30px;
-  background: #050505; /* Mismo tono que el fondo para que se funda bien */
-  border-bottom: 1px solid #1a1a1a;
+/* ---------- Barra superior ---------- */
+.barra {
   position: sticky;
   top: 0;
-  z-index: 100;
-
-  .brand h1 {
-    margin: 0;
-    color: #e50914;
-    font-size: 1.8rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
-
-  .search-container {
-    position: relative;
-    width: 250px;
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #888;
-    }
-
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 8px 15px 8px 35px;
-      border-radius: 20px;
-      border: 1px solid #333;
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #fff;
-      outline: none;
-
-      &:focus {
-        border-color: #e50914;
-      }
-    }
-  }
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 68px;
+  padding: 0 32px;
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borde);
 }
 
-/* Área de contenido principal */
-.content-area {
-  padding: 20px 40px 60px;
-}
-
-.section-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-  color: #f1f1f1;
-  border-left: 4px solid #e50914;
-  padding-left: 10px;
-}
-
-/* Grillas de películas */
-.top-movies-section {
-  margin-bottom: 50px;
-}
-
-/* Grilla ajustada para 4 a 6 películas */
-.movie-grid {
-  display: grid;
-  /* minmax en 180px asegura que entren varias tarjetas por fila sin achicarse demasiado */
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 20px;
-  padding: 0 10px;
-}
-
-.top-grid {
-  /* Para las top 3, limitamos a 3 columnas si hay espacio */
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-}
-
-/* Tarjeta individual de película */
-.movie-card {
-  background-color: #1a1a1a;
-  border-radius: 8px;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.marca {
+  font-family: var(--fuente-titulo);
+  font-size: 1.9rem;
+  letter-spacing: 0.06em;
+  color: var(--texto);
 
   &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    text-decoration: none;
+    color: var(--dorado);
+  }
+}
 
-    .overlay {
-      opacity: 1; /* Muestra el botón de compra al pasar el mouse */
-    }
+.buscador {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: var(--texto-tenue);
+  transition: border-color var(--transicion);
+
+  &:focus-within {
+    border-color: var(--dorado);
+    color: var(--dorado);
   }
 
-  .poster-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 2 / 3; /* Proporción estándar de pósters */
-    
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--texto);
+    font-family: var(--fuente);
+    font-size: 0.9rem;
 
-    .overlay {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-
-      .btn-buy {
-        background-color: #e50914;
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-
-        &:hover {
-          background-color: #b20710;
-        }
-      }
-    }
-  }
-
-  .movie-info {
-    padding: 15px;
-
-    h3 {
-      margin: 0 0 5px;
-      font-size: 1.1rem;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .genres {
-      color: #aaa;
-      font-size: 0.85rem;
-      margin: 0 0 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .duration {
-      color: #777;
-      font-size: 0.8rem;
-      margin: 0;
-      font-weight: 600;
+    &::placeholder {
+      color: var(--texto-tenue);
     }
   }
 }
 
-/* Medalla para las más vendidas */
-.badge-top {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: linear-gradient(135deg, #e50914, #90040a);
-  color: white;
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 6px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primario-suave);
+  border: 1px solid var(--primario);
+  color: var(--texto);
   font-size: 0.75rem;
-  font-weight: bold;
-  padding: 5px 10px;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-  z-index: 2;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font-weight: 700;
 }
 
-/* Mensaje cuando no hay películas */
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 40px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  color: #aaa;
-  font-size: 1.1rem;
-}
-
-/* Responsividad para dispositivos móviles */
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    gap: 15px;
-    padding: 15px 20px;
-
-    .search-container {
-      width: 100%;
-    }
-  }
-
-  .content-area {
-    padding: 20px 20px;
-  }
-}
-.saludo {
-  color: #ddd;
+.nombre {
   font-size: 0.9rem;
-  white-space: nowrap;
+  font-weight: 500;
 }
 
-.proximamente {
+/* ---------- Contenido ---------- */
+.contenido {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 24px;
+  color: var(--texto-tenue);
   text-align: center;
-  color: #888;
-  margin-top: 60px;
+
+  p {
+    margin: 0;
+  }
 }
 
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
+@media (max-width: 720px) {
+  .barra {
+    padding: 0 16px;
+    gap: 12px;
+  }
 
-.btn-logout {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid #333;
-  background: transparent;
-  color: #ddd;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s;
-
-  &:hover {
-    border-color: #e50914;
-    color: #fff;
+  .nombre {
+    display: none;
   }
 }

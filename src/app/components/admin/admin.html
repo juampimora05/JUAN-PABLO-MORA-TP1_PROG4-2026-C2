@@ -1,45 +1,29 @@
-<div class="admin-layout">
+<div class="encabezado-seccion">
+  <div>
+    <h1 class="titulo-pagina">Hola, {{ authS.perfil()?.nombre }}</h1>
+    <p class="subtitulo-pagina">¿Qué querés gestionar hoy?</p>
+  </div>
+</div>
 
-  <!-- Barra Superior: Info del Usuario (datos reales del perfil) -->
-  <header class="admin-header">
-    @if (authS.perfil(); as perfil) {
-      <div class="user-info">
-        <div class="avatar">
-          <span>{{ perfil.nombre.charAt(0) }}{{ perfil.apellido.charAt(0) }}</span>
-        </div>
-        <div class="user-details">
-          <h3>{{ perfil.nombre }} {{ perfil.apellido }}</h3>
-          <p>{{ perfil.email }}</p>
-        </div>
+<div class="grilla">
+  @for (seccion of secciones; track seccion.ruta) {
+    @if (seccion.disponible) {
+      <a class="tarjeta seccion" [routerLink]="['/admin', seccion.ruta]">
+        <span class="icono"><app-icono [nombre]="seccion.icono" [tamano]="22" /></span>
+        <h3>{{ seccion.titulo }}</h3>
+        <p>{{ seccion.descripcion }}</p>
+        <span class="ir">
+          Gestionar
+          <app-icono nombre="flecha-der" [tamano]="16" />
+        </span>
+      </a>
+    } @else {
+      <div class="tarjeta seccion deshabilitada">
+        <span class="icono"><app-icono [nombre]="seccion.icono" [tamano]="22" /></span>
+        <h3>{{ seccion.titulo }}</h3>
+        <p>{{ seccion.descripcion }}</p>
+        <span class="etiqueta etiqueta-neutra">Próximamente</span>
       </div>
     }
-
-    <div class="header-actions">
-      <span class="badge-admin">Panel de Control</span>
-      <button class="btn-logout" (click)="irACartelera()">Cartelera</button>
-      <button class="btn-logout" (click)="cerrarSesion()">Salir</button>
-    </div>
-  </header>
-
-  <!-- Contenido Principal: Grilla de Navegación -->
-  <main class="admin-content">
-    <h2>¿Qué deseas gestionar hoy?</h2>
-
-    <div class="dashboard-grid">
-      @for (seccion of secciones; track seccion.ruta) {
-        <div
-          class="dashboard-card"
-          [class.deshabilitada]="!seccion.disponible"
-          (click)="navegarA(seccion)"
-        >
-          <div class="card-icon">{{ seccion.icono }}</div>
-          <h3>{{ seccion.titulo }}</h3>
-          <p>{{ seccion.descripcion }}</p>
-          @if (!seccion.disponible) {
-            <span class="badge-pronto">Próximamente</span>
-          }
-        </div>
-      }
-    </div>
-  </main>
+  }
 </div>

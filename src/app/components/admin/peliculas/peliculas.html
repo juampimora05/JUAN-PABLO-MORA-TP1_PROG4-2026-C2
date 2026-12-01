@@ -1,311 +1,158 @@
-<div class="admin-section">
-
-  <!-- ========================================== -->
-  <!-- VISTA 1: LISTA DE PELÍCULAS                -->
-  <!-- ========================================== -->
-
-  @if (vistaActual() === 'lista') {
-
-    <div class="header-section">
-
-      <div>
-        <a routerLink="/admin" class="link-panel">← Panel</a>
-        <h2>Gestión de Películas</h2>
-        <p class="subtitle">Administrá el catálogo del cine</p>
-      </div>
-
-      <button
-        class="btn-add"
-        (click)="abrirAgregar()"
-      >
-        + Agregar Película
-      </button>
-
+<!-- ========================================== -->
+<!-- VISTA 1: LISTA DE PELÍCULAS                -->
+<!-- ========================================== -->
+@if (vistaActual() === 'lista') {
+  <div class="encabezado-seccion">
+    <div>
+      <h1 class="titulo-pagina">Películas</h1>
+      <p class="subtitulo-pagina">{{ peliculas().length }} películas en el catálogo</p>
     </div>
 
+    <button class="btn btn-primario" (click)="abrirAgregar()">
+      <app-icono nombre="mas" [tamano]="18" />
+      Agregar película
+    </button>
+  </div>
 
-    <div class="table-container">
-
-      <div class="table-header">
-        <div class="col">Título</div>
-        <div class="col">Duración</div>
-        <div class="col">Estado</div>
-        <div class="col actions-col">Acciones</div>
-      </div>
-
-
-      <div class="table-body">
-
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Película</th>
+          <th>Géneros</th>
+          <th>Duración</th>
+          <th>Estado</th>
+          <th class="derecha">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
         @for (peli of peliculas(); track peli.id) {
-
-          <div class="table-row">
-
-            <div class="col title-col">
-              {{ peli.titulo }}
-            </div>
-
-            <div class="col">
-              {{ peli.duracion }} min
-            </div>
-
-            <div class="col">
-
-              <span
-                class="badge"
-                [class.active]="peli.activa"
-                [class.inactive]="!peli.activa"
-              >
-                {{ peli.activa ? 'Activa' : 'Inactiva' }}
+          <tr>
+            <td>
+              <div class="pelicula">
+                <img [src]="peli.imagen" [alt]="'Póster de ' + peli.titulo" class="poster">
+                <strong>{{ peli.titulo }}</strong>
+              </div>
+            </td>
+            <td>
+              <div class="generos">
+                @for (genero of peli.genero; track genero) {
+                  <span class="genero">{{ genero }}</span>
+                }
+              </div>
+            </td>
+            <td class="numero">{{ peli.duracion }} min</td>
+            <td>
+              <span class="etiqueta" [class.etiqueta-exito]="peli.activa" [class.etiqueta-neutra]="!peli.activa">
+                {{ peli.activa ? 'En cartelera' : 'Oculta' }}
               </span>
-
-            </div>
-
-
-            <div class="col actions-col">
-
-              <!-- EDITAR -->
-              <button
-                class="action-btn edit"
-                (click)="abrirEditar(peli)"
-                title="Editar"
-              >
-                ✏️
-              </button>
-
-
-              <!-- ACTIVAR / DESACTIVAR -->
-              <button
-                class="action-btn toggle"
-                (click)="toggleEstado(peli)"
-                [title]="peli.activa ? 'Desactivar' : 'Activar'"
-              >
-                {{ peli.activa ? '👁️' : '🙈' }}
-              </button>
-
-
-              <!-- ELIMINAR -->
-              <button
-                class="action-btn delete"
-                (click)="eliminar(peli)"
-                title="Eliminar"
-              >
-                🗑️
-              </button>
-
-            </div>
-
-          </div>
-
+            </td>
+            <td>
+              <div class="acciones">
+                <button class="btn btn-icono" title="Editar" aria-label="Editar" (click)="abrirEditar(peli)">
+                  <app-icono nombre="editar" [tamano]="16" />
+                </button>
+                <button
+                  class="btn btn-icono"
+                  [title]="peli.activa ? 'Ocultar de la cartelera' : 'Mostrar en la cartelera'"
+                  [attr.aria-label]="peli.activa ? 'Ocultar' : 'Mostrar'"
+                  (click)="toggleEstado(peli)"
+                >
+                  <app-icono [nombre]="peli.activa ? 'ojo' : 'ojo-tachado'" [tamano]="16" />
+                </button>
+                <button class="btn btn-icono peligro" title="Eliminar" aria-label="Eliminar" (click)="eliminar(peli)">
+                  <app-icono nombre="eliminar" [tamano]="16" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="vacio">Todavía no hay películas cargadas.</td>
+          </tr>
         }
+      </tbody>
+    </table>
+  </div>
+}
 
-        @empty {
+<!-- ========================================== -->
+<!-- VISTA 2: FORMULARIO                        -->
+<!-- ========================================== -->
+@if (vistaActual() === 'formulario') {
+  <button type="button" class="btn btn-fantasma volver" (click)="volverALista()">
+    <app-icono nombre="flecha-izq" [tamano]="16" />
+    Volver a la lista
+  </button>
 
-          <div class="empty-state">
-            No hay películas cargadas en el sistema.
-          </div>
+  <div class="encabezado-seccion">
+    <h1 class="titulo-pagina">
+      {{ modoFormulario() === 'agregar' ? 'Nueva película' : 'Editar película' }}
+    </h1>
+  </div>
 
+  <form class="tarjeta formulario" [formGroup]="formulario" (ngSubmit)="guardarPelicula()">
+
+    <!-- Columna izquierda: póster -->
+    <div class="columna-poster">
+      <span class="etiqueta-campo">Póster</span>
+
+      <label class="zona-poster" for="imagen">
+        @if (imagenPreview()) {
+          <img [src]="imagenPreview()" alt="Vista previa del póster">
+          <span class="cambiar">Cambiar imagen</span>
+        } @else {
+          <app-icono nombre="imagen" [tamano]="32" [grosor]="1.5" />
+          <span>Subir póster</span>
+          <small>JPG, PNG o WEBP</small>
         }
+      </label>
+      <input type="file" id="imagen" class="oculto" accept="image/png, image/jpeg, image/webp" (change)="seleccionarImagen($event)">
+    </div>
 
+    <!-- Columna derecha: datos -->
+    <div class="columna-datos">
+      <div class="fila-titulo">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input class="input" type="text" id="titulo" formControlName="titulo" placeholder="Ej: El Padrino">
+          <app-error-campo [control]="formulario.controls.titulo" />
+        </div>
+
+        <div class="campo">
+          <label for="duracion">Duración (min)</label>
+          <input class="input" type="number" id="duracion" formControlName="duracion" min="1" placeholder="120">
+          <app-error-campo [control]="formulario.controls.duracion" />
+        </div>
       </div>
 
-    </div>
+      <div class="campo">
+        <label for="genero">Géneros (separados por coma)</label>
+        <input class="input" type="text" id="genero" formControlName="genero" placeholder="Ej: Acción, Ciencia ficción">
+        <app-error-campo [control]="formulario.controls.genero" />
+      </div>
 
-  }
+      <div class="campo">
+        <label for="sinopsis">Sinopsis</label>
+        <textarea class="input" id="sinopsis" rows="5" formControlName="sinopsis" placeholder="Breve descripción de la película"></textarea>
+        <app-error-campo [control]="formulario.controls.sinopsis" />
+      </div>
 
+      <label class="check">
+        <input type="checkbox" formControlName="activa">
+        Mostrar en la cartelera
+      </label>
 
-  <!-- ========================================== -->
-  <!-- VISTA 2: FORMULARIO                        -->
-  <!-- ========================================== -->
-
-  @if (vistaActual() === 'formulario') {
-
-    <div class="form-view">
-
-      <button
-        type="button"
-        class="btn-back"
-        (click)="volverALista()"
-      >
-        ← Volver a la lista
-      </button>
-
-
-      <h2>
-        {{ modoFormulario() === 'agregar'
-          ? 'Agregar Nueva Película'
-          : 'Editar Película'
-        }}
-      </h2>
-
-
-      <form
-        class="admin-form"
-        [formGroup]="formulario"
-        (ngSubmit)="guardarPelicula()"
-      >
-
-
-        <!-- ====================================== -->
-        <!-- TÍTULO Y DURACIÓN                     -->
-        <!-- ====================================== -->
-
-        <div class="form-row">
-
-          <div class="form-group title-group">
-
-            <label for="titulo">
-              Título de la Película
-            </label>
-
-            <input
-              type="text"
-              id="titulo"
-              formControlName="titulo"
-              placeholder="Ej: El Padrino"
-            >
-            <app-error-campo [control]="formulario.controls.titulo" />
-
-          </div>
-
-
-          <div class="form-group duration-group">
-
-            <label for="duracion">
-              Duración (min)
-            </label>
-
-            <input
-              type="number"
-              id="duracion"
-              formControlName="duracion"
-              min="1"
-              placeholder="Ej: 120"
-            >
-            <app-error-campo [control]="formulario.controls.duracion" />
-
-          </div>
-
-        </div>
-
-
-        <!-- ====================================== -->
-        <!-- IMAGEN Y GÉNEROS                      -->
-        <!-- ====================================== -->
-
-        <div class="movie-data-row">
-
-          <!-- COLUMNA DEL PÓSTER -->
-          <div class="poster-section">
-
-            <label for="imagen">
-              Póster de la Película
-            </label>
-
-            <input
-              type="file"
-              id="imagen"
-              accept="image/png, image/jpeg, image/webp"
-              (change)="seleccionarImagen($event)"
-            >
-
-            @if (imagenPreview()) {
-
-              <div class="image-preview">
-
-                <img
-                  [src]="imagenPreview()"
-                  alt="Vista previa del póster"
-                >
-
-              </div>
-
-            }
-
-          </div>
-
-
-          <!-- COLUMNA DE INFORMACIÓN -->
-          <div class="movie-info-section">
-
-            <div class="form-group">
-
-              <label for="genero">
-                Géneros (separados por coma)
-              </label>
-
-              <input
-                type="text"
-                id="genero"
-                formControlName="genero"
-                placeholder="Ej: Acción, Ciencia Ficción"
-              >
-            <app-error-campo [control]="formulario.controls.genero" />
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="sinopsis">
-                Sinopsis
-              </label>
-
-              <textarea
-                id="sinopsis"
-                rows="5"
-                formControlName="sinopsis"
-                placeholder="Breve descripción de la película..."
-              ></textarea>
-            <app-error-campo [control]="formulario.controls.sinopsis" />
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ====================================== -->
-        <!-- ESTADO                                -->
-        <!-- ====================================== -->
-
-        <div class="form-group checkbox-group">
-
-          <label class="checkbox-label">
-
-            <input
-              type="checkbox"
-              formControlName="activa"
-            >
-
-            <span class="checkmark"></span>
-
-            Película Activa (Visible en cartelera)
-
-          </label>
-
-        </div>
-
-
-        <!-- ====================================== -->
-        <!-- GUARDAR                               -->
-        <!-- ====================================== -->
-
-        <button
-          type="submit"
-          class="btn-save"
-          [disabled]="guardando()"
-        >
-          {{ modoFormulario() === 'agregar'
-            ? 'Crear Película'
-            : 'Guardar Cambios'
-          }}
+      <div class="botones">
+        <button type="button" class="btn btn-secundario" (click)="volverALista()">Cancelar</button>
+        <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+          @if (guardando()) {
+            Guardando...
+          } @else {
+            {{ modoFormulario() === 'agregar' ? 'Crear película' : 'Guardar cambios' }}
+          }
         </button>
-
-      </form>
-
+      </div>
     </div>
-
-  }
-
-</div>
+  </form>
+}

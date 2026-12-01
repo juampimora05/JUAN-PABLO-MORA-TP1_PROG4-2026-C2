@@ -1,109 +1,65 @@
-.inicio-content {
-  position: relative;
-  z-index: 2;
-  height: 100%; /* Obliga al contenedor a usar toda la altura de la pantalla negra */
+:host {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: center; /* Centra verticalmente */
-  align-items: center; /* Centra horizontalmente */
-  animation: fadeIn 0.8s ease-out;
-
-  h1 {
-    font-size: 5.5rem;
-    font-weight: 900;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 12px;
-    margin: 0 0 10px;
-    /* Efecto 3D y resplandor estilo cine */
-    text-shadow: 
-      3px 3px 0px #e50914, 
-      6px 6px 0px rgba(144, 4, 10, 0.6),
-      0 0 25px rgba(229, 9, 20, 0.5);
-
-    @media (max-width: 768px) {
-      font-size: 3rem;
-      letter-spacing: 6px;
-    }
-  }
-
-  .subtitle {
-    color: #cccccc;
-    font-size: 1.3rem;
-    font-weight: 300;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 50px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
-  }
-
-  .actions {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 28px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-
-      .icon {
-        font-size: 1.2rem;
-      }
-
-      &:hover {
-        transform: translateY(-4px) scale(1.03);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
-      }
-
-      &:active {
-        transform: translateY(0) scale(1);
-      }
-
-      /* Botón de Iniciar Sesión */
-      &.btn-primary {
-        background: linear-gradient(135deg, #e50914, #90040a);
-        color: white;
-      }
-
-      /* Botón de Registrarse */
-      &.btn-secondary {
-        background: linear-gradient(135deg, #444, #222);
-        color: white;
-        border: 1px solid #666;
-      }
-
-      /* Botón de Anónimo */
-      &.btn-outline {
-        background: transparent;
-        color: #ffffff;
-        border: 2px solid #ffffff;
-        
-        &:hover {
-          background: rgba(255, 255, 255, 0.1);
-        }
-      }
-    }
-  }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.inicio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  animation: entrar 0.7s ease-out;
+}
+
+.antetitulo {
+  margin: 0 0 8px;
+  color: var(--dorado);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.marquesina {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(4rem, 11vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  color: var(--texto);
+  text-shadow: 0 0 40px rgba(217, 164, 65, 0.25);
+}
+
+.lema {
+  margin: 14px 0 40px;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.invitado {
+  margin-top: 16px;
+}
+
+.beneficio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 40px 0 0;
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

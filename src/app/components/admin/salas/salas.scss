@@ -1,264 +1,38 @@
-.admin-section {
-  padding: 10px;
-  color: #fff;
-  animation: fadeIn 0.4s ease-out;
-  height: 100%;
+.derecha {
+  text-align: right;
 }
 
-/* --- CABECERA DE LA SECCIÓN --- */
-.header-section {
+.numero {
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-suave);
+}
+
+.volver {
+  margin: 0 0 12px -10px;
+}
+
+.formulario {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 560px;
+}
 
-  h2 {
-    font-size: 1.8rem;
-    color: #fff;
-    margin: 0 0 5px;
-    letter-spacing: 1px;
-  }
+.capacidad {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  background: var(--superficie-2);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
 
-  .subtitle {
-    color: #aaa;
-    margin: 0;
-    font-size: 0.95rem;
-  }
-
-  .btn-add {
-    background: transparent;
-    color: #e50914;
-    border: 1px solid #e50914;
-    padding: 10px 20px;
-    border-radius: 4px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: rgba(229, 9, 20, 0.1);
-      box-shadow: 0 0 10px rgba(229, 9, 20, 0.2);
-    }
+  strong {
+    color: var(--texto);
   }
 }
 
-/* --- TABLA DE SALAS --- */
-.table-container {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid #222;
-  border-radius: 8px;
-  overflow: hidden;
-
-  .table-header {
-    display: flex;
-    background: #111;
-    padding: 15px 20px;
-    font-weight: bold;
-    color: #888;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    border-bottom: 1px solid #222;
-  }
-
-  .table-row {
-    display: flex;
-    align-items: center;
-    padding: 15px 20px;
-    border-bottom: 1px solid #1a1a1a;
-    transition: background 0.2s ease;
-
-    &:hover { background: rgba(255, 255, 255, 0.05); }
-    &:last-child { border-bottom: none; }
-  }
-
-  .col {
-    flex: 1;
-    display: flex;
-    align-items: center;
-  }
-
-  /* Centrado específico para distribución y capacidad */
-  .center {
-    justify-content: center;
-    color: #ddd;
-    font-weight: 500;
-  }
-
-  .title-col {
-    flex: 1.5; 
-    font-weight: 600;
-    color: #eee;
-  }
-
-  .actions-col {
-    justify-content: flex-end;
-    gap: 15px;
-  }
-
-  .badge {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 600;
-
-    &.active { color: #ccc; }
-    &.inactive { color: #666; }
-  }
-
-  .action-btn {
-    background: transparent;
-    border: none;
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 6px;
-    border-radius: 4px;
-    transition: transform 0.2s;
-    opacity: 0.8;
-
-    &:hover {
-      transform: scale(1.15);
-      opacity: 1;
-    }
-  }
-
-  .empty-state {
-    padding: 40px;
-    text-align: center;
-    color: #777;
-  }
-}
-
-/* --- VISTA DE FORMULARIO (TIPO WIREFRAME) --- */
-.form-view {
-  max-width: 500px;
-  margin: 0 auto;
+.botones {
   display: flex;
-  justify-content: center;
-
-  .form-card {
-    width: 100%;
-    border: 1px solid #333;
-    background: rgba(10, 10, 10, 0.6);
-    padding: 30px 40px;
-    border-radius: 8px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-  }
-
-  .form-title {
-    color: #fff;
-    text-align: center;
-    margin-top: 0;
-    margin-bottom: 30px;
-    font-size: 1.4rem;
-    font-weight: 500;
-  }
-
-  .admin-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-
-    .form-row {
-      display: flex;
-      gap: 20px;
-    }
-
-    .form-group {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      
-      label {
-        color: #ccc;
-        font-size: 0.9rem;
-        margin-bottom: 8px;
-        font-weight: 500;
-      }
-
-      input[type="text"], 
-      input[type="number"] {
-        background: transparent;
-        border: 1px solid #444;
-        color: #fff;
-        padding: 10px 15px;
-        border-radius: 4px;
-        outline: none;
-        transition: border-color 0.2s;
-
-        &:focus { border-color: #e50914; }
-      }
-    }
-
-    .capacity-display {
-      margin-top: 10px;
-      margin-bottom: 10px;
-      
-      p {
-        color: #ddd;
-        font-size: 1rem;
-        margin: 0;
-        
-        strong {
-          color: #fff;
-          font-weight: 600;
-        }
-      }
-    }
-
-    .checkbox-group {
-      margin-bottom: 20px;
-
-      .checkbox-label {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-        color: #eee;
-        font-size: 0.95rem;
-
-        input[type="checkbox"] {
-          width: 16px;
-          height: 16px;
-          accent-color: #e50914;
-          cursor: pointer;
-        }
-      }
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 30px;
-      margin-top: 10px;
-
-      .btn-cancel {
-        background: transparent;
-        border: none;
-        color: #aaa;
-        font-weight: 500;
-        font-size: 1rem;
-        cursor: pointer;
-
-        &:hover { color: #fff; }
-      }
-
-      .btn-save {
-        background: transparent;
-        color: #fff;
-        border: none;
-        font-weight: 500;
-        font-size: 1rem;
-        cursor: pointer;
-
-        &:hover { color: #e50914; }
-      }
-    }
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  justify-content: flex-end;
+  gap: 10px;
 }

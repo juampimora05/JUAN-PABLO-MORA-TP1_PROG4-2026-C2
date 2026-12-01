@@ -38,6 +38,8 @@ export class ErrorCampo {
     if (!c.errors || !c.touched) return null;
 
     const e = c.errors;
+    if (e['fechaIncompleta']) return 'Completá la fecha (DD/MM/AAAA).';
+    if (e['fechaInvalida']) return 'Esa fecha no existe.';
     if (e['required']) return 'Este campo es obligatorio.';
     if (e['email']) return 'El email no es válido.';
     if (e['minlength']) return `Mínimo ${e['minlength'].requiredLength} caracteres.`;

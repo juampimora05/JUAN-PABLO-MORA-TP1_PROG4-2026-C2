@@ -1,6 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import IPelicula from '../../../interfaces/Pelicula';
 import { PeliculaService } from '../../../services/pelicula.service';
@@ -8,9 +7,11 @@ import { Mensajes } from '../../../services/mensajes.service';
 import { Confirmacion } from '../../../services/confirmacion.service';
 import { ErrorCampo } from '../../compartidos/error-campo/error-campo';
 
+import { Icono } from '../../compartidos/icono/icono';
+
 @Component({
   selector: 'app-peliculas-admin',
-  imports: [ReactiveFormsModule, RouterLink, ErrorCampo],
+  imports: [ReactiveFormsModule, ErrorCampo, Icono],
   templateUrl: './peliculas.html',
   styleUrls: ['./peliculas.scss'],
 })

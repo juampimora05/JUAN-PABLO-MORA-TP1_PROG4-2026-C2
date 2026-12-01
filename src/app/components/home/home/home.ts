@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Auth } from '../../../services/auth.service';
+import { Icono } from '../../compartidos/icono/icono';
 
 @Component({
-  imports: [],
+  imports: [Icono],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

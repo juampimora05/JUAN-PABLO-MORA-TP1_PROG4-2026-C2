@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { Icono } from '../compartidos/icono/icono';
 
 @Component({
-  imports: [],
+  imports: [Icono],
   selector: 'app-inicio',
   styleUrl: './inicio.scss',
   templateUrl: './inicio.html',

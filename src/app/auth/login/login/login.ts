@@ -5,9 +5,10 @@ import { RouterLink } from '@angular/router';
 import { Auth } from '../../../services/auth.service';
 import IUsuario from '../../../interfaces/Usuario';
 import { ErrorCampo } from '../../../components/compartidos/error-campo/error-campo';
+import { Icono } from '../../../components/compartidos/icono/icono';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, ErrorCampo],
+  imports: [ReactiveFormsModule, RouterLink, ErrorCampo, Icono],
   selector: 'app-login',
   templateUrl: './login.html',
   styleUrls: ['./login.scss'],

@@ -1,14 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { Auth } from '../../../services/auth.service';
 import IUsuario from '../../../interfaces/Usuario';
 import { ErrorCampo } from '../../../components/compartidos/error-campo/error-campo';
+import { Icono } from '../../../components/compartidos/icono/icono';
+import { SelectorFecha } from '../../../components/compartidos/selector-fecha/selector-fecha';
 import { edadEntre, fechaNoFutura, soloLetras } from '../../../validadores/validadores';
 
 @Component({
-  imports: [ReactiveFormsModule, ErrorCampo],
+  imports: [ReactiveFormsModule, RouterLink, ErrorCampo, Icono, SelectorFecha],
   selector: 'app-register',
   templateUrl: './register.html',
   styleUrls: ['./register.scss'],
@@ -18,6 +20,13 @@ export class RegisterComponent {
   router = inject(Router);
 
   cargando = signal(false);
+
+  // Fecha de hoy 'YYYY-MM-DD': el calendario no deja elegir días futuros
+  hoy = new Date().toLocaleDateString('sv-SE'); // formato sueco = 'YYYY-MM-DD' en hora local
+
+  anioSugerido = new Date().getFullYear() - 25;
+
+  tiposDeSangre = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
   formulario = new FormGroup({
     nombre: new FormControl('', [Validators.required, Validators.minLength(2), soloLetras()]),

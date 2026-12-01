@@ -1,109 +1,114 @@
-<div class="admin-section">
-  
-  <!-- ========================================== -->
-  <!-- VISTA 1: LISTADO DE SALAS                  -->
-  <!-- ========================================== -->
-  @if (vistaActual() === 'lista') {
-    <div class="header-section">
-      <div>
-        <a routerLink="/admin" class="link-panel">← Panel</a>
-        <h2>Gestión de Salas</h2>
-        <p class="subtitle">Administrá las salas disponibles</p>
-      </div>
-      <button class="btn-add" (click)="abrirAgregar()">+ Nueva Sala</button>
+<!-- ========================================== -->
+<!-- VISTA 1: LISTADO DE SALAS                  -->
+<!-- ========================================== -->
+@if (vistaActual() === 'lista') {
+  <div class="encabezado-seccion">
+    <div>
+      <h1 class="titulo-pagina">Salas</h1>
+      <p class="subtitulo-pagina">{{ salas().length }} salas configuradas</p>
     </div>
 
-    <div class="table-container">
-      <!-- Cabecera de la tabla -->
-      <div class="table-header">
-        <div class="col title-col">SALA</div>
-        <div class="col center">DISTRIBUCIÓN</div>
-        <div class="col center">CAPACIDAD</div>
-        <div class="col">ESTADO</div>
-        <div class="col actions-col">ACCIÓN</div>
-      </div>
+    <button class="btn btn-primario" (click)="abrirAgregar()">
+      <app-icono nombre="mas" [tamano]="18" />
+      Nueva sala
+    </button>
+  </div>
 
-      <!-- Cuerpo de la tabla -->
-      <div class="table-body">
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Sala</th>
+          <th>Distribución</th>
+          <th>Capacidad</th>
+          <th>Estado</th>
+          <th class="derecha">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
         @for (sala of salas(); track sala.id) {
-          <div class="table-row">
-            <div class="col title-col">{{ sala.nombre }}</div>
-            <div class="col center">{{ sala.filas }} x {{ sala.columnas }}</div>
-            <div class="col center">{{ sala.filas * sala.columnas }}</div>
-            
-            <div class="col">
-              <span class="badge" [class.active]="sala.activa" [class.inactive]="!sala.activa">
+          <tr>
+            <td><strong>{{ sala.nombre }}</strong></td>
+            <td class="numero">{{ sala.filas }} x {{ sala.columnas }}</td>
+            <td class="numero">{{ sala.filas * sala.columnas }} butacas</td>
+            <td>
+              <span class="etiqueta" [class.etiqueta-exito]="sala.activa" [class.etiqueta-neutra]="!sala.activa">
                 {{ sala.activa ? 'Activa' : 'Inactiva' }}
               </span>
-            </div>
-            
-            <div class="col actions-col">
-              <button class="action-btn edit" (click)="abrirEditar(sala)" title="Editar">✏️</button>
-              <button class="action-btn toggle" (click)="toggleEstado(sala)" [title]="sala.activa ? 'Desactivar' : 'Activar'">
-                {{ sala.activa ? '👁️' : '🙈' }}
-              </button>
-              <button class="action-btn delete" (click)="eliminar(sala)" title="Eliminar">🗑️</button>
-            </div>
-          </div>
+            </td>
+            <td>
+              <div class="acciones">
+                <button class="btn btn-icono" title="Editar" aria-label="Editar" (click)="abrirEditar(sala)">
+                  <app-icono nombre="editar" [tamano]="16" />
+                </button>
+                <button
+                  class="btn btn-icono"
+                  [title]="sala.activa ? 'Desactivar' : 'Activar'"
+                  [attr.aria-label]="sala.activa ? 'Desactivar' : 'Activar'"
+                  (click)="toggleEstado(sala)"
+                >
+                  <app-icono [nombre]="sala.activa ? 'ojo' : 'ojo-tachado'" [tamano]="16" />
+                </button>
+                <button class="btn btn-icono peligro" title="Eliminar" aria-label="Eliminar" (click)="eliminar(sala)">
+                  <app-icono nombre="eliminar" [tamano]="16" />
+                </button>
+              </div>
+            </td>
+          </tr>
         } @empty {
-          <div class="empty-state">No hay salas configuradas.</div>
+          <tr>
+            <td colspan="5" class="vacio">No hay salas configuradas.</td>
+          </tr>
         }
+      </tbody>
+    </table>
+  </div>
+}
+
+<!-- ========================================== -->
+<!-- VISTA 2: FORMULARIO ALTA/EDICIÓN           -->
+<!-- ========================================== -->
+@if (vistaActual() === 'formulario') {
+  <button type="button" class="btn btn-fantasma volver" (click)="volverALista()">
+    <app-icono nombre="flecha-izq" [tamano]="16" />
+    Volver a la lista
+  </button>
+
+  <div class="encabezado-seccion">
+    <h1 class="titulo-pagina">{{ modoFormulario() === 'agregar' ? 'Nueva sala' : 'Editar sala' }}</h1>
+  </div>
+
+  <form class="tarjeta formulario" (submit)="guardarSala($event)">
+    <div class="campo">
+      <label for="nombre">Nombre de la sala</label>
+      <input class="input" type="text" id="nombre" name="nombre" [(ngModel)]="salaActual.nombre" placeholder="Ej: Sala 1" required>
+    </div>
+
+    <div class="fila-campos">
+      <div class="campo">
+        <label for="filas">Cantidad de filas</label>
+        <input class="input" type="number" id="filas" name="filas" [(ngModel)]="salaActual.filas" min="1" required>
+      </div>
+      <div class="campo">
+        <label for="columnas">Cantidad de columnas</label>
+        <input class="input" type="number" id="columnas" name="columnas" [(ngModel)]="salaActual.columnas" min="1" required>
       </div>
     </div>
-  }
 
-  <!-- ========================================== -->
-  <!-- VISTA 2: FORMULARIO ALTA/EDICIÓN           -->
-  <!-- ========================================== -->
-  @if (vistaActual() === 'formulario') {
-    <div class="form-view">
-      
-      <!-- Contenedor con borde tipo wireframe -->
-      <div class="form-card">
-        <h2 class="form-title">{{ modoFormulario() === 'agregar' ? 'Nueva Sala' : 'Editar Sala' }}</h2>
+    <p class="capacidad">
+      Capacidad estimada: <strong>{{ capacidadEstimada }} butacas</strong>
+    </p>
 
-        <form class="admin-form" (submit)="guardarSala($event)">
-          
-          <div class="form-group full-width">
-            <label>Nombre de la sala</label>
-            <input type="text" name="nombre" [(ngModel)]="salaActual.nombre" placeholder="Ej: Sala 1" required>
-          </div>
+    <label class="check">
+      <input type="checkbox" name="activa" [(ngModel)]="salaActual.activa">
+      Sala activa
+    </label>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label>Cantidad de filas</label>
-              <input type="number" name="filas" [(ngModel)]="salaActual.filas" min="1" required>
-            </div>
-            <div class="form-group">
-              <label>Cantidad columnas</label>
-              <input type="number" name="columnas" [(ngModel)]="salaActual.columnas" min="1" required>
-            </div>
-          </div>
-
-          <!-- Muestra el cálculo en tiempo real -->
-          <div class="capacity-display">
-            <p>Capacidad estimada: <strong>{{ capacidadEstimada }} butacas</strong></p>
-          </div>
-
-          <div class="form-group checkbox-group">
-            <label class="checkbox-label">
-              <input type="checkbox" name="activa" [(ngModel)]="salaActual.activa">
-              <span class="checkmark"></span>
-              {{ modoFormulario() === 'agregar' ? 'Sala activa' : 'Activa' }}
-            </label>
-          </div>
-
-          <!-- Botonera inferior centrada -->
-          <div class="form-actions">
-            <button type="button" class="btn-cancel" (click)="volverALista()">Cancelar</button>
-            <button type="submit" class="btn-save">
-              {{ modoFormulario() === 'agregar' ? 'Crear Sala' : 'Guardar cambios' }}
-            </button>
-          </div>
-          
-        </form>
-      </div>
-
+    <div class="botones">
+      <button type="button" class="btn btn-secundario" (click)="volverALista()">Cancelar</button>
+      <button type="submit" class="btn btn-primario">
+        {{ modoFormulario() === 'agregar' ? 'Crear sala' : 'Guardar cambios' }}
+      </button>
     </div>
-  }
-</div>
+  </form>
+}
