@@ -1,4 +1,17 @@
-export type Rol = 'admin' | 'empleado' | 'cliente';
+// 'admin', 'empleado' y 'cliente' vienen de fábrica;
+// el admin puede crear otros roles con permisos (tabla "roles")
+export type Rol = string;
+
+export type Permiso =
+  | 'peliculas' | 'salas' | 'funciones' | 'candybar' | 'promociones'
+  | 'reportes' | 'propuestas' | 'roles' | 'validar';
+
+export interface IRol {
+  nombre: string;
+  descripcion: string | null;
+  permisos: Permiso[];
+  es_sistema: boolean;
+}
 
 // Datos que se usan para registrarse / loguearse
 export default interface IUsuario {
@@ -23,4 +36,7 @@ export interface IPerfil {
   tipo_sangre: string;
   color_ojos: string;
   rol: Rol;
+  puntos: number;
+  credito: number;
+  primera_compra_usada: boolean;
 }

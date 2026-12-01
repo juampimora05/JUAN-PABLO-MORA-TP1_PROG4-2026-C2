@@ -42,8 +42,6 @@ export class SalaService {
         .from('salas')
         .insert({
           nombre: sala.nombre,
-          filas: sala.filas,
-          columnas: sala.columnas,
           activa: sala.activa
         })
         .select();
@@ -78,8 +76,6 @@ export class SalaService {
         .from('salas')
         .update({
           nombre: sala.nombre,
-          filas: sala.filas,
-          columnas: sala.columnas,
           activa: sala.activa
         })
         .eq('id', sala.id)

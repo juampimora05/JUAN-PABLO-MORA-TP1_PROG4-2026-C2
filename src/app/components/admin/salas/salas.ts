@@ -7,10 +7,12 @@ import { Mensajes } from '../../../services/mensajes.service';
 import { Confirmacion } from '../../../services/confirmacion.service';
 
 import { Icono } from '../../compartidos/icono/icono';
+import { MapaButacas } from '../../compartidos/mapa-butacas/mapa-butacas';
+import { resumenSala } from '../../../utilidades/plantilla-sala';
 
 @Component({
   selector: 'app-salas-admin',
-  imports: [FormsModule, Icono],
+  imports: [FormsModule, Icono, MapaButacas],
   templateUrl: './salas.html',
   styleUrls: ['./salas.scss'],
 })
@@ -20,12 +22,15 @@ export class Salas implements OnInit {
   confirmacion = inject(Confirmacion);
 
   // SIGNALS en lugar de cdr.detectChanges()
-  vistaActual = signal<'lista' | 'formulario'>('lista');
+  vistaActual = signal<'lista' | 'formulario' | 'mapa'>('lista');
   modoFormulario = signal<'agregar' | 'editar'>('agregar');
   salas = signal<ISala[]>([]);
 
   // Objeto enlazado con [(ngModel)] en el formulario
   salaActual: ISala = this.getSalaVacia();
+
+  // Todas las salas tienen la misma forma: 532 butacas (ver plantilla-sala.ts)
+  readonly resumen = resumenSala();
 
   ngOnInit() {
     this.cargarSalas();
@@ -38,14 +43,13 @@ export class Salas implements OnInit {
   getSalaVacia(): ISala {
     return {
       nombre: '',
-      filas: 0,
-      columnas: 0,
       activa: true,
     };
   }
 
-  get capacidadEstimada(): number {
-    return (this.salaActual.filas || 0) * (this.salaActual.columnas || 0);
+  verMapa(sala: ISala) {
+    this.salaActual = sala;
+    this.vistaActual.set('mapa');
   }
 
   abrirAgregar() {
@@ -70,8 +74,8 @@ export class Salas implements OnInit {
   async guardarSala(event: Event) {
     event.preventDefault();
 
-    if (!this.salaActual.nombre || this.salaActual.filas <= 0 || this.salaActual.columnas <= 0) {
-      this.mensajes.error('Completá correctamente los datos de la sala.');
+    if (!this.salaActual.nombre.trim()) {
+      this.mensajes.error('Escribí el nombre de la sala.');
       return;
     }
 

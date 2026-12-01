@@ -4,7 +4,12 @@
 
 .numero {
   font-variant-numeric: tabular-nums;
-  color: var(--texto-suave);
+}
+
+.detalle {
+  margin-left: 6px;
+  color: var(--texto-tenue);
+  font-size: 0.82rem;
 }
 
 .volver {
@@ -19,12 +24,19 @@
 }
 
 .capacidad {
+  display: flex;
+  gap: 10px;
   margin: 0;
   padding: 12px 14px;
   border-radius: var(--radio);
   background: var(--superficie-2);
   color: var(--texto-suave);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+
+  app-icono {
+    margin-top: 2px;
+    color: var(--dorado);
+  }
 
   strong {
     color: var(--texto);
@@ -35,4 +47,35 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dato {
+  padding: 16px 18px;
+
+  span {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+  }
+
+  strong {
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    font-weight: 400;
+  }
+
+  &.vip strong {
+    color: var(--dorado);
+  }
+
+  &.accesible strong {
+    color: #6fa3ff;
+  }
 }

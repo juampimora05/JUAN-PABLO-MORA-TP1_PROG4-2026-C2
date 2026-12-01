@@ -5,7 +5,9 @@
   <div class="encabezado-seccion">
     <div>
       <h1 class="titulo-pagina">Salas</h1>
-      <p class="subtitulo-pagina">{{ salas().length }} salas configuradas</p>
+      <p class="subtitulo-pagina">
+        {{ salas().length }} salas &middot; todas con la misma distribución de {{ resumen.total }} butacas
+      </p>
     </div>
 
     <button class="btn btn-primario" (click)="abrirAgregar()">
@@ -19,8 +21,7 @@
       <thead>
         <tr>
           <th>Sala</th>
-          <th>Distribución</th>
-          <th>Capacidad</th>
+          <th>Butacas</th>
           <th>Estado</th>
           <th class="derecha">Acciones</th>
         </tr>
@@ -29,8 +30,10 @@
         @for (sala of salas(); track sala.id) {
           <tr>
             <td><strong>{{ sala.nombre }}</strong></td>
-            <td class="numero">{{ sala.filas }} x {{ sala.columnas }}</td>
-            <td class="numero">{{ sala.filas * sala.columnas }} butacas</td>
+            <td class="numero">
+              {{ resumen.total }}
+              <span class="detalle">({{ resumen.vip }} VIP, {{ resumen.accesibles }} accesibles)</span>
+            </td>
             <td>
               <span class="etiqueta" [class.etiqueta-exito]="sala.activa" [class.etiqueta-neutra]="!sala.activa">
                 {{ sala.activa ? 'Activa' : 'Inactiva' }}
@@ -38,6 +41,9 @@
             </td>
             <td>
               <div class="acciones">
+                <button class="btn btn-icono" title="Ver distribución" aria-label="Ver distribución" (click)="verMapa(sala)">
+                  <app-icono nombre="sala" [tamano]="16" />
+                </button>
                 <button class="btn btn-icono" title="Editar" aria-label="Editar" (click)="abrirEditar(sala)">
                   <app-icono nombre="editar" [tamano]="16" />
                 </button>
@@ -57,7 +63,7 @@
           </tr>
         } @empty {
           <tr>
-            <td colspan="5" class="vacio">No hay salas configuradas.</td>
+            <td colspan="4" class="vacio">No hay salas configuradas.</td>
           </tr>
         }
       </tbody>
@@ -84,24 +90,15 @@
       <input class="input" type="text" id="nombre" name="nombre" [(ngModel)]="salaActual.nombre" placeholder="Ej: Sala 1" required>
     </div>
 
-    <div class="fila-campos">
-      <div class="campo">
-        <label for="filas">Cantidad de filas</label>
-        <input class="input" type="number" id="filas" name="filas" [(ngModel)]="salaActual.filas" min="1" required>
-      </div>
-      <div class="campo">
-        <label for="columnas">Cantidad de columnas</label>
-        <input class="input" type="number" id="columnas" name="columnas" [(ngModel)]="salaActual.columnas" min="1" required>
-      </div>
-    </div>
-
     <p class="capacidad">
-      Capacidad estimada: <strong>{{ capacidadEstimada }} butacas</strong>
+      <app-icono nombre="info" [tamano]="16" />
+      Todas las salas tienen la misma distribución: 20 filas (A a T) con
+      <strong>{{ resumen.total }} butacas</strong>. Las filas R, S y T son VIP y las filas J y K son accesibles.
     </p>
 
     <label class="check">
       <input type="checkbox" name="activa" [(ngModel)]="salaActual.activa">
-      Sala activa
+      Sala activa (se le pueden asignar funciones)
     </label>
 
     <div class="botones">
@@ -111,4 +108,44 @@
       </button>
     </div>
   </form>
+}
+
+<!-- ========================================== -->
+<!-- VISTA 3: DISTRIBUCIÓN DE BUTACAS           -->
+<!-- ========================================== -->
+@if (vistaActual() === 'mapa') {
+  <button type="button" class="btn btn-fantasma volver" (click)="volverALista()">
+    <app-icono nombre="flecha-izq" [tamano]="16" />
+    Volver a la lista
+  </button>
+
+  <div class="encabezado-seccion">
+    <div>
+      <h1 class="titulo-pagina">{{ salaActual.nombre }}</h1>
+      <p class="subtitulo-pagina">Distribución de butacas</p>
+    </div>
+  </div>
+
+  <div class="resumen">
+    <div class="tarjeta dato">
+      <span>Total</span>
+      <strong>{{ resumen.total }}</strong>
+    </div>
+    <div class="tarjeta dato">
+      <span>Comunes</span>
+      <strong>{{ resumen.normales }}</strong>
+    </div>
+    <div class="tarjeta dato vip">
+      <span>VIP (filas R, S, T)</span>
+      <strong>{{ resumen.vip }}</strong>
+    </div>
+    <div class="tarjeta dato accesible">
+      <span>Accesibles (filas J, K)</span>
+      <strong>{{ resumen.accesibles }}</strong>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <app-mapa-butacas />
+  </div>
 }

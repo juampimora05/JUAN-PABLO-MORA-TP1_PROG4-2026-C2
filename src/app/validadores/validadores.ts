@@ -51,3 +51,21 @@ export function soloLetras(): ValidatorFn {
     return valido ? null : { soloLetras: true };
   };
 }
+
+// Al menos un elemento elegido (para listas como los géneros)
+export function minimoUno(): ValidatorFn {
+  return (control: AbstractControl) => {
+    const valor = control.value as unknown[] | null;
+    return valor && valor.length > 0 ? null : { minimoUno: true };
+  };
+}
+
+// La fecha tiene que ser posterior a hoy (ej: estreno con preventa)
+export function fechaFutura(): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+
+    const hoy = new Date().toLocaleDateString('sv-SE'); // 'YYYY-MM-DD'
+    return control.value > hoy ? null : { noEsFutura: true };
+  };
+}

@@ -20,6 +20,7 @@
         <tr>
           <th>Película</th>
           <th>Géneros</th>
+          <th>Clasif.</th>
           <th>Duración</th>
           <th>Estado</th>
           <th class="derecha">Acciones</th>
@@ -31,7 +32,17 @@
             <td>
               <div class="pelicula">
                 <img [src]="peli.imagen" [alt]="'Póster de ' + peli.titulo" class="poster">
-                <strong>{{ peli.titulo }}</strong>
+                <div>
+                  <strong>{{ peli.titulo }}</strong>
+                  @if (esProximamente(peli)) {
+                    <small class="estreno">
+                      Estreno {{ peli.fecha_estreno | date: 'd MMM yyyy' }}
+                      @if (peli.preventa_activa) {
+                        &middot; Preventa
+                      }
+                    </small>
+                  }
+                </div>
               </div>
             </td>
             <td>
@@ -41,11 +52,16 @@
                 }
               </div>
             </td>
-            <td class="numero">{{ peli.duracion }} min</td>
+            <td><span class="clasificacion">{{ peli.clasificacion }}</span></td>
+            <td class="numero">{{ peli.duracion | duracion }}</td>
             <td>
-              <span class="etiqueta" [class.etiqueta-exito]="peli.activa" [class.etiqueta-neutra]="!peli.activa">
-                {{ peli.activa ? 'En cartelera' : 'Oculta' }}
-              </span>
+              @if (!peli.activa) {
+                <span class="etiqueta etiqueta-neutra">Oculta</span>
+              } @else if (esProximamente(peli)) {
+                <span class="etiqueta etiqueta-dorada">Próximamente</span>
+              } @else {
+                <span class="etiqueta etiqueta-exito">En cartelera</span>
+              }
             </td>
             <td>
               <div class="acciones">
@@ -68,7 +84,7 @@
           </tr>
         } @empty {
           <tr>
-            <td colspan="5" class="vacio">Todavía no hay películas cargadas.</td>
+            <td colspan="6" class="vacio">Todavía no hay películas cargadas.</td>
           </tr>
         }
       </tbody>
@@ -127,15 +143,65 @@
       </div>
 
       <div class="campo">
-        <label for="genero">Géneros (separados por coma)</label>
-        <input class="input" type="text" id="genero" formControlName="genero" placeholder="Ej: Acción, Ciencia ficción">
-        <app-error-campo [control]="formulario.controls.genero" />
+        <label for="clasificacion">Clasificación</label>
+        <select class="input" id="clasificacion" formControlName="clasificacion">
+          @for (c of clasificaciones; track c.valor) {
+            <option [value]="c.valor">{{ c.texto }}</option>
+          }
+        </select>
       </div>
+
+      <fieldset class="campo">
+        <legend>Géneros</legend>
+        <div class="opciones-generos">
+          @for (genero of opcionesGeneros(); track genero) {
+            <button
+              type="button"
+              class="chip"
+              [class.activo]="tieneGenero(genero)"
+              [attr.aria-pressed]="tieneGenero(genero)"
+              (click)="alternarGenero(genero)"
+            >
+              @if (tieneGenero(genero)) {
+                <app-icono nombre="check" [tamano]="14" [grosor]="2.5" />
+              }
+              {{ genero }}
+            </button>
+          }
+        </div>
+        <app-error-campo [control]="formulario.controls.genero" />
+      </fieldset>
 
       <div class="campo">
         <label for="sinopsis">Sinopsis</label>
         <textarea class="input" id="sinopsis" rows="5" formControlName="sinopsis" placeholder="Breve descripción de la película"></textarea>
         <app-error-campo [control]="formulario.controls.sinopsis" />
+      </div>
+
+      <div class="bloque-estreno">
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="estreno">Fecha de estreno (opcional)</label>
+            <app-selector-fecha idInput="estreno" formControlName="fecha_estreno" />
+            <app-error-campo [control]="formulario.controls.fecha_estreno" />
+            <small class="ayuda">Si es posterior a hoy, la película aparece en "Próximamente".</small>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" formControlName="preventa_activa">
+          Habilitar preventa (se vende desde 7 días antes del estreno)
+        </label>
+
+        @if (formulario.controls.preventa_activa.value) {
+          <div class="fila-campos">
+            <div class="campo">
+              <label for="precio_preventa">Precio especial de preventa ($)</label>
+              <input class="input" type="number" id="precio_preventa" formControlName="precio_preventa" min="1" placeholder="Ej: 4000">
+              <app-error-campo [control]="formulario.controls.precio_preventa" />
+            </div>
+          </div>
+        }
       </div>
 
       <label class="check">

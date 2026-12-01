@@ -44,7 +44,11 @@ export class PeliculaService {
           imagen: pelicula.imagen,
           genero: pelicula.genero,
           duracion: pelicula.duracion,
-          activa: pelicula.activa
+          activa: pelicula.activa,
+          clasificacion: pelicula.clasificacion,
+          fecha_estreno: pelicula.fecha_estreno,
+          preventa_activa: pelicula.preventa_activa,
+          precio_preventa: pelicula.precio_preventa
         })
         .select();
 
@@ -81,7 +85,11 @@ export class PeliculaService {
           imagen: pelicula.imagen,
           genero: pelicula.genero,
           duracion: pelicula.duracion,
-          activa: pelicula.activa
+          activa: pelicula.activa,
+          clasificacion: pelicula.clasificacion,
+          fecha_estreno: pelicula.fecha_estreno,
+          preventa_activa: pelicula.preventa_activa,
+          precio_preventa: pelicula.precio_preventa
         })
         .eq('id', pelicula.id)
         .select();

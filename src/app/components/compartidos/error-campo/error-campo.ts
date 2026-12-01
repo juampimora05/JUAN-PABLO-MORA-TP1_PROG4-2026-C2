@@ -49,6 +49,8 @@ export class ErrorCampo {
     if (e['fechaFutura']) return 'La fecha no puede ser futura.';
     if (e['edadMinima']) return `Tenés que tener al menos ${e['edadMinima']} años.`;
     if (e['edadMaxima']) return 'Revisá la fecha, la edad no es válida.';
+    if (e['minimoUno']) return 'Elegí al menos una opción.';
+    if (e['noEsFutura']) return 'Tiene que ser una fecha posterior a hoy.';
     if (e['soloLetras']) return 'Solo se permiten letras.';
     return 'Valor inválido.';
   }
