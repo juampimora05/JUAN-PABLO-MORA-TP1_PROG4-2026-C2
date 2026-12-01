@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard } from './guards/rol-guard';
+import { adminGuard, empleadoGuard } from './guards/rol-guard';
 
 export const routes: Routes = [
   {
@@ -48,6 +48,12 @@ export const routes: Routes = [
     path: 'admin',
     loadChildren: () => import('./components/admin/admin.routes'),
     canActivate: [adminGuard],
+  },
+  {
+    // Validador de entradas y candy: empleados (y el admin)
+    path: 'empleado',
+    loadComponent: () => import('./components/empleado/validador/validador').then((m) => m.Validador),
+    canActivate: [empleadoGuard],
   },
   {
     path: '**',

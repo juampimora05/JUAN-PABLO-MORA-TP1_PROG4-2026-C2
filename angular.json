@@ -41,7 +41,8 @@
               "raf",
               "rgbcolor",
               "html2canvas",
-              "dompurify"
+              "dompurify",
+              "html5-qrcode"
             ]
           },
           "configurations": {

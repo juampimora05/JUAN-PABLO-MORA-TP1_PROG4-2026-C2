@@ -151,9 +151,10 @@ export class Auth {
 
     if (perfil?.rol === 'admin') {
       this.router.navigateByUrl('/admin');
+    } else if (perfil?.rol === 'empleado') {
+      // El empleado va directo al validador de QR
+      this.router.navigateByUrl('/empleado');
     } else {
-      // empleado y cliente por ahora van a la cartelera
-      // (la pantalla de empleado se crea en la fase 9)
       this.router.navigateByUrl('/home');
     }
   }
