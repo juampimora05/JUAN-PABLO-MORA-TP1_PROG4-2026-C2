@@ -1,0 +1,17 @@
+<div class="contenedor-mensajes" aria-live="polite">
+  @for (mensaje of mensajesS.lista(); track mensaje.id) {
+    <div class="mensaje" [class]="mensaje.tipo" role="status">
+      <span class="icono">
+        @switch (mensaje.tipo) {
+          @case ('exito') { <app-icono nombre="check" [tamano]="16" [grosor]="2.5" /> }
+          @case ('error') { <app-icono nombre="alerta" [tamano]="16" /> }
+          @default { <app-icono nombre="info" [tamano]="16" /> }
+        }
+      </span>
+      <span class="texto">{{ mensaje.texto }}</span>
+      <button class="cerrar" aria-label="Cerrar aviso" (click)="mensajesS.quitar(mensaje.id)">
+        <app-icono nombre="cerrar" [tamano]="14" />
+      </button>
+    </div>
+  }
+</div>

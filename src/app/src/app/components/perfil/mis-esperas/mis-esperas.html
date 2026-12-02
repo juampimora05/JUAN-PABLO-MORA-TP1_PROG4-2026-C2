@@ -1,0 +1,46 @@
+@if (cargando()) {
+  <p class="vacio">Revisando tus listas...</p>
+} @else {
+  <p class="explicacion">
+    Cuando una función agotada libera butacas, avisamos al primero de la lista. Tiene <strong>15 minutos</strong>
+    para comprar; si no, el turno pasa al siguiente.
+  </p>
+
+  <section class="esperas">
+    @for (e of esperas(); track e.funcion_id) {
+      <article class="espera" [class.turno]="e.estado === 'notificado'">
+        <img [src]="e.imagen" [alt]="'Póster de ' + e.titulo" appImagenRespaldo>
+
+        <div class="datos">
+          <h2>{{ e.titulo }}</h2>
+          <p>{{ e.inicio | date: "EEEE d 'de' MMMM · HH:mm" }} h · {{ e.sala }}</p>
+        </div>
+
+        @if (e.estado === 'notificado') {
+          <div class="lugar">
+            <span class="rotulo">Es tu turno</span>
+            <strong class="reloj">{{ restante(e) }}</strong>
+            <a class="btn btn-primario" [routerLink]="['/comprar', e.funcion_id]">
+              <app-icono nombre="entrada" [tamano]="16" />
+              Comprar ahora
+            </a>
+          </div>
+        } @else {
+          <div class="lugar">
+            <span class="rotulo">Tu lugar</span>
+            <strong class="posicion">{{ e.posicion }}º</strong>
+          </div>
+        }
+
+        <button class="btn btn-icono" title="Salir de la lista" aria-label="Salir de la lista" (click)="salir(e)">
+          <app-icono nombre="cerrar" [tamano]="16" />
+        </button>
+      </article>
+    } @empty {
+      <div class="vacio">
+        <app-icono nombre="reloj" [tamano]="32" />
+        <p>No estás en ninguna lista de espera. Si una función está agotada, tocala para anotarte.</p>
+      </div>
+    }
+  </section>
+}

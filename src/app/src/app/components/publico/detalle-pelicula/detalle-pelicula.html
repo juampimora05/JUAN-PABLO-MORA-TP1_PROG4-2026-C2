@@ -1,0 +1,166 @@
+@if (cargando()) {
+  <div class="cargando-pagina">Cargando...</div>
+} @else if (pelicula(); as peli) {
+
+  <!-- ========== CABECERA ========== -->
+  <section class="cabecera">
+    <img class="fondo" [src]="peli.imagen" alt="" aria-hidden="true" appImagenRespaldo>
+
+    <div class="cabecera-contenido">
+      <img class="poster" [src]="peli.imagen" [alt]="'Póster de ' + peli.titulo" appImagenRespaldo>
+
+      <div class="info">
+        <a routerLink="/home" class="volver">
+          <app-icono nombre="flecha-izq" [tamano]="16" />
+          Cartelera
+        </a>
+
+        <h1>{{ peli.titulo }}</h1>
+
+        <div class="datos">
+          <span class="clasificacion">{{ peli.clasificacion }}</span>
+          <span>{{ peli.duracion | duracion }}</span>
+          <span>{{ peli.genero.join(', ') }}</span>
+        </div>
+
+        @if (resenas().length > 0) {
+          <div class="puntaje">
+            <app-estrellas [valor]="promedio()" [tamano]="18" />
+            <strong>{{ promedio() }}</strong>
+            <span>({{ resenas().length }} {{ resenas().length === 1 ? 'reseña' : 'reseñas' }})</span>
+          </div>
+        }
+
+        <p class="sinopsis">{{ peli.sinopsis }}</p>
+
+        <!-- Avisos de venta y edad -->
+        @if (estado() === 'preventa') {
+          <p class="aviso dorado">
+            <app-icono nombre="entrada" [tamano]="16" />
+            Preventa: {{ peli.precio_preventa | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }} por entrada hasta el
+            estreno, el {{ peli.fecha_estreno | date: "d 'de' MMMM" }}.
+          </p>
+        } @else if (estado() === 'proximamente') {
+          <p class="aviso">
+            <app-icono nombre="calendario" [tamano]="16" />
+            Se estrena el {{ peli.fecha_estreno | date: "d 'de' MMMM" }}.
+            @if (peli.preventa_activa && aperturaPreventa()) {
+              La preventa abre el {{ aperturaPreventa() | date: "d 'de' MMMM" }}.
+            } @else {
+              Todavía no está a la venta.
+            }
+          </p>
+        }
+
+        @if (edadRequerida() > 0) {
+          <p class="aviso" [class.error]="bloqueadoPorEdad()">
+            <app-icono nombre="alerta" [tamano]="16" />
+            @if (bloqueadoPorEdad()) {
+              Esta película es para mayores de {{ edadRequerida() }} años: no podés comprar entradas.
+            } @else {
+              Apta para mayores de {{ edadRequerida() }} años. Los menores no pueden comprar entradas.
+            }
+          </p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <main class="contenido">
+
+    <!-- ========== FUNCIONES ========== -->
+    <section class="seccion">
+      <h2 class="titulo-pagina">Tira de entradas</h2>
+
+      @if (dias().length === 0) {
+        <div class="tarjeta vacio">
+          <app-icono nombre="reloj" [tamano]="32" [grosor]="1.5" />
+          <p>No hay funciones programadas por ahora.</p>
+        </div>
+      } @else {
+        <!-- Días: un botón por día con funciones -->
+        <div class="dias" role="tablist">
+          @for (dia of dias(); track dia.clave; let primero = $first) {
+            <button
+              role="tab"
+              class="dia"
+              [class.activo]="(diaElegido() ?? dias()[0].clave) === dia.clave"
+              [attr.aria-selected]="(diaElegido() ?? dias()[0].clave) === dia.clave"
+              (click)="diaElegido.set(dia.clave)"
+            >
+              <span class="dia-semana">{{ dia.fecha | date: 'EEE' }}</span>
+              <strong>{{ dia.fecha | date: 'd' }}</strong>
+              <span class="dia-mes">{{ dia.fecha | date: 'MMM' }}</span>
+            </button>
+          }
+        </div>
+
+        <!-- Cada horario es una entrada troquelada (componente reutilizable) -->
+        <app-tira-entradas
+          [funciones]="funcionesDelDia()"
+          [vendidas]="vendidas()"
+          [precioPreventa]="estado() === 'preventa' ? peli.precio_preventa : null"
+          [bloqueada]="!puedeComprar()"
+          (elegir)="comprar($event)"
+          (esperar)="esperaS.anotarseConAviso($event.id!)"
+        />
+      }
+    </section>
+
+    <!-- ========== RESEÑAS ========== -->
+    <section class="seccion">
+      <h2 class="titulo-pagina">El libro de la sala</h2>
+
+      <div class="resenas">
+        <!-- Formulario (solo registrados) -->
+        <div class="tarjeta mi-resena">
+          @if (authS.perfil()) {
+            <h3>{{ miResena() ? 'Tu firma en el libro' : 'Firmá el libro de la sala' }}</h3>
+            <app-estrellas [valor]="puntajeElegido()" [editable]="true" [tamano]="26" (cambio)="puntajeElegido.set($event)" />
+
+            <form [formGroup]="formResena" (ngSubmit)="guardarResena()">
+              <div class="campo">
+                <label for="comentario">Comentario (opcional)</label>
+                <textarea class="input" id="comentario" rows="3" maxlength="280" formControlName="comentario"
+                  placeholder="¿Qué te pareció?"></textarea>
+                <small class="contador">{{ formResena.controls.comentario.value?.length ?? 0 }} / 280</small>
+                <app-error-campo [control]="formResena.controls.comentario" />
+              </div>
+
+              <div class="botones">
+                @if (miResena()) {
+                  <button type="button" class="btn btn-fantasma" (click)="eliminarResena()">Eliminar</button>
+                }
+                <button type="submit" class="btn btn-primario" [disabled]="guardandoResena()">
+                  {{ miResena() ? 'Actualizar' : 'Firmar' }}
+                </button>
+              </div>
+            </form>
+          } @else {
+            <h3>¿Ya la viste?</h3>
+            <p class="texto-suave">Iniciá sesión para dejar tu calificación y tu comentario.</p>
+            <a class="btn btn-secundario" routerLink="/auth/login">Iniciar sesión</a>
+          }
+        </div>
+
+        <!-- Lista -->
+        <!-- Las reseñas como firmas en el libro de la sala -->
+        <div class="libro">
+          @for (r of resenas(); track r.id) {
+            <article class="firma">
+              @if (r.comentario) {
+                <p class="manuscrito">{{ r.comentario }}</p>
+              }
+              <div class="pie-firma">
+                <app-estrellas [valor]="r.estrellas" [tamano]="14" />
+                <span>{{ r.autor }} · {{ r.created_at | date: 'd MMM yyyy' }}</span>
+              </div>
+            </article>
+          } @empty {
+            <p class="manuscrito vacio-libro">El libro todavía está en blanco. ¡Firmá primero!</p>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+}

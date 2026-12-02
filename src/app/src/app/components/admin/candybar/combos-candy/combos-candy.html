@@ -1,0 +1,131 @@
+@if (vista() === 'lista') {
+  <div class="encabezado">
+    <button class="btn btn-primario" (click)="abrirNuevo()">
+      <app-icono nombre="mas" [tamano]="18" />
+      Nuevo combo
+    </button>
+  </div>
+
+  <div class="grilla-combos">
+    @for (c of combos(); track c.id) {
+      <article class="tarjeta combo" [class.inactivo]="!c.activo">
+        <div class="etiquetas">
+          @if (c.destacado) {
+            <span class="etiqueta etiqueta-dorada">Destacado</span>
+          }
+          @if (!c.activo) {
+            <span class="etiqueta etiqueta-neutra">Oculto</span>
+          }
+        </div>
+        <h3>{{ c.nombre }}</h3>
+        <p class="contenido">{{ detalle(c) }}</p>
+        <div class="pie">
+          <strong>{{ c.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</strong>
+          <div class="acciones">
+            <button class="btn btn-icono" title="Editar" aria-label="Editar" (click)="abrirEditar(c)">
+              <app-icono nombre="editar" [tamano]="16" />
+            </button>
+            <button class="btn btn-icono" [title]="c.activo ? 'Ocultar' : 'Mostrar'" [attr.aria-label]="c.activo ? 'Ocultar' : 'Mostrar'" (click)="alternarEstado(c)">
+              <app-icono [nombre]="c.activo ? 'ojo' : 'ojo-tachado'" [tamano]="16" />
+            </button>
+            <button class="btn btn-icono peligro" title="Eliminar" aria-label="Eliminar" (click)="eliminar(c)">
+              <app-icono nombre="eliminar" [tamano]="16" />
+            </button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="tarjeta vacio-combos">Todavía no hay combos. Creá el primero.</div>
+    }
+  </div>
+}
+
+@if (vista() === 'formulario') {
+  <button type="button" class="btn btn-fantasma volver" (click)="vista.set('lista')">
+    <app-icono nombre="flecha-izq" [tamano]="16" />
+    Volver a los combos
+  </button>
+
+  <form class="tarjeta formulario form-combo" [formGroup]="formulario" (ngSubmit)="guardar()">
+    <h2>{{ editandoId() ? 'Editar combo' : 'Nuevo combo' }}</h2>
+
+    <div class="fila-campos">
+      <div class="campo">
+        <label for="combo-nombre">Nombre</label>
+        <input class="input" id="combo-nombre" formControlName="nombre" placeholder="Ej: Combo Pareja">
+        <app-error-campo [control]="formulario.controls.nombre" />
+      </div>
+      <div class="campo">
+        <label for="combo-precio">Precio fijo ($)</label>
+        <input class="input" id="combo-precio" type="number" min="1" formControlName="precio">
+        <app-error-campo [control]="formulario.controls.precio" />
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="combo-desc">Descripción (opcional)</label>
+      <input class="input" id="combo-desc" formControlName="descripcion">
+    </div>
+
+    <!-- ===== FormArray: productos del combo ===== -->
+    <fieldset class="items">
+      <legend>Productos que incluye</legend>
+
+      @for (fila of items.controls; track fila; let i = $index) {
+        <div class="item" [formGroup]="fila">
+          <select class="input" formControlName="producto_id" [attr.aria-label]="'Producto ' + (i + 1)">
+            <option [ngValue]="null" disabled>Elegí un producto</option>
+            @for (p of productos(); track p.id) {
+              <option [ngValue]="p.id">{{ p.nombre }} ({{ p.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }})</option>
+            }
+          </select>
+          <input class="input cantidad" type="number" min="1" max="10" formControlName="cantidad" [attr.aria-label]="'Cantidad del producto ' + (i + 1)">
+          <button type="button" class="btn btn-icono peligro" aria-label="Quitar producto" (click)="quitarFila(i)">
+            <app-icono nombre="cerrar" [tamano]="16" />
+          </button>
+        </div>
+      }
+
+      @if (items.touched && items.hasError('sinProductos')) {
+        <small class="error">El combo tiene que incluir al menos un producto.</small>
+      }
+      @if (items.hasError('productoRepetido')) {
+        <small class="error">Hay un producto repetido: sumá la cantidad en una sola fila.</small>
+      }
+
+      <button type="button" class="btn btn-secundario agregar" (click)="agregarFila()">
+        <app-icono nombre="mas" [tamano]="16" />
+        Agregar producto
+      </button>
+    </fieldset>
+
+    @if (valorSuelto() > 0) {
+      <p class="ayuda">
+        Comprados por separado, los productos salen {{ valorSuelto() | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}
+        @if (formulario.controls.incluye_entrada.value) { más la entrada}.
+      </p>
+    }
+
+    <div class="checks">
+      <label class="check">
+        <input type="checkbox" formControlName="incluye_entrada">
+        Incluye una entrada común (reemplaza su precio en la compra)
+      </label>
+      <label class="check">
+        <input type="checkbox" formControlName="destacado">
+        Destacado en la página de compra
+      </label>
+      <label class="check">
+        <input type="checkbox" formControlName="activo">
+        Visible en la compra
+      </label>
+    </div>
+
+    <div class="botones">
+      <button type="button" class="btn btn-secundario" (click)="vista.set('lista')">Cancelar</button>
+      <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+        {{ editandoId() ? 'Guardar cambios' : 'Crear combo' }}
+      </button>
+    </div>
+  </form>
+}

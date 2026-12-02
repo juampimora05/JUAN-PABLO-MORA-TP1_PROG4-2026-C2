@@ -1,0 +1,66 @@
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.botones {
+  display: flex;
+  gap: 8px;
+}
+
+.cuando {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    display: block;
+    color: var(--texto-tenue);
+    font-size: 0.8rem;
+  }
+}
+
+.rol {
+  display: block;
+  color: var(--texto-tenue);
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+.sistema {
+  color: var(--texto-tenue);
+  font-style: italic;
+}
+
+.detalle {
+  color: var(--texto-suave);
+}
+
+// Etiqueta roja para cancelaciones y bajas
+.etiqueta-peligro {
+  background: var(--error-suave);
+  color: var(--error);
+}
+
+.paginas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+
+    .campo:first-child,
+    .botones {
+      grid-column: 1 / -1;
+    }
+  }
+}

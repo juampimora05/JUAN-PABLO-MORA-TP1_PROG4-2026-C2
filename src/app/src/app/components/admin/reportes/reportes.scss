@@ -1,0 +1,254 @@
+.exportar {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Rango ---------- */
+.rango {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--dorado);
+    color: var(--texto);
+  }
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px)) auto;
+  justify-content: start;
+  align-items: end;
+  gap: 14px;
+}
+
+.error {
+  color: var(--error);
+}
+
+/* ---------- Totales ---------- */
+.totales {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: var(--borde);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+}
+
+.dato {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--superficie);
+
+  span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  strong {
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  &.principal strong {
+    color: var(--dorado);
+  }
+}
+
+/* ---------- Bloques ---------- */
+.bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // el gráfico no puede ensanchar la tarjeta
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.bloque-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  small {
+    color: var(--texto-tenue);
+  }
+}
+
+.dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.detalle-tabla {
+  summary {
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--texto);
+    }
+  }
+
+  .tabla-contenedor {
+    margin-top: 12px;
+  }
+
+  tfoot td {
+    font-weight: 700;
+    border-top: 1px solid var(--borde-fuerte);
+  }
+
+  .sin-ventas td {
+    color: var(--texto-tenue);
+  }
+}
+
+.derecha {
+  text-align: right;
+}
+
+.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semana / Mes */
+.segmentado {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+
+  button {
+    padding: 5px 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto-suave);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+
+    &.activo {
+      background: var(--superficie-2);
+      color: var(--texto);
+    }
+  }
+}
+
+.navegar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nota {
+  color: var(--texto-tenue);
+  font-size: 0.78rem;
+}
+
+.destacado {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--dorado);
+  background: var(--superficie-2);
+  border-radius: 0 var(--radio) var(--radio) 0;
+
+  .rotulo {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dorado);
+  }
+
+  strong {
+    font-family: var(--fuente-titulo);
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  span:last-child {
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+  }
+}
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.muestra {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+
+  &.suelto {
+    background: var(--primario);
+  }
+
+  &.combo {
+    margin-left: 8px;
+    background: color-mix(in srgb, var(--dorado) 55%, transparent);
+  }
+}
+
+@media (max-width: 1100px) {
+  .dos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .totales {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campos {
+    grid-template-columns: 1fr;
+  }
+}

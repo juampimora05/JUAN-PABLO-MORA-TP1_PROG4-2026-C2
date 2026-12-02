@@ -1,0 +1,32 @@
+<div class="tira">
+  @for (f of funciones(); track f.id) {
+    <button
+      type="button"
+      class="entrada"
+      [class.agotada]="agotada(f)"
+      [disabled]="bloqueada()"
+      [attr.aria-label]="'Función de las ' + (f.inicio | date: 'HH:mm') + ', ' + f.formato + ', ' + f.idioma"
+      (click)="arrancar(f)"
+    >
+      <span class="cuerpo">
+        @if (mostrarDia()) {
+          <span class="dia">{{ f.inicio | date: 'EEE d MMM' }}</span>
+        }
+        <span class="hora">{{ f.inicio | date: 'HH:mm' }}</span>
+        <span class="detalle">{{ f.formato }} · {{ f.idioma }}</span>
+
+        @if (agotada(f)) {
+          <span class="estado gris">Agotada · Lista de espera</span>
+        } @else if (ultimas(f)) {
+          <span class="estado rojo">Últimas butacas</span>
+        } @else {
+          <span class="estado">Desde {{ (precioPreventa() ?? f.precio) | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</span>
+        }
+      </span>
+
+      <span class="talon">{{ f.salas?.nombre }}</span>
+    </button>
+  } @empty {
+    <p class="vacia">No hay funciones programadas por ahora.</p>
+  }
+</div>

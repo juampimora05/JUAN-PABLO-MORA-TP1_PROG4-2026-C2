@@ -1,0 +1,58 @@
+.saldo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  padding: 22px 26px;
+
+  strong {
+    font-family: var(--fuente-titulo);
+    font-size: 2.6rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+}
+
+.rotulo {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.explicacion {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+.rotulo-seccion {
+  margin: 28px 0 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.derecha {
+  text-align: right;
+}
+
+.positivo {
+  color: var(--exito);
+  font-weight: 600;
+}
+
+.negativo {
+  color: var(--dorado);
+  font-weight: 600;
+}
+
+.vacio {
+  color: var(--texto-suave);
+}

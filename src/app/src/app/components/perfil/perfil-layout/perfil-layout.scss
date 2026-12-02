@@ -1,0 +1,232 @@
+.perfil {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 32px 64px;
+}
+
+/* ---------- Carnet: papel con borde perforado, como las entradas ---------- */
+.carnet {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 120px;
+  padding: 24px 28px;
+  background: var(--papel);
+  color: var(--papel-tinta);
+  border-radius: var(--radio-grande);
+
+  // Perforación del lado izquierdo
+  &::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: -6px;
+    width: 12px;
+    background: radial-gradient(circle at center, var(--fondo) 4px, transparent 4.5px) 0 0 / 12px 16px repeat-y;
+  }
+}
+
+.carnet-datos {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  h1 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-size: 2.4rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--primario);
+  color: var(--primario);
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+}
+
+.rotulo {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--papel-suave);
+}
+
+.email {
+  margin: 4px 0 0;
+  color: var(--papel-suave);
+  font-size: 0.9rem;
+}
+
+.cargando {
+  margin: 0;
+  color: var(--papel-suave);
+}
+
+/* Sellos de tinta: puntos y crédito */
+.sellos {
+  display: flex;
+  gap: 14px;
+}
+
+.sello {
+  display: grid;
+  place-items: center;
+  min-width: 120px;
+  padding: 10px 16px;
+  border: 2px solid var(--primario);
+  border-radius: var(--radio);
+  color: var(--primario);
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: transform 0.15s;
+
+  &:nth-child(2) {
+    transform: rotate(1.5deg);
+    border-color: var(--papel-tinta);
+    color: var(--papel-tinta);
+  }
+
+  &:hover {
+    transform: rotate(0) scale(1.03);
+  }
+}
+
+.sello-valor {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.sello-nombre {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- Avisos push ---------- */
+.avisos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio-grande);
+  color: var(--dorado);
+
+  p {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    margin: 0;
+    color: var(--texto);
+
+    span {
+      color: var(--texto-suave);
+      font-size: 0.88rem;
+    }
+  }
+
+  &.activos {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--dorado) 50%, transparent);
+  }
+
+  &.bloqueados {
+    color: var(--texto-tenue);
+  }
+}
+
+.avisos-botones {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Secciones ---------- */
+.secciones {
+  display: flex;
+  gap: 4px;
+  margin: 28px 0 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borde);
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.92rem;
+    transition: color 0.15s, border-color 0.15s;
+
+    &:hover {
+      color: var(--texto);
+    }
+
+    &.activa {
+      color: var(--texto);
+      border-bottom-color: var(--primario);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .avisos {
+    flex-wrap: wrap;
+
+    p {
+      flex-basis: calc(100% - 40px);
+    }
+
+    .btn,
+    .avisos-botones {
+      width: 100%;
+    }
+
+    .avisos-botones .btn {
+      flex: 1;
+    }
+  }
+
+  .perfil {
+    padding: 20px 16px 48px;
+  }
+
+  .carnet {
+    padding: 20px;
+  }
+
+  .carnet-datos h1 {
+    font-size: 1.9rem;
+  }
+
+  .sellos {
+    width: 100%;
+
+    .sello {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

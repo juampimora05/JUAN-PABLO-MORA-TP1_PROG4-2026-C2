@@ -1,0 +1,161 @@
+.pagina {
+  min-height: 100vh;
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 68px;
+  padding: 0 32px;
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--fuente-titulo);
+  font-size: 1.9rem;
+  letter-spacing: 0.06em;
+  color: var(--texto);
+
+  &:hover {
+    text-decoration: none;
+    color: var(--dorado);
+  }
+}
+
+.buscador {
+  flex: 1;
+  min-width: 0; // deja que se achique en pantallas chicas
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: var(--texto-tenue);
+  transition: border-color var(--transicion);
+
+  &:focus-within {
+    border-color: var(--dorado);
+    color: var(--dorado);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--texto);
+    font-family: var(--fuente);
+    font-size: 0.9rem;
+
+    &::placeholder {
+      color: var(--texto-tenue);
+    }
+  }
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--borde-fuerte);
+  }
+}
+
+.puntos-barra {
+  color: var(--dorado);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .puntos-barra {
+    display: none;
+  }
+
+  .marca {
+    font-size: 1.5rem;
+  }
+
+  .usuario {
+    padding: 0;
+  }
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primario-suave);
+  border: 1px solid var(--primario);
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.nombre {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+.marca-pie {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 720px) {
+  .barra {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .nombre {
+    display: none;
+  }
+}

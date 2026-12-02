@@ -1,0 +1,47 @@
+<div class="mapa">
+  <div class="pantalla-cine">
+    <span>Pantalla</span>
+  </div>
+
+  <div class="filas">
+    @for (fila of filas; track fila.fila) {
+      <div [class]="'fila fila-' + fila.fila">
+        <span class="letra">{{ fila.fila }}</span>
+
+        @for (bloque of fila.bloques; track $index) {
+          <div [class]="'bloque bloque-' + $index">
+            @for (butaca of bloque; track butaca.numero) {
+              <button
+                type="button"
+                class="butaca"
+                [class]="'butaca ' + butaca.tipo"
+                [class.ocupada]="estaOcupada(butaca)"
+                [class.elegida]="estaSeleccionada(butaca)"
+                [class.de-otro]="laEligeOtro(butaca)"
+                [class.clickeable]="seleccionable() && !estaOcupada(butaca) && !laEligeOtro(butaca)"
+                [disabled]="!seleccionable() || estaOcupada(butaca) || laEligeOtro(butaca)"
+                [title]="descripcion(butaca)"
+                [attr.aria-label]="descripcion(butaca)"
+                [attr.aria-pressed]="estaSeleccionada(butaca)"
+                (click)="tocar(butaca)"
+              ></button>
+            }
+          </div>
+        }
+
+        <span class="letra">{{ fila.fila }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="leyenda">
+    <span><i class="butaca normal"></i> Común</span>
+    <span><i class="butaca vip"></i> VIP</span>
+    <span><i class="butaca accesible"></i> Accesible</span>
+    @if (seleccionable()) {
+      <span><i class="butaca elegida"></i> Tu elección</span>
+      <span><i class="butaca de-otro"></i> La está eligiendo otra persona</span>
+      <span><i class="butaca ocupada"></i> Ocupada</span>
+    }
+  </div>
+</div>

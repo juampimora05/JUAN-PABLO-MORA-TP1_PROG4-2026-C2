@@ -1,0 +1,213 @@
+.entradas {
+  display: grid;
+  gap: 18px;
+}
+
+/* Cada compra es una entrada de papel con su talón */
+.entrada {
+  display: grid;
+  grid-template-columns: 110px 1fr 200px;
+  background: var(--papel);
+  color: var(--papel-tinta);
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  object-fit: cover;
+}
+
+.cuerpo {
+  padding: 18px 22px;
+
+  h2 {
+    margin: 2px 0 4px;
+    font-family: var(--fuente-titulo);
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+}
+
+.cuando {
+  margin: 0;
+  color: var(--primario);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.detalle {
+  margin: 0;
+  color: var(--papel-suave);
+  font-size: 0.9rem;
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 14px 0 12px;
+
+  dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--papel-suave);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+
+  .item {
+    display: block;
+    font-weight: 500;
+  }
+}
+
+.estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Talón con línea de corte punteada */
+.talon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  border-left: 2px dashed color-mix(in srgb, var(--papel-tinta) 30%, transparent);
+
+  // Botón de contorno con tinta: sobre el papel el "fantasma" oscuro no se ve
+  .btn-papel {
+    background: transparent;
+    border: 1px solid var(--papel-tinta);
+    color: var(--papel-tinta);
+
+    &:hover {
+      background: var(--papel-tinta);
+      color: var(--papel);
+    }
+  }
+}
+
+.codigo-rotulo {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--papel-suave);
+}
+
+.codigo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.qr {
+  width: 150px;
+  height: 150px;
+  border-radius: var(--radio);
+}
+
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 48px 16px;
+  color: var(--texto-suave);
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.rotulo-seccion {
+  margin: 36px 0 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.canceladas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    color: var(--texto-suave);
+
+    &.por-cine {
+      border-color: var(--dorado);
+    }
+  }
+}
+
+.cancelada-datos {
+  display: grid;
+  gap: 2px;
+
+  span {
+    color: var(--texto);
+  }
+
+  small {
+    font-size: 0.82rem;
+  }
+}
+
+// Acción secundaria discreta: cancelar no tiene que competir con "Ver QR"
+.cancelar {
+  margin-top: 2px;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--primario);
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+@media (max-width: 760px) {
+  .entrada {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .talon {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 2px dashed color-mix(in srgb, var(--papel-tinta) 30%, transparent);
+  }
+}

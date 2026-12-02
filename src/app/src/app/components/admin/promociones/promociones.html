@@ -1,0 +1,193 @@
+<div class="encabezado-seccion">
+  <div>
+    <h1 class="titulo-pagina">Promociones</h1>
+    <p class="subtitulo-pagina">Cupones de descuento y recompensas del programa de puntos</p>
+  </div>
+</div>
+
+<!-- ============ CUPONES ============ -->
+<h2 class="titulo-bloque">Cupones</h2>
+
+<div class="cupones">
+  <!-- Primera compra (A1) -->
+  <form class="tarjeta formulario primera" [formGroup]="formPrimera" (ngSubmit)="guardarPrimera()">
+    <div>
+      <h3>Primera compra</h3>
+      <p class="ayuda">Lo recibe cada cliente registrado en su primera compra. Se aplica solo.</p>
+    </div>
+
+    @if (primeraCompra()) {
+      <div class="porcentaje-grande">
+        <input class="input" id="porc-primera" type="number" min="1" max="100" formControlName="porcentaje"
+          aria-label="Porcentaje de descuento">
+        <span>% de descuento</span>
+      </div>
+      <app-error-campo [control]="formPrimera.controls.porcentaje" />
+
+      <label class="check">
+        <input type="checkbox" formControlName="activo">
+        Activo
+      </label>
+
+      <div class="botones">
+        <button class="btn btn-primario" type="submit">Guardar</button>
+      </div>
+    } @else {
+      <p class="ayuda">No se encontró el cupón de primera compra. Revisá el script 02 de Supabase.</p>
+    }
+  </form>
+
+  <!-- Mayores de 50 (A2) -->
+  <div class="tarjeta mayores">
+    <div>
+      <h3>Mayores de 50 años</h3>
+      <p class="ayuda">El cliente lo elige al pagar. La base controla la edad con la fecha de nacimiento.</p>
+    </div>
+
+    <form class="fila-cupon" [formGroup]="formCupon" (ngSubmit)="guardarCupon()">
+      <div class="campo">
+        <label for="cupon-nombre">Nombre</label>
+        <input class="input" id="cupon-nombre" formControlName="nombre" placeholder="Ej: Jubilados martes">
+        <app-error-campo [control]="formCupon.controls.nombre" />
+      </div>
+      <div class="campo chico">
+        <label for="cupon-porc">%</label>
+        <input class="input" id="cupon-porc" type="number" min="1" max="100" formControlName="porcentaje">
+        <app-error-campo [control]="formCupon.controls.porcentaje" />
+      </div>
+      <div class="botones">
+        @if (cuponEditando()) {
+          <button type="button" class="btn btn-secundario" (click)="cancelarCupon()">Cancelar</button>
+        }
+        <button type="submit" class="btn btn-primario">
+          {{ cuponEditando() ? 'Guardar' : 'Crear' }}
+        </button>
+      </div>
+    </form>
+
+    <ul class="lista-cupones">
+      @for (c of cuponesMayores(); track c.id) {
+        <li [class.editando]="cuponEditando() === c.id">
+          <span class="porc">{{ +c.porcentaje }}%</span>
+          <strong>{{ c.nombre }}</strong>
+          <span class="etiqueta" [class.etiqueta-exito]="c.activo" [class.etiqueta-neutra]="!c.activo">
+            {{ c.activo ? 'Activo' : 'Inactivo' }}
+          </span>
+          <div class="acciones">
+            <button class="btn btn-icono" title="Editar" aria-label="Editar" (click)="editarCupon(c)">
+              <app-icono nombre="editar" [tamano]="16" />
+            </button>
+            <button class="btn btn-icono" [title]="c.activo ? 'Desactivar' : 'Activar'" [attr.aria-label]="c.activo ? 'Desactivar' : 'Activar'" (click)="alternarCupon(c)">
+              <app-icono [nombre]="c.activo ? 'ojo' : 'ojo-tachado'" [tamano]="16" />
+            </button>
+            <button class="btn btn-icono peligro" title="Eliminar" aria-label="Eliminar" (click)="eliminarCupon(c)">
+              <app-icono nombre="eliminar" [tamano]="16" />
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li class="vacio">Todavía no hay cupones para mayores de 50.</li>
+      }
+    </ul>
+  </div>
+</div>
+
+<!-- ============ RECOMPENSAS ============ -->
+<h2 class="titulo-bloque">Recompensas por puntos</h2>
+<p class="ayuda bloque">Los clientes suman 1 punto por cada peso que pagan y canjean estas recompensas al comprar.</p>
+
+<div class="dos-columnas">
+  <form class="tarjeta formulario" [formGroup]="formRecompensa" (ngSubmit)="guardarRecompensa()">
+    <h2>{{ recompensaEditando() ? 'Editar recompensa' : 'Nueva recompensa' }}</h2>
+
+    <div class="campo">
+      <label for="rec-nombre">Nombre</label>
+      <input class="input" id="rec-nombre" formControlName="nombre" placeholder="Ej: Entrada gratis">
+      <app-error-campo [control]="formRecompensa.controls.nombre" />
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta-campo">Qué se lleva</span>
+      <div class="opciones-tipo">
+        <label class="check">
+          <input type="radio" value="entrada" formControlName="tipo">
+          Una entrada común
+        </label>
+        <label class="check">
+          <input type="radio" value="producto" formControlName="tipo">
+          Un producto del candy
+        </label>
+      </div>
+    </div>
+
+    @if (formRecompensa.controls.tipo.value === 'producto') {
+      <div class="campo">
+        <label for="rec-producto">Producto</label>
+        <select class="input" id="rec-producto" formControlName="producto_id">
+          <option [ngValue]="null" disabled>Elegí uno</option>
+          @for (p of productos(); track p.id) {
+            <option [ngValue]="p.id">{{ p.nombre }}</option>
+          }
+        </select>
+        <app-error-campo [control]="formRecompensa.controls.producto_id" />
+      </div>
+    }
+
+    <div class="campo">
+      <label for="rec-costo">Costo en puntos</label>
+      <input class="input" id="rec-costo" type="number" min="1" formControlName="costo_puntos">
+      <app-error-campo [control]="formRecompensa.controls.costo_puntos" />
+    </div>
+
+    <label class="check">
+      <input type="checkbox" formControlName="activa">
+      Disponible para canjear
+    </label>
+
+    <div class="botones">
+      @if (recompensaEditando()) {
+        <button type="button" class="btn btn-secundario" (click)="cancelarRecompensa()">Cancelar</button>
+      }
+      <button type="submit" class="btn btn-primario">
+        {{ recompensaEditando() ? 'Guardar cambios' : 'Crear recompensa' }}
+      </button>
+    </div>
+  </form>
+
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead>
+        <tr><th>Recompensa</th><th>Qué se lleva</th><th class="derecha">Puntos</th><th>Estado</th><th class="derecha">Acciones</th></tr>
+      </thead>
+      <tbody>
+        @for (r of recompensas(); track r.id) {
+          <tr [class.editando]="recompensaEditando() === r.id">
+            <td><strong>{{ r.nombre }}</strong></td>
+            <td>{{ r.tipo === 'entrada' ? 'Entrada común' : (r.productos?.nombre ?? 'Producto') }}</td>
+            <td class="numero derecha">{{ r.costo_puntos }}</td>
+            <td>
+              <span class="etiqueta" [class.etiqueta-exito]="r.activa" [class.etiqueta-neutra]="!r.activa">
+                {{ r.activa ? 'Disponible' : 'Pausada' }}
+              </span>
+            </td>
+            <td>
+              <div class="acciones">
+                <button class="btn btn-icono" title="Editar" aria-label="Editar" (click)="editarRecompensa(r)">
+                  <app-icono nombre="editar" [tamano]="16" />
+                </button>
+                <button class="btn btn-icono" [title]="r.activa ? 'Pausar' : 'Activar'" [attr.aria-label]="r.activa ? 'Pausar' : 'Activar'" (click)="alternarRecompensa(r)">
+                  <app-icono [nombre]="r.activa ? 'ojo' : 'ojo-tachado'" [tamano]="16" />
+                </button>
+                <button class="btn btn-icono peligro" title="Eliminar" aria-label="Eliminar" (click)="eliminarRecompensa(r)">
+                  <app-icono nombre="eliminar" [tamano]="16" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="vacio">No hay recompensas.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

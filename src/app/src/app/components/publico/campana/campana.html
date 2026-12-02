@@ -1,0 +1,23 @@
+<button class="btn btn-icono campana" type="button" [class.con-avisos]="sinLeer() > 0"
+  [attr.aria-label]="sinLeer() > 0 ? sinLeer() + ' notificaciones sin leer' : 'Notificaciones'"
+  [attr.aria-expanded]="abierta()" (click)="alternar()">
+  <app-icono [nombre]="sinLeer() > 0 ? 'campana-activa' : 'campana'" [tamano]="16" />
+  @if (sinLeer() > 0) {
+    <span class="contador">{{ sinLeer() > 9 ? '9+' : sinLeer() }}</span>
+  }
+</button>
+
+@if (abierta()) {
+  <div class="panel" role="dialog" aria-label="Notificaciones">
+    <p class="panel-titulo">Avisos</p>
+    @for (n of notificacionS.lista(); track n.id) {
+      <button type="button" class="aviso" [class.con-enlace]="n.enlace" (click)="ir(n)">
+        <strong>{{ n.titulo }}</strong>
+        <span>{{ n.mensaje }}</span>
+        <small>{{ n.created_at | date: "d/MM HH:mm" }}</small>
+      </button>
+    } @empty {
+      <p class="vacio">No tenés avisos por ahora.</p>
+    }
+  </div>
+}

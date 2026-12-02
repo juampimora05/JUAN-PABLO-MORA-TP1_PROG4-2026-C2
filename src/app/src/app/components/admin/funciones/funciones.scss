@@ -1,0 +1,241 @@
+.volver {
+  margin: 0 0 12px -10px;
+}
+
+/* ---------- Barra de herramientas ---------- */
+.herramientas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.navegador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rango {
+  min-width: 170px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.filtro {
+  width: 240px;
+  height: 38px;
+}
+
+/* ---------- Días ---------- */
+.semana {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity var(--transicion);
+
+  &.cargando {
+    opacity: 0.5;
+  }
+}
+
+.dia {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  overflow: hidden;
+
+  &.hoy {
+    border-color: var(--dorado);
+  }
+}
+
+.dia-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--superficie-2);
+  border-bottom: 1px solid var(--borde);
+}
+
+.dia-nombre {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.dia-fecha {
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+.sin-funciones {
+  margin: 0;
+  padding: 14px 18px;
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+
+/* ---------- Una función ---------- */
+.funcion {
+  display: grid;
+  grid-template-columns: 90px 1fr 120px 150px 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--borde);
+
+  &:first-of-type {
+    border-top: none;
+  }
+
+  &.pasada {
+    opacity: 0.55;
+  }
+
+  &.cancelada {
+    opacity: 0.45;
+
+    .pelicula strong {
+      text-decoration: line-through;
+    }
+  }
+}
+
+.horario {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    font-size: 1.15rem;
+  }
+
+  span {
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+  }
+}
+
+.pelicula {
+  min-width: 0;
+
+  strong {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tag {
+  padding: 1px 8px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+}
+
+.precio {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    color: var(--dorado);
+    font-size: 0.78rem;
+  }
+}
+
+.ocupacion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--superficie-3);
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--exito);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* ---------- Editar ---------- */
+.form-editar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 600px;
+}
+
+.nota {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+
+  app-icono {
+    color: var(--dorado);
+  }
+}
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .funcion {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .precio,
+  .ocupacion {
+    grid-column: 2;
+  }
+
+  .acciones {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Lista de espera (K6) */
+.espera {
+  display: block;
+  margin-top: 2px;
+  color: var(--dorado);
+  font-size: 0.78rem;
+  font-weight: 600;
+}

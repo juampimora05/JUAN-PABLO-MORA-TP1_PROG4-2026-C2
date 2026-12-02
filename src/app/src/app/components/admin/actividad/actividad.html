@@ -1,0 +1,72 @@
+<div class="encabezado-seccion">
+  <div>
+    <h1 class="titulo-pagina">Actividad</h1>
+    <p class="subtitulo-pagina">Quién hizo qué y cuándo. Lo registra la base automáticamente.</p>
+  </div>
+</div>
+
+<form class="tarjeta filtros" [formGroup]="filtros" (ngSubmit)="filtrar()">
+  <div class="campo">
+    <label for="act-accion">Acción</label>
+    <select class="input" id="act-accion" formControlName="accion">
+      <option value="">Todas</option>
+      @for (a of acciones; track a) {
+        <option [value]="a">{{ a }}</option>
+      }
+    </select>
+  </div>
+  <div class="campo">
+    <label for="act-desde">Desde</label>
+    <app-selector-fecha idInput="act-desde" formControlName="desde" [fechaMaxima]="hoy" />
+  </div>
+  <div class="campo">
+    <label for="act-hasta">Hasta</label>
+    <app-selector-fecha idInput="act-hasta" formControlName="hasta" [fechaMaxima]="hoy" />
+  </div>
+  <div class="botones">
+    <button type="button" class="btn btn-fantasma" (click)="limpiar()">Limpiar</button>
+    <button type="submit" class="btn btn-primario">Filtrar</button>
+  </div>
+</form>
+
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr>
+    </thead>
+    <tbody>
+      @for (l of filas(); track l.id) {
+        <tr>
+          <td class="cuando">
+            {{ l.created_at | date: 'dd/MM/yyyy' }}
+            <span>{{ l.created_at | date: 'HH:mm:ss' }}</span>
+          </td>
+          <td>
+            @if (l.usuarios; as u) {
+              <strong>{{ u.nombre }} {{ u.apellido }}</strong>
+              <span class="rol">{{ u.rol }}</span>
+            } @else {
+              <span class="sistema">Sistema</span>
+            }
+          </td>
+          <td><span class="etiqueta etiqueta-{{ tipo(l.accion) }}">{{ l.accion }}</span></td>
+          <td class="detalle">{{ l.detalle }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4" class="vacio">{{ cargando() ? 'Cargando...' : 'No hay actividad con esos filtros.' }}</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (total() > porPagina) {
+  <nav class="paginas" aria-label="Páginas">
+    <button class="btn btn-icono" aria-label="Página anterior" [disabled]="pagina() === 0" (click)="irA(pagina() - 1)">
+      <app-icono nombre="chevron-izq" [tamano]="16" />
+    </button>
+    <span>Página {{ pagina() + 1 }} de {{ totalPaginas() }} · {{ total() }} registros</span>
+    <button class="btn btn-icono" aria-label="Página siguiente" [disabled]="pagina() + 1 >= totalPaginas()" (click)="irA(pagina() + 1)">
+      <app-icono nombre="chevron-der" [tamano]="16" />
+    </button>
+  </nav>
+}
