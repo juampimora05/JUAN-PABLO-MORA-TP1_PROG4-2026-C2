@@ -49,7 +49,16 @@ export class MisPuntos implements OnInit {
 
     const usados = this.canjes().map((c) => ({ fecha: c.created_at, detalle: `Canje: ${c.descripcion}`, puntos: -c.puntos }));
 
-    return [...ganados, ...usados].sort((a, b) => b.fecha.localeCompare(a.fecha));
+    // Compras canceladas: se devuelven los puntos usados y se quitan los ganados
+    const revertidos = this.compras()
+      .filter((c) => c.estado === 'cancelada' && c.puntos_usados - c.puntos_ganados !== 0)
+      .map((c) => ({
+        fecha: c.cancelada_en ?? c.created_at,
+        detalle: `Cancelación: ${c.funciones?.peliculas?.titulo ?? 'entradas'}`,
+        puntos: c.puntos_usados - c.puntos_ganados,
+      }));
+
+    return [...ganados, ...usados, ...revertidos].sort((a, b) => b.fecha.localeCompare(a.fecha));
   });
 
   async ngOnInit() {

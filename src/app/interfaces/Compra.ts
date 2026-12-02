@@ -43,6 +43,8 @@ export default interface ICompra {
   entrada_validada_en: string | null;
   candy_entregado_en: string | null;
   cancelada_en: string | null;
+  cancelada_por: 'cliente' | 'cine' | null;
+  credito_devuelto: number;
   created_at: string;
   // Relaciones (cuando se piden en el select)
   funciones?: IFuncion;

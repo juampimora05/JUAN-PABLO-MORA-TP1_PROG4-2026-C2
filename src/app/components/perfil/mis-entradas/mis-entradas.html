@@ -65,6 +65,11 @@
             <app-icono nombre="entrada" [tamano]="16" />
             Bajar PDF
           </button>
+          @if (puedeCancelar(c)) {
+            <button class="cancelar" type="button" [disabled]="cancelando() === c.id" (click)="cancelar(c)">
+              {{ cancelando() === c.id ? 'Cancelando...' : 'Cancelar compra' }}
+            </button>
+          }
         </div>
       </article>
     } @empty {
@@ -82,9 +87,25 @@
     <h3 class="rotulo-seccion">Canceladas</h3>
     <ul class="canceladas">
       @for (c of canceladas(); track c.id) {
-        <li>
-          <span>{{ c.funciones?.peliculas?.titulo }} · {{ c.funciones?.inicio | date: "d/MM HH:mm" }} h</span>
-          <span class="etiqueta etiqueta-neutra">Cancelada</span>
+        <li [class.por-cine]="c.cancelada_por === 'cine'">
+          <div class="cancelada-datos">
+            <span>{{ c.funciones?.peliculas?.titulo }} · {{ c.funciones?.inicio | date: "d/MM HH:mm" }} h</span>
+            <small>
+              {{ c.cancelada_por === 'cine' ? 'El cine suspendió la función' : 'La cancelaste vos' }}
+              @if (c.credito_devuelto > 0) {
+                · {{ c.credito_devuelto | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }} a tu crédito
+              }
+            </small>
+          </div>
+          @if (c.cancelada_por === 'cine') {
+            <!-- Reubicación: otras funciones de la misma película, pagando con el crédito -->
+            <a class="btn btn-secundario" [routerLink]="['/pelicula', c.funciones?.pelicula_id]">
+              <app-icono nombre="calendario" [tamano]="16" />
+              Reubicarme
+            </a>
+          } @else {
+            <span class="etiqueta etiqueta-neutra">Cancelada</span>
+          }
         </li>
       }
     </ul>

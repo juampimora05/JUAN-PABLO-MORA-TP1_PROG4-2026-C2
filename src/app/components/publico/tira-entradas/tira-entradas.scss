@@ -57,7 +57,12 @@
   }
 
   &.agotada {
-    opacity: 0.45;
+    opacity: 0.6;
+
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+      transform: none;
+    }
 
     .hora {
       text-decoration: line-through;

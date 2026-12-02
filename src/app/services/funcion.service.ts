@@ -20,6 +20,20 @@ export interface IDatosProgramacion {
   precio_vip: number;
 }
 
+export interface IOcupacion {
+  vendidas: number;
+  reservadas: number;
+  en_espera: number;
+}
+
+// Lo que devuelve cancelar_funcion()
+export interface IResultadoCancelacion {
+  compras: number;
+  acreditado: number;
+  anonimas: number;
+  en_espera: number;
+}
+
 @Service()
 export class FuncionService {
   private supabaseS = inject(Supabase);
@@ -66,12 +80,14 @@ export class FuncionService {
   }
 
   // =====================================
-  // BUTACAS VENDIDAS POR FUNCIÓN
-  // Devuelve un Map: id de función -> cantidad vendida
+  // OCUPACIÓN POR FUNCIÓN (vista funciones_ventas)
+  // vendidas: butacas compradas
+  // reservadas: butacas guardadas 15 minutos para alguien de la lista de espera
+  // en_espera: personas esperando lugar
   // =====================================
-  async obtenerVendidas(ids: number[]): Promise<Map<number, number>> {
-    const vendidas = new Map<number, number>();
-    if (ids.length === 0) return vendidas;
+  async obtenerOcupacion(ids: number[]): Promise<Map<number, IOcupacion>> {
+    const ocupacion = new Map<number, IOcupacion>();
+    if (ids.length === 0) return ocupacion;
 
     const { data, error } = await this.supabaseS.Supabase.from('funciones_ventas')
       .select('*')
@@ -79,13 +95,21 @@ export class FuncionService {
 
     if (error) {
       console.log('Error al obtener ventas:', error.message);
-      return vendidas;
+      return ocupacion;
     }
 
-    for (const fila of data as { funcion_id: number; vendidas: number }[]) {
-      vendidas.set(fila.funcion_id, fila.vendidas);
+    for (const fila of data as (IOcupacion & { funcion_id: number })[]) {
+      ocupacion.set(fila.funcion_id, { vendidas: fila.vendidas, reservadas: fila.reservadas ?? 0, en_espera: fila.en_espera ?? 0 });
     }
 
+    return ocupacion;
+  }
+
+  // Para la cartelera: butacas que NO se pueden comprar (vendidas + reservadas por turnos)
+  async obtenerVendidas(ids: number[]): Promise<Map<number, number>> {
+    const ocupacion = await this.obtenerOcupacion(ids);
+    const vendidas = new Map<number, number>();
+    for (const [id, o] of ocupacion) vendidas.set(id, o.vendidas + o.reservadas);
     return vendidas;
   }
 
@@ -126,19 +150,21 @@ export class FuncionService {
   }
 
   // =====================================
-  // CANCELAR (solo funciones sin ventas; con ventas, fase 10)
+  // CANCELAR una función (F5): función SQL atómica.
+  // Todas las compras pasan a crédito, se liberan las butacas y se avisa.
   // =====================================
-  async cancelar(id: number) {
-    const { error } = await this.supabaseS.Supabase.from('funciones')
-      .update({ cancelada: true })
-      .eq('id', id);
+  async cancelar(id: number, motivo: string | null = null): Promise<IResultadoCancelacion | null> {
+    const { data, error } = await this.supabaseS.Supabase.rpc('cancelar_funcion', {
+      p_funcion_id: id,
+      p_motivo: motivo,
+    });
 
     if (error) {
       console.log('Error al cancelar función:', error.message);
-      return false;
+      return null;
     }
 
-    return true;
+    return data as IResultadoCancelacion;
   }
 
   // =====================================

@@ -151,6 +151,7 @@ export class CompraService {
       COMBOS_SUPERAN_ENTRADAS: 'Cada combo incluye una entrada común: elegí más butacas o menos combos.',
       COMBO_NO_DISPONIBLE: 'Uno de los combos ya no está disponible.',
       PRODUCTO_NO_DISPONIBLE: 'Uno de los productos ya no está disponible.',
+      RESERVADA_LISTA_ESPERA: 'Esas butacas están reservadas por unos minutos para alguien de la lista de espera.',
       CANJE_SOLO_REGISTRADOS: 'Para canjear puntos tenés que iniciar sesión.',
       RECOMPENSA_NO_DISPONIBLE: 'Esa recompensa ya no está disponible.',
       PUNTOS_INSUFICIENTES: 'No te alcanzan los puntos para esa recompensa.',

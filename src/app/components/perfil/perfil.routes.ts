@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 /*
   /perfil            -> Mis entradas (próximas funciones, QR y PDF)
   /perfil/vistas     -> Películas que ya vi y mi calificación
+  /perfil/espera     -> Listas de espera y mi posición
   /perfil/puntos     -> Puntos, recompensas e historial de canjes
   /perfil/credito    -> Saldo y movimientos de crédito
   /perfil/propuesta  -> Proponer una película
@@ -19,6 +20,10 @@ const perfilRoutes: Routes = [
       {
         path: 'vistas',
         loadComponent: () => import('./ya-vistas/ya-vistas').then((m) => m.YaVistas),
+      },
+      {
+        path: 'espera',
+        loadComponent: () => import('./mis-esperas/mis-esperas').then((m) => m.MisEsperas),
       },
       {
         path: 'puntos',

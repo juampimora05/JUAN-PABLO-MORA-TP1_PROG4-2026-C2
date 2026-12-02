@@ -24,6 +24,7 @@ export class PerfilLayout implements OnInit {
   readonly secciones: { ruta: string; nombre: string; icono: NombreIcono; exacta: boolean }[] = [
     { ruta: '/perfil', nombre: 'Mis entradas', icono: 'entrada', exacta: true },
     { ruta: '/perfil/vistas', nombre: 'Ya vistas', icono: 'pelicula', exacta: false },
+    { ruta: '/perfil/espera', nombre: 'Listas de espera', icono: 'reloj', exacta: false },
     { ruta: '/perfil/puntos', nombre: 'Puntos', icono: 'estrella', exacta: false },
     { ruta: '/perfil/credito', nombre: 'Crédito', icono: 'grafico', exacta: false },
     { ruta: '/perfil/propuesta', nombre: 'Proponer película', icono: 'mas', exacta: false },

@@ -4,10 +4,11 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Auth } from '../../../services/auth.service';
 import { Busqueda } from '../../../services/busqueda.service';
 import { Icono } from '../../compartidos/icono/icono';
+import { Campana } from '../campana/campana';
 
 // Barra superior de la parte pública (cartelera, detalle, compra...)
 @Component({
-  imports: [RouterOutlet, RouterLink, Icono],
+  imports: [RouterOutlet, RouterLink, Icono, Campana],
   selector: 'app-publico-layout',
   styleUrl: './publico-layout.scss',
   templateUrl: './publico-layout.html',

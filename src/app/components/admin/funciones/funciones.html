@@ -80,6 +80,9 @@
             <div class="ocupacion">
               <div class="barra"><div class="relleno" [style.width.%]="(vendidasDe(f) / capacidad) * 100"></div></div>
               <span>{{ vendidasDe(f) }} / {{ capacidad }}</span>
+              @if (ocupacionDe(f).en_espera > 0 && !f.cancelada) {
+                <span class="espera">{{ ocupacionDe(f).en_espera }} en lista de espera</span>
+              }
             </div>
 
             <div class="acciones">
@@ -91,7 +94,7 @@
                   <app-icono nombre="cerrar" [tamano]="16" />
                 </button>
               }
-              @if (vendidasDe(f) === 0) {
+              @if (vendidasDe(f) === 0 && !f.cancelada) {
                 <button class="btn btn-icono peligro" title="Eliminar" aria-label="Eliminar" (click)="eliminar(f)">
                   <app-icono nombre="eliminar" [tamano]="16" />
                 </button>

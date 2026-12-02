@@ -38,6 +38,25 @@ export class PerfilService {
   }
 
   // =====================================
+  // CANCELAR UNA COMPRA (K1): hasta 2 horas antes, vuelve como crédito
+  // =====================================
+  async cancelarCompra(compraId: string): Promise<{ credito?: number; error?: string }> {
+    const { data, error } = await this.supabaseS.Supabase.rpc('cancelar_compra', { p_compra_id: compraId });
+
+    if (error) {
+      const errores: Record<string, string> = {
+        FUERA_DE_PLAZO: 'Solo se puede cancelar hasta 2 horas antes de la función.',
+        YA_USADA: 'La entrada o el candy ya se usaron: no se puede cancelar.',
+        YA_CANCELADA: 'Esta compra ya estaba cancelada.',
+      };
+      const clave = Object.keys(errores).find((k) => error.message.includes(k));
+      return { error: clave ? errores[clave] : 'No se pudo cancelar la compra.' };
+    }
+
+    return { credito: Number(data) };
+  }
+
+  // =====================================
   // PUNTOS
   // =====================================
   async obtenerRecompensas(): Promise<IRecompensa[]> {

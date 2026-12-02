@@ -19,6 +19,7 @@ import { ImagenRespaldo } from '../../../directivas/imagen-respaldo';
 import { NavegacionTeclado } from '../../../directivas/navegacion-teclado';
 import { DuracionPipe } from '../../../pipes/duracion-pipe';
 import { estaEstrenada, estadoVenta, normalizar, puedeComprarPorEdad } from '../../../utilidades/venta';
+import { EsperaService } from '../../../services/espera.service';
 
 /*
   CARTELERA: "LA CABINA DE PROYECCIÓN"
@@ -35,6 +36,7 @@ import { estaEstrenada, estadoVenta, normalizar, puedeComprarPorEdad } from '../
 })
 export class Home implements OnInit {
   authS = inject(Auth);
+  esperaS = inject(EsperaService);
   busqueda = inject(Busqueda);
   private router = inject(Router);
   private peliculaS = inject(PeliculaService);

@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 
 import IFuncion, { Formato, Idioma } from '../../../interfaces/Funcion';
 import IPelicula from '../../../interfaces/Pelicula';
-import { FuncionService } from '../../../services/funcion.service';
+import { FuncionService, IOcupacion } from '../../../services/funcion.service';
 import { PeliculaService } from '../../../services/pelicula.service';
 import { Mensajes } from '../../../services/mensajes.service';
 import { Confirmacion } from '../../../services/confirmacion.service';
@@ -38,7 +38,7 @@ export class Funciones implements OnInit {
   vista = signal<'lista' | 'programar' | 'editar'>('lista');
   semana = signal(inicioDeSemana(new Date())); // lunes de la semana que se muestra
   funciones = signal<IFuncion[]>([]);
-  vendidas = signal(new Map<number, number>());
+  ocupacion = signal(new Map<number, IOcupacion>());
   peliculas = signal<IPelicula[]>([]);
   filtroPelicula = signal<number | null>(null);
   mostrarCanceladas = signal(false);
@@ -87,7 +87,7 @@ export class Funciones implements OnInit {
 
     const funciones = await this.funcionS.obtenerFunciones(this.semana(), sumarDias(this.semana(), 7));
     this.funciones.set(funciones);
-    this.vendidas.set(await this.funcionS.obtenerVendidas(funciones.map((f) => f.id!)));
+    this.ocupacion.set(await this.funcionS.obtenerOcupacion(funciones.map((f) => f.id!)));
 
     this.cargando.set(false);
   }
@@ -112,8 +112,12 @@ export class Funciones implements OnInit {
     return aTexto(fecha) === aTexto(new Date());
   }
 
+  ocupacionDe(funcion: IFuncion): IOcupacion {
+    return this.ocupacion().get(funcion.id!) ?? { vendidas: 0, reservadas: 0, en_espera: 0 };
+  }
+
   vendidasDe(funcion: IFuncion) {
-    return this.vendidas().get(funcion.id!) ?? 0;
+    return this.ocupacionDe(funcion).vendidas;
   }
 
   yaPaso(funcion: IFuncion) {
@@ -167,24 +171,36 @@ export class Funciones implements OnInit {
 
   // ---------- Cancelar / eliminar ----------
   async cancelar(funcion: IFuncion) {
-    if (this.vendidasDe(funcion) > 0) {
-      this.mensajes.info('Esta función tiene entradas vendidas: su cancelación con reintegro a crédito se gestiona aparte.');
+    const ocupacion = this.ocupacionDe(funcion);
+    const vendidas = ocupacion.vendidas;
+
+    // El mensaje cambia si hay entradas vendidas: todo vuelve como crédito
+    const mensaje =
+      vendidas > 0
+        ? `"${funcion.peliculas?.titulo}" tiene ${vendidas} butacas vendidas. Todas las compras (entradas y candy) vuelven como crédito, ` +
+          `se liberan las butacas y cada comprador recibe un aviso para reubicarse.` +
+          (ocupacion.en_espera > 0 ? ` También se avisa a las ${ocupacion.en_espera} personas en lista de espera.` : '')
+        : `Se cancela "${funcion.peliculas?.titulo}" y la sala queda libre en ese horario.`;
+
+    const ok = await this.confirmacion.preguntar('Cancelar función', mensaje, 'Cancelar función');
+    if (!ok) return;
+
+    const resultado = await this.funcionS.cancelar(funcion.id!);
+
+    if (!resultado) {
+      this.mensajes.error('No se pudo cancelar la función. No se modificó ninguna compra.');
       return;
     }
 
-    const ok = await this.confirmacion.preguntar(
-      'Cancelar función',
-      `Se cancela "${funcion.peliculas?.titulo}" y la sala queda libre en ese horario.`,
-      'Cancelar función',
-    );
-    if (!ok) return;
-
-    if (await this.funcionS.cancelar(funcion.id!)) {
+    if (resultado.compras === 0) {
       this.mensajes.exito('Función cancelada. La sala quedó libre.');
-      await this.cargar();
     } else {
-      this.mensajes.error('No se pudo cancelar la función.');
+      const monto = resultado.acreditado.toLocaleString('es-AR');
+      let texto = `Función cancelada: ${resultado.compras} compras reintegradas ($ ${monto} en crédito).`;
+      if (resultado.anonimas > 0) texto += ` ${resultado.anonimas} fueron de invitados: contactalos por email.`;
+      this.mensajes.exito(texto);
     }
+    await this.cargar();
   }
 
   async eliminar(funcion: IFuncion) {

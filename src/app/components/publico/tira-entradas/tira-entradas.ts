@@ -26,6 +26,8 @@ export class TiraEntradas {
   bloqueada = input(false);
 
   elegir = output<IFuncion>();
+  // Función agotada: el usuario quiere anotarse en la lista de espera
+  esperar = output<IFuncion>();
 
   readonly capacidad = resumenSala().total;
 
@@ -42,7 +44,11 @@ export class TiraEntradas {
   }
 
   arrancar(f: IFuncion) {
-    if (this.bloqueada() || this.agotada(f)) return;
+    if (this.bloqueada()) return;
+    if (this.agotada(f)) {
+      this.esperar.emit(f);
+      return;
+    }
     this.elegir.emit(f);
   }
 }

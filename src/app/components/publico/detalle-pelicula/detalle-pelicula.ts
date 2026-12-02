@@ -20,6 +20,7 @@ import { DuracionPipe } from '../../../pipes/duracion-pipe';
 import { aTexto } from '../../../utilidades/fechas';
 import { resumenSala } from '../../../utilidades/plantilla-sala';
 import { edadMinima, estadoVenta, inicioPreventa, puedeComprarPorEdad } from '../../../utilidades/venta';
+import { EsperaService } from '../../../services/espera.service';
 
 interface IDiaFunciones {
   clave: string; // 'YYYY-MM-DD'
@@ -35,6 +36,7 @@ interface IDiaFunciones {
 })
 export class DetallePelicula {
   authS = inject(Auth);
+  esperaS = inject(EsperaService);
   private router = inject(Router);
   private peliculaS = inject(PeliculaService);
   private funcionS = inject(FuncionService);

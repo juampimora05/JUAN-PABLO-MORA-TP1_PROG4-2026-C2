@@ -102,6 +102,7 @@
           [precioPreventa]="estado() === 'preventa' ? peli.precio_preventa : null"
           [bloqueada]="!puedeComprar()"
           (elegir)="comprar($event)"
+          (esperar)="esperaS.anotarseConAviso($event.id!)"
         />
       }
     </section>

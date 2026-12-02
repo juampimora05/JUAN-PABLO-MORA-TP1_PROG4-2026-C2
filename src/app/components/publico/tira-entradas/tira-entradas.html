@@ -4,7 +4,7 @@
       type="button"
       class="entrada"
       [class.agotada]="agotada(f)"
-      [disabled]="bloqueada() || agotada(f)"
+      [disabled]="bloqueada()"
       [attr.aria-label]="'Función de las ' + (f.inicio | date: 'HH:mm') + ', ' + f.formato + ', ' + f.idioma"
       (click)="arrancar(f)"
     >
@@ -16,7 +16,7 @@
         <span class="detalle">{{ f.formato }} · {{ f.idioma }}</span>
 
         @if (agotada(f)) {
-          <span class="estado gris">Agotada</span>
+          <span class="estado gris">Agotada · Lista de espera</span>
         } @else if (ultimas(f)) {
           <span class="estado rojo">Últimas butacas</span>
         } @else {

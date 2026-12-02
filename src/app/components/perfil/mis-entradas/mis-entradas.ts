@@ -8,6 +8,8 @@ import { PerfilService } from '../../../services/perfil.service';
 import { EntradaPdfService } from '../../../services/entrada-pdf.service';
 import { IResultadoCompra } from '../../../services/compra.service';
 import { Icono } from '../../compartidos/icono/icono';
+import { Confirmacion } from '../../../services/confirmacion.service';
+import { Mensajes } from '../../../services/mensajes.service';
 import { ImagenRespaldo } from '../../../directivas/imagen-respaldo';
 
 /*
@@ -24,11 +26,14 @@ export class MisEntradas implements OnInit {
   private authS = inject(Auth);
   private perfilS = inject(PerfilService);
   private pdfS = inject(EntradaPdfService);
+  private confirmacion = inject(Confirmacion);
+  private mensajes = inject(Mensajes);
 
   cargando = signal(true);
   compras = signal<ICompra[]>([]);
   qrAbierto = signal<string | null>(null); // id de la compra con el QR visible
   qrImagen = signal<string | null>(null);
+  cancelando = signal<string | null>(null);
 
   // Próximas: pagadas y cuya función todavía no terminó (ordenadas por fecha)
   proximas = computed(() =>
@@ -40,9 +45,45 @@ export class MisEntradas implements OnInit {
   canceladas = computed(() => this.compras().filter((c) => c.estado === 'cancelada'));
 
   async ngOnInit() {
+    await this.cargar();
+    this.cargando.set(false);
+  }
+
+  private async cargar() {
     const perfil = await this.authS.cargarPerfil();
     if (perfil) this.compras.set(await this.perfilS.obtenerCompras(perfil.id));
-    this.cargando.set(false);
+  }
+
+  // =====================================================
+  // CANCELAR (K1): hasta 2 horas antes y si no se usó
+  // =====================================================
+  puedeCancelar(c: ICompra) {
+    const limite = new Date(c.funciones!.inicio).getTime() - 2 * 60 * 60 * 1000;
+    return !c.entrada_validada_en && !c.candy_entregado_en && Date.now() < limite;
+  }
+
+  async cancelar(c: ICompra) {
+    const pagado = (c.total + c.credito_usado).toLocaleString('es-AR');
+    const ok = await this.confirmacion.preguntar(
+      'Cancelar compra',
+      `Se cancelan tus entradas para "${c.funciones?.peliculas?.titulo}" y te devolvemos $ ${pagado} como crédito ` +
+        `para tu próxima compra (no es un reintegro de dinero). Los puntos de esta compra se descuentan.`,
+      'Cancelar compra',
+    );
+    if (!ok) return;
+
+    this.cancelando.set(c.id);
+    const respuesta = await this.perfilS.cancelarCompra(c.id);
+    this.cancelando.set(null);
+
+    if (respuesta.error) {
+      this.mensajes.error(respuesta.error);
+      return;
+    }
+
+    this.mensajes.exito(`Compra cancelada. Sumaste $ ${respuesta.credito!.toLocaleString('es-AR')} de crédito.`);
+    await this.authS.recargarPerfil(); // el carnet muestra el crédito nuevo
+    await this.cargar();
   }
 
   private termino(c: ICompra) {
