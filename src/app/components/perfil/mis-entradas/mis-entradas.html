@@ -1,0 +1,92 @@
+@if (cargando()) {
+  <p class="vacio">Buscando tus entradas...</p>
+} @else {
+  <section class="entradas">
+    @for (c of proximas(); track c.id) {
+      <article class="entrada">
+        <img class="poster" [src]="c.funciones?.peliculas?.imagen" [alt]="'Póster de ' + c.funciones?.peliculas?.titulo" appImagenRespaldo>
+
+        <div class="cuerpo">
+          <p class="cuando">{{ c.funciones?.inicio | date: "EEEE d 'de' MMMM · HH:mm" }} h</p>
+          <h2>{{ c.funciones?.peliculas?.titulo }}</h2>
+          <p class="detalle">{{ c.funciones?.salas?.nombre }} · {{ c.funciones?.formato }} · {{ c.funciones?.idioma }}</p>
+
+          <dl class="datos">
+            <div>
+              <dt>Butacas</dt>
+              <dd>{{ butacasTexto(c) }}</dd>
+            </div>
+            @if (c.compra_productos?.length) {
+              <div>
+                <dt>Candy</dt>
+                <dd>
+                  @for (p of candy(c); track p.nombre) {
+                    <span class="item">{{ p.cantidad }} x {{ p.nombre }}</span>
+                  }
+                </dd>
+              </div>
+            }
+            <div>
+              <dt>Pagado</dt>
+              <dd>{{ c.total | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</dd>
+            </div>
+          </dl>
+
+          <div class="estado">
+            @if (c.entrada_validada_en) {
+              <span class="etiqueta etiqueta-neutra">Entrada usada</span>
+            } @else {
+              <span class="etiqueta etiqueta-exito">Lista para usar</span>
+            }
+            @if (c.tiene_candy) {
+              @if (c.candy_entregado_en) {
+                <span class="etiqueta etiqueta-neutra">Candy retirado</span>
+              } @else {
+                <span class="etiqueta etiqueta-dorada">Candy para retirar</span>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Talón: código, QR y PDF -->
+        <div class="talon">
+          <span class="codigo-rotulo">Código</span>
+          <strong class="codigo">{{ c.codigo }}</strong>
+
+          @if (qrAbierto() === c.id) {
+            <img class="qr" [src]="qrImagen()" [alt]="'QR de la entrada ' + c.codigo">
+          }
+
+          <button class="btn btn-secundario btn-bloque" (click)="alternarQr(c)">
+            <app-icono nombre="escanear" [tamano]="16" />
+            {{ qrAbierto() === c.id ? 'Ocultar QR' : 'Ver QR' }}
+          </button>
+          <button class="btn btn-papel btn-bloque" (click)="descargarPdf(c)">
+            <app-icono nombre="entrada" [tamano]="16" />
+            Bajar PDF
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <div class="vacio">
+        <p>No tenés entradas para próximas funciones.</p>
+        <a class="btn btn-primario" routerLink="/home">
+          <app-icono nombre="pelicula" [tamano]="16" />
+          Ver la cartelera
+        </a>
+      </div>
+    }
+  </section>
+
+  @if (canceladas().length > 0) {
+    <h3 class="rotulo-seccion">Canceladas</h3>
+    <ul class="canceladas">
+      @for (c of canceladas(); track c.id) {
+        <li>
+          <span>{{ c.funciones?.peliculas?.titulo }} · {{ c.funciones?.inicio | date: "d/MM HH:mm" }} h</span>
+          <span class="etiqueta etiqueta-neutra">Cancelada</span>
+        </li>
+      }
+    </ul>
+  }
+}

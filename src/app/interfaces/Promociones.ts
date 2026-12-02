@@ -13,6 +13,7 @@ export interface IRecompensa {
   producto_id: number | null;
   costo_puntos: number;
   activa: boolean;
+  productos?: { nombre: string } | null; // cuando se pide en el select
 }
 
 export interface ICanje {

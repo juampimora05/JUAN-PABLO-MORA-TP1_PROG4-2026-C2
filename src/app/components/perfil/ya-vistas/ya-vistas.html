@@ -1,0 +1,31 @@
+@if (cargando()) {
+  <p class="vacio">Revisando tu historial...</p>
+} @else {
+  <section class="grilla">
+    @for (v of vistas(); track v.pelicula.id) {
+      <article class="vista">
+        <a class="poster" [routerLink]="['/pelicula', v.pelicula.id]">
+          <img [src]="v.pelicula.imagen" [alt]="'Póster de ' + v.pelicula.titulo" appImagenRespaldo>
+          @if (v.veces > 1) {
+            <span class="veces">{{ v.veces }} veces</span>
+          }
+        </a>
+        <h2>{{ v.pelicula.titulo }}</h2>
+        <p class="fecha">La viste el {{ v.ultimaVez | date: "d 'de' MMMM" }}</p>
+
+        <div class="calificacion">
+          <app-estrellas [valor]="miResena(v.pelicula.id!)?.estrellas ?? 0" [editable]="true" [tamano]="20"
+            (cambio)="calificar(v.pelicula.id!, $event)" />
+          @if (!miResena(v.pelicula.id!)) {
+            <small>Calificala</small>
+          }
+        </div>
+      </article>
+    } @empty {
+      <div class="vacio">
+        <app-icono nombre="pelicula" [tamano]="32" />
+        <p>Cuando veas una película va a aparecer acá, para que la califiques.</p>
+      </div>
+    }
+  </section>
+}

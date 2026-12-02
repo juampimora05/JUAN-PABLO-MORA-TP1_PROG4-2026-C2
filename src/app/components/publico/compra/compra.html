@@ -174,6 +174,31 @@
                   Usar mi crédito ({{ perfil.credito | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }} disponibles)
                 </label>
               }
+
+              <!-- Canje de puntos -->
+              @if (recompensas().length > 0) {
+                <div class="canjes">
+                  <p class="canjes-titulo">
+                    <span>Canjear puntos</span>
+                    <small>Tenés {{ perfil.puntos }} puntos</small>
+                  </p>
+                  @for (r of recompensas(); track r.id) {
+                    <button type="button" class="canje" [class.elegido]="recompensaId() === r.id"
+                      [disabled]="!puedeCanjear(r) && recompensaId() !== r.id" (click)="elegirRecompensa(r)">
+                      <span class="canje-marca" aria-hidden="true"></span>
+                      <span class="canje-texto">
+                        <strong>{{ r.nombre }}</strong>
+                        @if (r.tipo === 'entrada') {
+                          <small>Descuenta una entrada común</small>
+                        } @else {
+                          <small>Se suma {{ nombreProducto(r.producto_id) }} sin costo</small>
+                        }
+                      </span>
+                      <span class="canje-costo">{{ r.costo_puntos }} pts</span>
+                    </button>
+                  }
+                </div>
+              }
             </div>
           } @else {
             <p class="aviso">
@@ -280,6 +305,12 @@
             </div>
           </article>
 
+          @if (r.canje) {
+            <p class="aviso dorado">
+              <app-icono nombre="estrella" [tamano]="18" />
+              Canjeaste "{{ r.canje }}" por {{ r.puntos_usados }} puntos.
+            </p>
+          }
           @if (r.puntos_ganados > 0) {
             <p class="aviso dorado">
               <app-icono nombre="estrella" [tamano]="18" />
@@ -347,6 +378,9 @@
             <strong>{{ r.total | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</strong>
           </div>
 
+          @if (r.puntosUsados > 0) {
+            <p class="puntos">Usás {{ r.puntosUsados }} puntos en el canje</p>
+          }
           @if (r.puntos > 0) {
             <p class="puntos">Vas a sumar {{ r.puntos }} puntos</p>
           }

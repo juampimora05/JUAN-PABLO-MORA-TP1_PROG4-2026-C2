@@ -55,6 +55,7 @@ export class ErrorCampo {
     if (e['vencimiento']) return 'Usá el formato MM/AA.';
     if (e['vencida']) return 'La tarjeta está vencida.';
     if (e['soloLetras']) return 'Solo se permiten letras.';
+    if (e['soloEspacios']) return 'Escribí algo más que espacios.';
     return 'Valor inválido.';
   }
 }

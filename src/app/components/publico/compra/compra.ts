@@ -6,7 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import IFuncion from '../../../interfaces/Funcion';
 import IPelicula from '../../../interfaces/Pelicula';
 import { ICategoria, ICombo, IProducto } from '../../../interfaces/CandyBar';
-import { ICupon } from '../../../interfaces/Promociones';
+import { ICupon, IRecompensa } from '../../../interfaces/Promociones';
 import { Auth } from '../../../services/auth.service';
 import { CompraService, IResultadoCompra } from '../../../services/compra.service';
 import { EntradaPdfService } from '../../../services/entrada-pdf.service';
@@ -73,6 +73,8 @@ export class Compra implements OnInit, OnDestroy {
   cantProductos = signal(new Map<number, number>());
   cantCombos = signal(new Map<number, number>());
   usarCredito = signal(false);
+  recompensas = signal<IRecompensa[]>([]);
+  recompensaId = signal<number | null>(null); // canje de puntos elegido
   procesando = signal(false);
   resultado = signal<IResultadoCompra | null>(null);
   qr = signal<string | null>(null);
@@ -103,6 +105,25 @@ export class Compra implements OnInit, OnDestroy {
     return aplicables.sort((a, b) => b.porcentaje - a.porcentaje)[0] ?? null;
   });
 
+  // ---------- Canje de puntos ----------
+  recompensaElegida = computed(() => this.recompensas().find((r) => r.id === this.recompensaId()) ?? null);
+
+  // La entrada gratis necesita una entrada común que no esté dentro de un combo
+  puedeCanjear(r: IRecompensa): boolean {
+    const puntos = this.authS.perfil()?.puntos ?? 0;
+    if (puntos < r.costo_puntos) return false;
+    if (r.tipo === 'entrada') return this.comunesElegidas() - this.combosElegidos() >= 1;
+    return true;
+  }
+
+  nombreProducto(id: number | null) {
+    return this.productos().find((p) => p.id === id)?.nombre ?? 'Producto';
+  }
+
+  elegirRecompensa(r: IRecompensa) {
+    this.recompensaId.set(this.recompensaId() === r.id ? null : r.id!);
+  }
+
   resumen = computed(() => {
     const funcion = this.funcion();
     const peli = this.pelicula();
@@ -130,6 +151,8 @@ export class Compra implements OnInit, OnDestroy {
       creditoDisponible: this.authS.perfil()?.credito ?? 0,
       usarCredito: this.usarCredito(),
       registrado: !!this.authS.perfil(),
+      recompensa: this.recompensaElegida(),
+      nombreProductoCanje: this.nombreProducto(this.recompensaElegida()?.producto_id ?? null),
     });
   });
 
@@ -156,11 +179,12 @@ export class Compra implements OnInit, OnDestroy {
   async ngOnInit() {
     const funcionId = Number(this.id());
 
-    const [funcion, ocupadas, candy, cupones, perfil] = await Promise.all([
+    const [funcion, ocupadas, candy, cupones, recompensas, perfil] = await Promise.all([
       this.compraS.obtenerFuncion(funcionId),
       this.compraS.obtenerOcupadas(funcionId),
       this.compraS.obtenerCandy(),
       this.compraS.obtenerCuponesActivos(),
+      this.compraS.obtenerRecompensas(),
       this.authS.cargarPerfil(),
     ]);
 
@@ -178,6 +202,7 @@ export class Compra implements OnInit, OnDestroy {
     this.combos.set(candy.combos);
     this.categorias.set(candy.categorias);
     this.cupones.set(cupones);
+    this.recompensas.set(recompensas);
 
     // Datos del comprador: si está logueado, ya los tenemos
     if (perfil) {
@@ -344,6 +369,13 @@ export class Compra implements OnInit, OnDestroy {
       return;
     }
 
+    // Si el canje elegido dejó de aplicar (por ejemplo, se sumó un combo), avisamos
+    const canje = this.recompensaElegida();
+    if (canje && !this.puedeCanjear(canje)) {
+      this.mensajes.error('El canje elegido ya no aplica a esta compra. Quitalo o cambiá las butacas.');
+      return;
+    }
+
     this.procesando.set(true);
 
     const datos = this.formDatos.getRawValue();
@@ -356,6 +388,7 @@ export class Compra implements OnInit, OnDestroy {
       email: datos.email,
       fechaNacimiento: datos.fechaNacimiento,
       usarCredito: this.usarCredito(),
+      recompensaId: this.authS.perfil() ? this.recompensaId() : null,
     });
 
     this.procesando.set(false);

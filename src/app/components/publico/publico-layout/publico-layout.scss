@@ -18,6 +18,8 @@
 }
 
 .marca {
+  flex: none;
+  white-space: nowrap;
   font-family: var(--fuente-titulo);
   font-size: 1.9rem;
   letter-spacing: 0.06em;
@@ -31,6 +33,7 @@
 
 .buscador {
   flex: 1;
+  min-width: 0; // deja que se achique en pantallas chicas
   max-width: 420px;
   display: flex;
   align-items: center;
@@ -75,7 +78,36 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-left: 6px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--borde-fuerte);
+  }
+}
+
+.puntos-barra {
+  color: var(--dorado);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .puntos-barra {
+    display: none;
+  }
+
+  .marca {
+    font-size: 1.5rem;
+  }
+
+  .usuario {
+    padding: 0;
+  }
 }
 
 .avatar {

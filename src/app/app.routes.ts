@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard, empleadoGuard } from './guards/rol-guard';
+import { logueadoGuard } from './guards/logueado-guard';
 
 export const routes: Routes = [
   {
@@ -40,6 +41,12 @@ export const routes: Routes = [
         // Compra: abierta a anónimos (consigna: "pueden comprar siendo anónimos")
         path: 'comprar/:id',
         loadComponent: () => import('./components/publico/compra/compra').then((m) => m.Compra),
+      },
+      {
+        // Perfil del cliente: solo con sesión iniciada (rutas hijas por sección)
+        path: 'perfil',
+        loadChildren: () => import('./components/perfil/perfil.routes'),
+        canActivate: [logueadoGuard],
       },
     ],
   },

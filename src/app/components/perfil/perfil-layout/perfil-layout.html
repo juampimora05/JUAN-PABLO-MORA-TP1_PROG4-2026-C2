@@ -1,0 +1,40 @@
+<main class="perfil">
+  <!-- Carnet de socio -->
+  <section class="carnet">
+    @if (authS.perfil(); as p) {
+      <div class="carnet-datos">
+        <span class="avatar">{{ iniciales() }}</span>
+        <div>
+          <p class="rotulo">Carnet de socio</p>
+          <h1>{{ p.nombre }} {{ p.apellido }}</h1>
+          <p class="email">{{ p.email }}</p>
+        </div>
+      </div>
+
+      <div class="sellos">
+        <a class="sello" routerLink="/perfil/puntos">
+          <span class="sello-valor">{{ p.puntos }}</span>
+          <span class="sello-nombre">puntos</span>
+        </a>
+        <a class="sello" routerLink="/perfil/credito">
+          <span class="sello-valor">{{ p.credito | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</span>
+          <span class="sello-nombre">crédito</span>
+        </a>
+      </div>
+    } @else {
+      <p class="cargando">Cargando tu carnet...</p>
+    }
+  </section>
+
+  <!-- Secciones -->
+  <nav class="secciones" aria-label="Secciones del perfil">
+    @for (s of secciones; track s.ruta) {
+      <a [routerLink]="s.ruta" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: s.exacta }">
+        <app-icono [nombre]="s.icono" [tamano]="16" />
+        {{ s.nombre }}
+      </a>
+    }
+  </nav>
+
+  <router-outlet />
+</main>

@@ -52,6 +52,14 @@ export function soloLetras(): ValidatorFn {
   };
 }
 
+// Que no sea solo espacios en blanco ("   " pasa el required pero no es un texto)
+export function sinEspaciosVacios(): ValidatorFn {
+  return (control: AbstractControl) => {
+    if (!control.value) return null;
+    return String(control.value).trim().length > 0 ? null : { soloEspacios: true };
+  };
+}
+
 // Al menos un elemento elegido (para listas como los géneros)
 export function minimoUno(): ValidatorFn {
   return (control: AbstractControl) => {

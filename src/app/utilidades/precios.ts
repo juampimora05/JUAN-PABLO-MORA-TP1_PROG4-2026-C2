@@ -1,7 +1,7 @@
 import IFuncion from '../interfaces/Funcion';
 import IPelicula from '../interfaces/Pelicula';
 import { ICombo, IProducto } from '../interfaces/CandyBar';
-import { ICupon } from '../interfaces/Promociones';
+import { ICupon, IRecompensa } from '../interfaces/Promociones';
 import { IButaca } from './plantilla-sala';
 import { estadoVenta } from './venta';
 
@@ -25,6 +25,7 @@ export interface IResumenCompra {
   credito: number;
   total: number;
   puntos: number;
+  puntosUsados: number;
   hayVip: boolean;
 }
 
@@ -42,6 +43,8 @@ export function calcularResumen(datos: {
   creditoDisponible: number;
   usarCredito: boolean;
   registrado: boolean;
+  recompensa?: IRecompensa | null;
+  nombreProductoCanje?: string;
 }): IResumenCompra {
   const comun = precioComun(datos.funcion, datos.pelicula);
   const vip = datos.butacas.filter((b) => b.tipo === 'vip').length;
@@ -63,6 +66,15 @@ export function calcularResumen(datos: {
   for (const [combo, cant] of datos.combos) agregar(combo.nombre, cant, combo.precio);
   for (const [producto, cant] of datos.productos) agregar(producto.nombre, cant, producto.precio);
 
+  // Canje de puntos: va ANTES del cupón (igual que en la base)
+  const recompensa = datos.registrado ? (datos.recompensa ?? null) : null;
+  if (recompensa?.tipo === 'entrada' && comunes - combosConEntrada >= 1) {
+    agregar('Entrada gratis (canje)', 1, -comun);
+  } else if (recompensa?.tipo === 'producto') {
+    agregar((datos.nombreProductoCanje ?? 'Producto') + ' (canje)', 1, 0);
+  }
+  const puntosUsados = recompensa ? recompensa.costo_puntos : 0;
+
   const subtotal = lineas.reduce((suma, l) => suma + l.total, 0);
   const descuento = datos.cupon ? Math.round(subtotal * datos.cupon.porcentaje) / 100 : 0;
   const despuesDescuento = subtotal - descuento;
@@ -77,6 +89,7 @@ export function calcularResumen(datos: {
     credito,
     total,
     puntos: datos.registrado ? Math.floor(total) : 0,
+    puntosUsados,
     hayVip: vip > 0,
   };
 }

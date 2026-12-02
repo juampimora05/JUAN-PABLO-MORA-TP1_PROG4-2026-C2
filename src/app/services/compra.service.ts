@@ -4,7 +4,7 @@ import { RealtimeChannel } from '@supabase/supabase-js';
 import { Supabase } from './supabase.service';
 import IFuncion from '../interfaces/Funcion';
 import { ICategoria, ICombo, IProducto } from '../interfaces/CandyBar';
-import { ICupon } from '../interfaces/Promociones';
+import { ICupon, IRecompensa } from '../interfaces/Promociones';
 import { claveButaca, IButaca } from '../utilidades/plantilla-sala';
 
 // Lo que devuelve la función SQL comprar_entradas()
@@ -17,6 +17,8 @@ export interface IResultadoCompra {
   credito_usado: number;
   total: number;
   puntos_ganados: number;
+  puntos_usados: number;
+  canje: string | null;
   requiere_adulto: boolean;
   en_preventa: boolean;
   nombre: string;
@@ -32,6 +34,7 @@ export interface IDatosCompra {
   email: string | null;
   fechaNacimiento: string | null;
   usarCredito: boolean;
+  recompensaId: number | null; // canje de puntos (Fase 8)
 }
 
 // Avisos del canal en tiempo real
@@ -101,6 +104,15 @@ export class CompraService {
     return (data ?? []) as ICupon[];
   }
 
+  // Recompensas activas (con el nombre del producto si es de candy)
+  async obtenerRecompensas(): Promise<IRecompensa[]> {
+    const { data } = await this.supabaseS.Supabase.from('recompensas')
+      .select('*')
+      .eq('activa', true)
+      .order('costo_puntos');
+    return (data ?? []) as IRecompensa[];
+  }
+
   // =====================================
   // COMPRAR: una sola llamada a la función SQL atómica
   // =====================================
@@ -114,6 +126,7 @@ export class CompraService {
       p_email: datos.email,
       p_fecha_nacimiento: datos.fechaNacimiento,
       p_usar_credito: datos.usarCredito,
+      p_recompensa_id: datos.recompensaId,
     });
 
     if (error) {
@@ -138,6 +151,10 @@ export class CompraService {
       COMBOS_SUPERAN_ENTRADAS: 'Cada combo incluye una entrada común: elegí más butacas o menos combos.',
       COMBO_NO_DISPONIBLE: 'Uno de los combos ya no está disponible.',
       PRODUCTO_NO_DISPONIBLE: 'Uno de los productos ya no está disponible.',
+      CANJE_SOLO_REGISTRADOS: 'Para canjear puntos tenés que iniciar sesión.',
+      RECOMPENSA_NO_DISPONIBLE: 'Esa recompensa ya no está disponible.',
+      PUNTOS_INSUFICIENTES: 'No te alcanzan los puntos para esa recompensa.',
+      CANJE_SIN_ENTRADA_COMUN: 'La entrada gratis se aplica sobre una entrada común que no esté dentro de un combo.',
     };
     const clave = Object.keys(errores).find((k) => mensaje.includes(k));
     return clave ? errores[clave] : 'No se pudo completar la compra. Intentá de nuevo.';

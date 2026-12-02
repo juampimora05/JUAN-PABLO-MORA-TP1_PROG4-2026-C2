@@ -1,0 +1,66 @@
+@if (cargando()) {
+  <p class="vacio">Cargando...</p>
+} @else {
+  <div class="columnas">
+    <section class="tarjeta formulario">
+      <h2>¿Qué película querés ver en Gran Sala?</h2>
+
+      @if (pendiente(); as p) {
+        <div class="espera">
+          <app-icono nombre="reloj" [tamano]="20" />
+          <p>
+            Tu propuesta <strong>"{{ p.titulo }}"</strong> está en revisión.
+            Cuando tengas una respuesta vas a poder proponer otra.
+          </p>
+        </div>
+      } @else {
+        <p class="ayuda">Podés tener una propuesta en revisión a la vez. Contanos de qué se trata y por qué la querés en cartelera.</p>
+
+        <form [formGroup]="form" (ngSubmit)="enviar()">
+          <div class="campo">
+            <label for="titulo">Título</label>
+            <input id="titulo" class="input" formControlName="titulo" maxlength="120">
+            <app-error-campo [control]="form.controls.titulo" />
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" class="input" rows="4" formControlName="descripcion" maxlength="600"
+              placeholder="De qué trata, director, año..."></textarea>
+            <app-error-campo [control]="form.controls.descripcion" />
+          </div>
+
+          <div class="campo">
+            <label for="motivo">¿Por qué te gustaría verla en el cine?</label>
+            <textarea id="motivo" class="input" rows="3" formControlName="motivo" maxlength="400"></textarea>
+            <app-error-campo [control]="form.controls.motivo" />
+          </div>
+
+          <button class="btn btn-primario" type="submit" [disabled]="enviando()">
+            <app-icono nombre="mas" [tamano]="16" />
+            {{ enviando() ? 'Enviando...' : 'Enviar propuesta' }}
+          </button>
+        </form>
+      }
+    </section>
+
+    <section class="historial">
+      <h3 class="rotulo-seccion">Mis propuestas</h3>
+      @for (p of propuestas(); track p.id) {
+        <article class="propuesta">
+          <div class="propuesta-cabecera">
+            <h4>{{ p.titulo }}</h4>
+            <span class="etiqueta"
+              [class.etiqueta-dorada]="p.estado === 'pendiente'"
+              [class.etiqueta-exito]="p.estado === 'aceptada'"
+              [class.etiqueta-neutra]="p.estado === 'rechazada'">{{ textoEstado(p) }}</span>
+          </div>
+          <p>{{ p.descripcion }}</p>
+          <small>{{ p.created_at | date: 'dd/MM/yyyy' }}</small>
+        </article>
+      } @empty {
+        <p class="vacio">Todavía no propusiste ninguna película.</p>
+      }
+    </section>
+  </div>
+}
