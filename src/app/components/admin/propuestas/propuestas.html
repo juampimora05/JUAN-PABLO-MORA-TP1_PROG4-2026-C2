@@ -1,0 +1,56 @@
+<div class="encabezado-seccion">
+  <div>
+    <h1 class="titulo-pagina">Propuestas</h1>
+    <p class="subtitulo-pagina">Películas que los clientes quieren ver en Gran Sala</p>
+  </div>
+</div>
+
+<div class="filtros" role="tablist">
+  @for (f of filtros; track f.valor) {
+    <button type="button" role="tab" [class.activo]="filtro() === f.valor" [attr.aria-selected]="filtro() === f.valor" (click)="filtro.set(f.valor)">
+      {{ f.texto }}
+      <span class="cuenta">{{ cantidad(f.valor) }}</span>
+    </button>
+  }
+</div>
+
+@if (cargando()) {
+  <p class="vacio">Cargando...</p>
+} @else {
+  <section class="propuestas">
+    @for (p of visibles(); track p.id) {
+      <article class="tarjeta propuesta">
+        <header>
+          <div>
+            <h2>{{ p.titulo }}</h2>
+            <p class="quien">
+              {{ p.usuarios?.nombre }} {{ p.usuarios?.apellido }} · {{ p.created_at | date: "d 'de' MMMM" }}
+            </p>
+          </div>
+          @if (p.estado !== 'pendiente') {
+            <span class="etiqueta" [class.etiqueta-exito]="p.estado === 'aceptada'" [class.etiqueta-neutra]="p.estado === 'rechazada'">
+              {{ p.estado === 'aceptada' ? 'Aceptada' : 'Rechazada' }}
+            </span>
+          }
+        </header>
+
+        <p class="descripcion">{{ p.descripcion }}</p>
+        <blockquote class="motivo">{{ p.motivo }}</blockquote>
+
+        @if (p.estado === 'pendiente') {
+          <div class="botones">
+            <button class="btn btn-fantasma" (click)="rechazar(p)">Rechazar</button>
+            <button class="btn btn-primario" (click)="aceptar(p)">
+              <app-icono nombre="check" [tamano]="16" />
+              Aceptar
+            </button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p class="vacio">
+        {{ filtro() === 'pendiente' ? 'No hay propuestas esperando respuesta.' : 'No hay propuestas en esta lista.' }}
+      </p>
+    }
+  </section>
+}

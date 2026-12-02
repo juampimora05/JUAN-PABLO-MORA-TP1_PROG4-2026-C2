@@ -56,6 +56,10 @@ export const ICONOS = {
   campana: ['M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9', 'M13.7 21a2 2 0 0 1-3.4 0'],
   'campana-activa': ['M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9', 'M13.7 21a2 2 0 0 1-3.4 0', 'M2 8c0-2.2.7-4.3 2-6M22 8a10 10 0 0 0-2-6'],
   imagen: [rect(3, 3, 18, 18, 2), circulo(8.5, 8.5, 1.5), 'M21 15l-5-5L5 21'],
+  lista: ['M8 6h13M8 12h13M8 18h13', 'M3 6h.01M3 12h.01M3 18h.01'],
+  descargar: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+  escudo: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
+  cupon: ['M3 9a3 3 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z', 'M9 9l6 6', 'M9.5 14.5h.01M14.5 9.5h.01'],
 };
 
 export type NombreIcono = keyof typeof ICONOS;

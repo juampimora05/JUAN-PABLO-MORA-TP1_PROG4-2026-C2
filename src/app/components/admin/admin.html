@@ -5,25 +5,43 @@
   </div>
 </div>
 
+<!-- Resumen del día (solo si el rol ve reportes) -->
+@if (hoy(); as h) {
+  <section class="hoy">
+    <div class="dato">
+      <span>Facturado hoy</span>
+      <strong>{{ h.facturado | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</strong>
+    </div>
+    <div class="dato">
+      <span>Entradas vendidas</span>
+      <strong>{{ h.entradas }}</strong>
+    </div>
+    <div class="dato">
+      <span>Compras</span>
+      <strong>{{ h.compras }}</strong>
+    </div>
+    <div class="dato">
+      <span>Productos de candy</span>
+      <strong>{{ h.productos }}</strong>
+    </div>
+  </section>
+}
+
 <div class="grilla">
-  @for (seccion of secciones; track seccion.ruta) {
-    @if (seccion.disponible) {
-      <a class="tarjeta seccion" [routerLink]="['/admin', seccion.ruta]">
-        <span class="icono"><app-icono [nombre]="seccion.icono" [tamano]="22" /></span>
-        <h3>{{ seccion.titulo }}</h3>
-        <p>{{ seccion.descripcion }}</p>
-        <span class="ir">
-          Gestionar
-          <app-icono nombre="flecha-der" [tamano]="16" />
-        </span>
-      </a>
-    } @else {
-      <div class="tarjeta seccion deshabilitada">
-        <span class="icono"><app-icono [nombre]="seccion.icono" [tamano]="22" /></span>
-        <h3>{{ seccion.titulo }}</h3>
-        <p>{{ seccion.descripcion }}</p>
-        <span class="etiqueta etiqueta-neutra">Próximamente</span>
-      </div>
-    }
+  @for (seccion of secciones(); track seccion.ruta) {
+    <a class="tarjeta seccion" [routerLink]="['/admin', seccion.ruta]">
+      <span class="icono"><app-icono [nombre]="seccion.icono" [tamano]="22" /></span>
+      <h3>
+        {{ seccion.titulo }}
+        @if (seccion.ruta === 'propuestas' && pendientes() > 0) {
+          <span class="etiqueta etiqueta-dorada">{{ pendientes() }} sin responder</span>
+        }
+      </h3>
+      <p>{{ seccion.descripcion }}</p>
+      <span class="ir">
+        Gestionar
+        <app-icono nombre="flecha-der" [tamano]="16" />
+      </span>
+    </a>
   }
 </div>

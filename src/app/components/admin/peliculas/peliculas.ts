@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -45,6 +45,12 @@ export class Peliculas implements OnInit, OnDestroy {
 
   readonly hoy = new Date().toLocaleDateString('sv-SE'); // 'YYYY-MM-DD'
 
+  // Al aceptar una propuesta se llega con ?propuestaTitulo=...&propuestaSinopsis=...
+  // withComponentInputBinding() pasa los query params a estos inputs.
+  propuestaTitulo = input<string>();
+  propuestaSinopsis = input<string>();
+  desdePropuesta = signal(false);
+
   peliculaSeleccionada: IPelicula | null = null;
   archivoImagen: File | null = null;
 
@@ -65,6 +71,13 @@ export class Peliculas implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.cargarPeliculas();
+
+    // Viene de aceptar una propuesta: abre "Agregar" con los datos precargados
+    if (this.propuestaTitulo()) {
+      this.abrirAgregar();
+      this.formulario.patchValue({ titulo: this.propuestaTitulo()!, sinopsis: this.propuestaSinopsis() ?? '' });
+      this.desdePropuesta.set(true);
+    }
 
     // Si se activa la preventa, el estreno y el precio pasan a ser obligatorios
     this.suscripcion = this.formulario.controls.preventa_activa.valueChanges.subscribe((activa) => {
@@ -124,6 +137,7 @@ export class Peliculas implements OnInit, OnDestroy {
   // ABRIR FORMULARIO PARA AGREGAR
   // ================================
   abrirAgregar() {
+    this.desdePropuesta.set(false);
     this.modoFormulario.set('agregar');
     this.peliculaSeleccionada = null;
     this.archivoImagen = null;

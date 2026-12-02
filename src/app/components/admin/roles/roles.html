@@ -1,0 +1,124 @@
+<div class="encabezado-seccion">
+  <div>
+    <h1 class="titulo-pagina">Roles</h1>
+    <p class="subtitulo-pagina">Qué secciones ve cada rol y quién tiene cada uno</p>
+  </div>
+</div>
+
+<div class="columnas">
+  <!-- ============ ROLES ============ -->
+  <section class="roles">
+    @for (rol of roles(); track rol.nombre) {
+      <article class="tarjeta rol" [class.con-cambios]="tieneCambios(rol)">
+        <header>
+          <div>
+            <h2>{{ rol.nombre }}</h2>
+            <p>{{ rol.descripcion || 'Sin descripción' }}</p>
+          </div>
+          <div class="info">
+            @if (rol.es_sistema) {
+              <span class="etiqueta etiqueta-neutra">De sistema</span>
+            }
+            <span class="usuarios-rol">{{ cantidadUsuarios(rol.nombre) }} usuarios</span>
+          </div>
+        </header>
+
+        @if (rol.nombre === 'admin') {
+          <p class="nota">
+            <app-icono nombre="escudo" [tamano]="14" />
+            El administrador tiene todos los permisos y no se puede modificar.
+          </p>
+        } @else if (rol.nombre === 'cliente') {
+          <p class="nota">
+            <app-icono nombre="escudo" [tamano]="14" />
+            Es el rol de todos los que se registran: compra entradas y no tiene permisos de administración.
+          </p>
+        } @else {
+          <div class="permisos">
+            @for (p of permisos; track p.valor) {
+              <label class="permiso">
+                <input type="checkbox" [checked]="permisosDe(rol).includes(p.valor)" (change)="alternarPermiso(rol, p.valor)">
+                {{ p.texto }}
+              </label>
+            }
+          </div>
+
+          <div class="botones">
+            @if (!rol.es_sistema) {
+              <button class="btn btn-fantasma peligro-texto" (click)="eliminarRol(rol)">Eliminar rol</button>
+            }
+            @if (tieneCambios(rol)) {
+              <button class="btn btn-secundario" (click)="descartar(rol)">Descartar</button>
+              <button class="btn btn-primario" (click)="guardarPermisos(rol)">Guardar permisos</button>
+            }
+          </div>
+        }
+      </article>
+    }
+
+    <!-- Nuevo rol -->
+    <form class="tarjeta rol nuevo" [formGroup]="formRol" (ngSubmit)="crearRol()">
+      <h2>Nuevo rol</h2>
+      <div class="fila-campos">
+        <div class="campo">
+          <label for="rol-nombre">Nombre</label>
+          <input class="input" id="rol-nombre" formControlName="nombre" placeholder="Ej: boletería">
+          <app-error-campo [control]="formRol.controls.nombre" />
+        </div>
+        <div class="campo">
+          <label for="rol-desc">Descripción</label>
+          <input class="input" id="rol-desc" formControlName="descripcion" placeholder="Ej: Ve reportes y valida entradas">
+        </div>
+      </div>
+      <div class="permisos">
+        @for (p of permisos; track p.valor) {
+          <label class="permiso">
+            <input type="checkbox" [checked]="permisosNuevo().includes(p.valor)" (change)="alternarPermisoNuevo(p.valor)">
+            {{ p.texto }}
+          </label>
+        }
+      </div>
+      <div class="botones">
+        <button class="btn btn-primario" type="submit" [disabled]="creando()">
+          <app-icono nombre="mas" [tamano]="16" />
+          Crear rol
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ USUARIOS ============ -->
+  <section class="tarjeta usuarios">
+    <div class="usuarios-cabecera">
+      <h2>Usuarios</h2>
+      <div class="buscador">
+        <app-icono nombre="buscar" [tamano]="16" />
+        <input class="input" type="search" placeholder="Buscar por nombre, email o rol" aria-label="Buscar usuarios"
+          [value]="busqueda()" (input)="busqueda.set($any($event.target).value)">
+      </div>
+    </div>
+
+    <ul class="lista-usuarios">
+      @for (u of usuariosFiltrados(); track u.id) {
+        <li>
+          <span class="avatar">{{ u.nombre.charAt(0) }}{{ u.apellido.charAt(0) }}</span>
+          <div class="datos">
+            <strong>{{ u.nombre }} {{ u.apellido }}</strong>
+            <small>{{ u.email }}</small>
+          </div>
+          @if (u.id === authS.perfil()?.id) {
+            <span class="vos" title="No podés cambiar tu propio rol"><span class="rol-nombre">{{ u.rol }}</span> · vos</span>
+          } @else {
+            <select class="input select-rol" [attr.aria-label]="'Rol de ' + u.nombre" [value]="u.rol" (change)="cambiarRol(u, $event)">
+              @for (r of roles(); track r.nombre) {
+                <option [value]="r.nombre" [selected]="r.nombre === u.rol">{{ r.nombre }}</option>
+              }
+            </select>
+          }
+        </li>
+      } @empty {
+        <li class="vacio">No hay usuarios que coincidan.</li>
+      }
+    </ul>
+  </section>
+</div>

@@ -17,27 +17,21 @@
         Panel
       </a>
 
-      @for (seccion of secciones; track seccion.ruta) {
-        @if (seccion.disponible) {
-          <a [routerLink]="['/admin', seccion.ruta]" routerLinkActive="activo" class="item">
-            <app-icono [nombre]="seccion.icono" [tamano]="18" />
-            {{ seccion.titulo }}
-          </a>
-        } @else {
-          <span class="item deshabilitado" title="Próximamente">
-            <app-icono [nombre]="seccion.icono" [tamano]="18" />
-            {{ seccion.titulo }}
-            <small>Pronto</small>
-          </span>
-        }
+      @for (seccion of secciones(); track seccion.ruta) {
+        <a [routerLink]="['/admin', seccion.ruta]" routerLinkActive="activo" class="item">
+          <app-icono [nombre]="seccion.icono" [tamano]="18" />
+          {{ seccion.titulo }}
+        </a>
       }
     </nav>
 
     <div class="pie-lateral">
-      <a routerLink="/empleado" class="item">
-        <app-icono nombre="escanear" [tamano]="18" />
-        Validar entradas
-      </a>
+      @if (authS.tienePermiso('validar')) {
+        <a routerLink="/empleado" class="item">
+          <app-icono nombre="escanear" [tamano]="18" />
+          Validar entradas
+        </a>
+      }
       <a routerLink="/home" class="item">
         <app-icono nombre="entrada" [tamano]="18" />
         Ver cartelera

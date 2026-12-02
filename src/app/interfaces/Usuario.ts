@@ -39,4 +39,8 @@ export interface IPerfil {
   puntos: number;
   credito: number;
   primera_compra_usada: boolean;
+  roles?: { permisos: Permiso[] } | null; // permisos del rol (join con la tabla roles)
 }
+
+// Permisos que dan acceso a alguna sección del panel de administración
+export const PERMISOS_ADMIN: Permiso[] = ['peliculas', 'salas', 'funciones', 'candybar', 'promociones', 'reportes', 'propuestas', 'roles'];

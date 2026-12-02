@@ -2,7 +2,7 @@ import { computed, inject, Service, signal, WritableSignal } from '@angular/core
 import { Router } from '@angular/router';
 import { User } from '@supabase/supabase-js';
 
-import IUsuario, { IPerfil } from '../interfaces/Usuario';
+import IUsuario, { IPerfil, Permiso, PERMISOS_ADMIN } from '../interfaces/Usuario';
 import { Supabase } from './supabase.service';
 import { Mensajes } from './mensajes.service';
 
@@ -22,6 +22,17 @@ export class Auth {
   public esAdmin = computed(() => this.perfil()?.rol === 'admin');
   public esEmpleado = computed(() => this.perfil()?.rol === 'empleado');
 
+  // Permisos del rol (vienen de la tabla roles). El admin tiene todos.
+  public permisos = computed<Permiso[]>(() => {
+    const perfil = this.perfil();
+    if (!perfil) return [];
+    if (perfil.rol === 'admin') return [...PERMISOS_ADMIN, 'validar'];
+    return perfil.roles?.permisos ?? [];
+  });
+
+  // ¿Puede entrar a alguna sección del panel de administración?
+  public accesoAdmin = computed(() => this.permisos().some((p) => PERMISOS_ADMIN.includes(p)));
+
   constructor() {
     // Cada vez que se inicia sesión, se cierra o se refresca el token
     this.supabaseS.Supabase.auth.onAuthStateChange((event, session) => {
@@ -31,6 +42,10 @@ export class Auth {
         this.perfil.set(null);
       }
     });
+  }
+
+  tienePermiso(permiso: Permiso): boolean {
+    return this.permisos().includes(permiso);
   }
 
   // =====================================
@@ -53,7 +68,7 @@ export class Auth {
 
     const { data, error } = await this.supabaseS.Supabase
       .from('usuarios')
-      .select('*')
+      .select('*, roles(permisos)')
       .eq('id', usuario.id)
       .single();
 
@@ -149,9 +164,11 @@ export class Auth {
   private async irSegunRol() {
     const perfil = await this.cargarPerfil();
 
-    if (perfil?.rol === 'admin') {
+    if (!perfil) {
+      this.router.navigateByUrl('/home');
+    } else if (this.accesoAdmin()) {
       this.router.navigateByUrl('/admin');
-    } else if (perfil?.rol === 'empleado') {
+    } else if (this.tienePermiso('validar')) {
       // El empleado va directo al validador de QR
       this.router.navigateByUrl('/empleado');
     } else {

@@ -65,3 +65,43 @@ a.seccion:hover {
     color: var(--texto-tenue);
   }
 }
+
+/* Resumen del día */
+.hoy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: var(--borde);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+}
+
+.dato {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--superficie);
+
+  span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  strong {
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+}
+
+h3 .etiqueta {
+  margin-left: 8px;
+  vertical-align: middle;
+}

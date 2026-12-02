@@ -15,7 +15,7 @@
 
     <nav class="acciones">
       @if (authS.perfil(); as perfil) {
-        @if (authS.esAdmin()) {
+        @if (authS.accesoAdmin()) {
           <a class="btn btn-fantasma" routerLink="/admin">
             <app-icono nombre="panel" [tamano]="16" />
             Panel admin

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { Auth } from '../../../services/auth.service';
@@ -16,7 +16,8 @@ import { SECCIONES_ADMIN } from '../admin-secciones';
 export class AdminLayout {
   authS = inject(Auth);
 
-  secciones = SECCIONES_ADMIN;
+  // Solo las secciones que permite el rol del usuario
+  secciones = computed(() => SECCIONES_ADMIN.filter((s) => this.authS.tienePermiso(s.permiso)));
 
   cerrarSesion() {
     this.authS.cerrarSesion();

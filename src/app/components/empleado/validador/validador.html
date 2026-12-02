@@ -3,7 +3,7 @@
     <span class="marca">Gran Sala <small>Control de acceso</small></span>
 
     <div class="acciones-barra">
-      @if (authS.esAdmin()) {
+      @if (authS.accesoAdmin()) {
         <a class="btn btn-fantasma" routerLink="/admin">
           <app-icono nombre="panel" [tamano]="16" />
           Panel admin

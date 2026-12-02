@@ -107,6 +107,13 @@
     </h1>
   </div>
 
+  @if (desdePropuesta()) {
+    <p class="aviso-propuesta">
+      <app-icono nombre="info" [tamano]="16" />
+      Precargada desde una propuesta aceptada. Completá el póster, la duración, los géneros y la clasificación.
+    </p>
+  }
+
   <form class="tarjeta formulario" [formGroup]="formulario" (ngSubmit)="guardarPelicula()">
 
     <!-- Columna izquierda: póster -->

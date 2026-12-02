@@ -206,3 +206,16 @@ fieldset.campo {
   color: var(--texto-tenue);
   font-size: 0.78rem;
 }
+
+.aviso-propuesta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--dorado);
+  border-radius: var(--radio);
+  background: var(--dorado-suave);
+  color: var(--texto);
+  font-size: 0.9rem;
+}

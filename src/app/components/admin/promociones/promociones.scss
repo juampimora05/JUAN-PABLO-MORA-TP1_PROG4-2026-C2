@@ -1,0 +1,137 @@
+.titulo-bloque {
+  margin: 8px 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+
+  &:not(:first-of-type) {
+    margin-top: 40px;
+  }
+}
+
+.ayuda.bloque {
+  margin: -6px 0 14px;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.cupones {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Porcentaje grande del cupón de primera compra */
+.porcentaje-grande {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  input {
+    width: 110px;
+    font-family: var(--fuente-titulo);
+    font-size: 2.4rem;
+    text-align: center;
+    padding: 4px 8px;
+  }
+
+  span {
+    color: var(--texto-suave);
+  }
+}
+
+.mayores {
+  display: grid;
+  gap: 16px;
+}
+
+.fila-cupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px auto;
+  gap: 12px;
+  align-items: start;
+
+  .botones {
+    padding-top: 24px;
+  }
+}
+
+.lista-cupones {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--borde);
+
+  li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--borde);
+
+    &.vacio {
+      display: block;
+      color: var(--texto-tenue);
+    }
+  }
+}
+
+.porc {
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+  color: var(--dorado);
+}
+
+.etiqueta-campo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  letter-spacing: 0.02em;
+}
+
+.opciones-tipo {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+
+  // dentro de .campo, los label toman el estilo de rótulo: acá son opciones
+  label.check {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--texto);
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .cupones {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .fila-cupon {
+    grid-template-columns: 1fr 90px;
+
+    .botones {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+  }
+
+  .lista-cupones li {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+
+    .etiqueta {
+      display: none;
+    }
+  }
+}
