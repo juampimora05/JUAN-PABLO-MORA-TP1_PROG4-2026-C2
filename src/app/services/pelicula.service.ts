@@ -316,7 +316,9 @@ export class PeliculaService {
     return true;
   }
 
+  // =====================================
   // CARTELERA PÚBLICA: solo películas activas
+  // =====================================
   async obtenerActivas() {
     const { data, error } = await this.supabaseS.Supabase
       .from('peliculas')
@@ -347,13 +349,12 @@ export class PeliculaService {
     return data as IPelicula;
   }
 
-  // Ids de las películas ordenados de más a menos entradas vendidas
-  async obtenerMasVendidas(cantidad: number): Promise<number[]> {
+  // Ids de TODAS las películas con ventas, ordenados de más a menos entradas vendidas
+  async obtenerMasVendidas(): Promise<number[]> {
     const { data, error } = await this.supabaseS.Supabase
       .from('peliculas_ventas')
       .select('*')
-      .order('entradas', { ascending: false })
-      .limit(cantidad);
+      .order('entradas', { ascending: false });
 
     if (error) {
       console.log('Error al obtener más vendidas:', error.message);
