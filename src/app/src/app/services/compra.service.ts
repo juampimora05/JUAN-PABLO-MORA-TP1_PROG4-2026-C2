@@ -48,9 +48,7 @@ export interface IEscuchaButacas {
 export class CompraService {
   private supabaseS = inject(Supabase);
 
-  // =====================================
   // FUNCIÓN con su película y sala
-  // =====================================
   async obtenerFuncion(id: number): Promise<IFuncion | null> {
     const { data, error } = await this.supabaseS.Supabase.from('funciones')
       .select('*, peliculas(*), salas(id, nombre)')
@@ -79,9 +77,7 @@ export class CompraService {
     return new Set((data as { fila: string; numero: number }[]).map((b) => claveButaca(b.fila, b.numero)));
   }
 
-  // =====================================
   // CANDY BAR (productos activos, combos y categorías)
-  // =====================================
   async obtenerCandy() {
     const [productos, combos, categorias] = await Promise.all([
       this.supabaseS.Supabase.from('productos').select('*').eq('activo', true).order('precio'),
@@ -113,9 +109,7 @@ export class CompraService {
     return (data ?? []) as IRecompensa[];
   }
 
-  // =====================================
   // COMPRAR: una sola llamada a la función SQL atómica
-  // =====================================
   async comprar(datos: IDatosCompra): Promise<{ resultado?: IResultadoCompra; error?: string }> {
     const { data, error } = await this.supabaseS.Supabase.rpc('comprar_entradas', {
       p_funcion_id: datos.funcionId,
@@ -161,13 +155,6 @@ export class CompraService {
     return clave ? errores[clave] : 'No se pudo completar la compra. Intentá de nuevo.';
   }
 
-  /*
-    TIEMPO REAL (clase 06)
-    Un canal por función que escucha dos cosas:
-     1. postgres_changes: cuando alguien COMPRA o se LIBERA una butaca.
-     2. presence: qué butacas están ELIGIENDO otras personas en este momento
-        (sin comprar todavía). Cada navegador "publica" su selección con track().
-  */
   escucharButacas(funcionId: number, avisos: IEscuchaButacas) {
     const miClave = crypto.randomUUID();
 

@@ -12,12 +12,6 @@ export interface INotificacion {
   created_at: string;
 }
 
-/*
-  NOTIFICACIONES DENTRO DE LA APP (la campanita)
-  Las crea la base (cancelaciones, turnos de la lista de espera).
-  Llegan en tiempo real con postgres_changes, filtradas por usuario.
-  En la fase 12 la misma fila dispara además una notificación push.
-*/
 @Service()
 export class NotificacionService {
   private supabaseS = inject(Supabase);

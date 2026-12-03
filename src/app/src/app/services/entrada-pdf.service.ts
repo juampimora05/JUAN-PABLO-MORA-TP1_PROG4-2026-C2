@@ -12,13 +12,6 @@ export interface IEntradaParaPdf {
   candy: { nombre: string; cantidad: number }[];
 }
 
-/*
-  ENTRADA EN PDF (mail del 01/01: "les genere el pdf con los datos de la entrada y el QR")
-  - El QR lleva el id de la compra: el empleado lo escanea para validar.
-  - El mismo QR sirve para retirar el candy (mail del 30/01).
-  - El código corto se puede escribir a mano si falla el lector (mail del 06/02).
-  Librerías externas: qrcode (genera el QR) y jspdf (arma el PDF).
-*/
 @Service()
 export class EntradaPdfService {
   // Imagen del QR como data URL (para mostrarla en pantalla y en el PDF)
@@ -36,7 +29,7 @@ export class EntradaPdfService {
     // Ticket apaisado de 200 x 90 mm
     const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [90, 200] });
 
-    // ----- Papel de entrada -----
+    // Papel de entrada
     pdf.setFillColor(241, 233, 214);
     pdf.rect(0, 0, 200, 90, 'F');
 
@@ -51,7 +44,7 @@ export class EntradaPdfService {
     pdf.setFont('helvetica', 'normal');
     pdf.text('ENTRADA · ADMITE ' + butacas.length, 192, 9.5, { align: 'right' });
 
-    // ----- Datos de la función -----
+    // Datos de la función
     const inicio = new Date(funcion.inicio);
     const fecha = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).format(inicio);
     const hora = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(inicio);
@@ -98,7 +91,7 @@ export class EntradaPdfService {
     pdf.setFontSize(8);
     pdf.text(`Total pagado: $ ${compra.total.toLocaleString('es-AR')} · ${compra.nombre} · ${compra.email}`, 8, 85);
 
-    // ----- Talón con el QR -----
+    // Talón con el QR
     pdf.setLineDashPattern([2, 2], 0);
     pdf.setDrawColor(150, 140, 120);
     pdf.line(140, 16, 140, 88);

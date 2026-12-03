@@ -8,12 +8,6 @@ import { Mensajes } from '../../../services/mensajes.service';
 import { Icono } from '../../compartidos/icono/icono';
 import { NombreIcono } from '../../compartidos/icono/iconos';
 
-/*
-  PERFIL (layout con rutas hijas)
-  Arriba, el "carnet de socio" con puntos y crédito; abajo, las secciones.
-  Los puntos y el crédito salen del perfil (tabla usuarios), que se recarga
-  al entrar para que estén al día después de una compra.
-*/
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, CurrencyPipe, Icono],
   selector: 'app-perfil-layout',
@@ -41,9 +35,7 @@ export class PerfilLayout implements OnInit {
     await this.pushS.comprobar();
   }
 
-  // =====================================================
   // AVISOS PUSH EN ESTE DISPOSITIVO
-  // =====================================================
   async activarAvisos() {
     this.trabajando.set(true);
     const ok = await this.pushS.activar();

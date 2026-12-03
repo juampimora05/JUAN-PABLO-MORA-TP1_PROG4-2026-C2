@@ -68,9 +68,7 @@ export class Salas implements OnInit {
     this.vistaActual.set('lista');
   }
 
-  // =====================================
   // GUARDAR SALA
-  // =====================================
   async guardarSala(event: Event) {
     event.preventDefault();
 
@@ -93,9 +91,7 @@ export class Salas implements OnInit {
     }
   }
 
-  // =====================================
   // ACTIVAR / DESACTIVAR
-  // =====================================
   async toggleEstado(sala: ISala) {
     const resultado = await this.salaS.cambiarEstado(sala);
 
@@ -105,9 +101,7 @@ export class Salas implements OnInit {
     }
   }
 
-  // =====================================
   // ELIMINAR SALA (ahora con confirmación)
-  // =====================================
   async eliminar(sala: ISala) {
     if (!sala.id) return;
 

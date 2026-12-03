@@ -5,11 +5,6 @@ import { IMovimientoCredito } from '../../../interfaces/Promociones';
 import { Auth } from '../../../services/auth.service';
 import { PerfilService } from '../../../services/perfil.service';
 
-/*
-  CRÉDITO (K2)
-  El crédito se genera cuando se cancela una entrada o una función
-  y se usa como medio de pago en la próxima compra.
-*/
 @Component({
   imports: [CurrencyPipe, DatePipe],
   selector: 'app-mi-credito',

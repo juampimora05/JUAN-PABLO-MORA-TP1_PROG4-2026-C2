@@ -316,9 +316,7 @@ export class PeliculaService {
     return true;
   }
 
-  // =====================================
   // CARTELERA PÚBLICA: solo películas activas
-  // =====================================
   async obtenerActivas() {
     const { data, error } = await this.supabaseS.Supabase
       .from('peliculas')

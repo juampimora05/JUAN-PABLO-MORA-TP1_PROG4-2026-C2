@@ -30,12 +30,6 @@ export function diasEntre(desde: Date, hasta: Date): number {
   return Math.round((hasta.getTime() - desde.getTime()) / 86_400_000);
 }
 
-/*
-  Arma todos los horarios de una programación recurrente.
-  Ej: del 01/12 al 31/12, días [1, 2, 5] (lun, mar, vie), horas ['18:00']
-  -> todos los lunes, martes y viernes de diciembre a las 18:00
-  diasSemana usa getDay(): 0 = domingo, 1 = lunes ... 6 = sábado
-*/
 export function generarInicios(desde: string, hasta: string, diasSemana: number[], horas: string[]): Date[] {
   const inicios: Date[] = [];
   const fin = desdeTexto(hasta);

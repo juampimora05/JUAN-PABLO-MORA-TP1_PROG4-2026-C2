@@ -2,17 +2,11 @@ import { inject, Service } from '@angular/core';
 import { Supabase } from './supabase.service';
 import { ICupon, IRecompensa } from '../interfaces/Promociones';
 
-/*
-  PROMOCIONES (A1, A2, L2)
-  - Cupón de primera compra: hay uno solo, se edita su porcentaje.
-  - Cupones para mayores de 50: se crean, activan y borran.
-  - Recompensas: qué se canjea y cuántos puntos cuesta.
-*/
 @Service()
 export class PromocionService {
   private supabaseS = inject(Supabase);
 
-  // ---------- Cupones ----------
+  // Cupones
   async obtenerCupones(): Promise<ICupon[]> {
     const { data } = await this.supabaseS.Supabase.from('cupones').select('*').order('created_at');
     return (data ?? []) as ICupon[];
@@ -32,7 +26,7 @@ export class PromocionService {
     return !error;
   }
 
-  // ---------- Recompensas ----------
+  // Recompensas
   async obtenerRecompensas(): Promise<IRecompensa[]> {
     const { data } = await this.supabaseS.Supabase.from('recompensas')
       .select('*, productos(nombre)')

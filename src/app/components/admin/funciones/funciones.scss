@@ -2,7 +2,7 @@
   margin: 0 0 12px -10px;
 }
 
-/* ---------- Barra de herramientas ---------- */
+/* Barra de herramientas */
 .herramientas {
   display: flex;
   align-items: center;
@@ -35,7 +35,7 @@
   height: 38px;
 }
 
-/* ---------- Días ---------- */
+/* Días */
 .semana {
   display: flex;
   flex-direction: column;
@@ -84,7 +84,7 @@
   font-size: 0.85rem;
 }
 
-/* ---------- Una función ---------- */
+/* Una función */
 .funcion {
   display: grid;
   grid-template-columns: 90px 1fr 120px 150px 120px;
@@ -190,7 +190,7 @@
   gap: 6px;
 }
 
-/* ---------- Editar ---------- */
+/* Editar */
 .form-editar {
   display: flex;
   flex-direction: column;

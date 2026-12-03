@@ -21,13 +21,6 @@ import { DuracionPipe } from '../../../pipes/duracion-pipe';
 import { estaEstrenada, estadoVenta, normalizar, puedeComprarPorEdad } from '../../../utilidades/venta';
 import { EsperaService } from '../../../services/espera.service';
 
-/*
-  CARTELERA: "LA CABINA DE PROYECCIÓN"
-  - La pantalla proyecta la película que está "en el proyector".
-  - Las latas filtran el rollo por género.
-  - El rollo es la lista de películas: tocar un fotograma lo carga en el proyector.
-  - La tira de entradas muestra los horarios de la película proyectada.
-*/
 @Component({
   imports: [RouterLink, DatePipe, Icono, Estrellas, Fotograma, TiraEntradas, ImagenRespaldo, NavegacionTeclado, DuracionPipe],
   selector: 'app-home',
@@ -52,7 +45,7 @@ export class Home implements OnInit {
   alertas = signal(new Set<number>());
   cargando = signal(true);
 
-  // ---------- Listas calculadas (se actualizan solas) ----------
+  // Listas calculadas (se actualizan solas)
   enCartelera = computed(() => this.peliculas().filter((p) => estaEstrenada(p)));
   proximamente = computed(() => this.peliculas().filter((p) => !estaEstrenada(p)));
 
@@ -92,7 +85,7 @@ export class Home implements OnInit {
   // Película grande de arriba: la más vendida o la primera de la cartelera
   destacada = computed(() => this.top3()[0] ?? this.enCartelera()[0] ?? null);
 
-  // ---------- Proyector ----------
+  // Proyector
   // Id de la película que eligió el usuario (null = la destacada)
   idEnProyector = signal<number | null>(null);
   funcionesProyector = signal<IFuncion[]>([]);
@@ -133,7 +126,7 @@ export class Home implements OnInit {
     }
   }
 
-  // ---------- Proyector y rollo ----------
+  // Proyector y rollo
   rankingDe(peli: IPelicula): number | null {
     const posicion = this.top3().findIndex((p) => p.id === peli.id);
     return posicion >= 0 ? posicion + 1 : null;
@@ -169,7 +162,7 @@ export class Home implements OnInit {
     this.router.navigate(['/comprar', funcion.id]);
   }
 
-  // ---------- Filtros (latas) ----------
+  // Filtros (latas)
   alternarGenero(genero: string) {
     this.generosElegidos.update((actuales) =>
       actuales.includes(genero) ? actuales.filter((g) => g !== genero) : [...actuales, genero],
@@ -189,7 +182,7 @@ export class Home implements OnInit {
     this.busqueda.texto.set('');
   }
 
-  // ---------- Próximamente ----------
+  // Próximamente
   enPreventa(peli: IPelicula) {
     return estadoVenta(peli) === 'preventa';
   }

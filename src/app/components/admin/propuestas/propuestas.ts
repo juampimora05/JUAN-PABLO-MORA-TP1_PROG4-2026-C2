@@ -10,11 +10,6 @@ import { Icono } from '../../compartidos/icono/icono';
 
 type Filtro = 'pendiente' | 'aceptada' | 'rechazada' | 'todas';
 
-/*
-  PROPUESTAS DE PELÍCULAS (P9, A9)
-  Aceptar: marca la propuesta y abre "Nueva película" con el título y la descripción.
-  Rechazar: marca la propuesta. En los dos casos, la base avisa al cliente (trigger).
-*/
 @Component({
   imports: [DatePipe, Icono],
   selector: 'app-propuestas',

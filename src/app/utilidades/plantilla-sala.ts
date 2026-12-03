@@ -1,17 +1,5 @@
 import { TipoButaca } from '../interfaces/Compra';
 
-/*
-  PLANTILLA FIJA DE LAS SALAS (consigna: "la forma de nuestras salas es siempre la misma")
-
-  - 20 filas, de la A a la T.
-  - 3 bloques por fila separados por pasillos: 4 + 20 + 4 = 28 butacas.
-  - Filas J y K: adaptadas para personas con discapacidad, 2 + 10 + 2 = 14 butacas.
-  - Filas R, S y T: butacas VIP (precio más alto).
-
-  Capacidad total: 18 filas x 28 + 2 filas x 14 = 532 butacas.
-  Como la forma es siempre igual, no se guarda en la base: se genera acá.
-*/
-
 export interface IButaca {
   fila: string; // 'A' a 'T'
   numero: number; // 1 a 28 (en las accesibles, 1 a 14)

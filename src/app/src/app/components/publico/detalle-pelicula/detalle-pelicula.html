@@ -2,7 +2,7 @@
   <div class="cargando-pagina">Cargando...</div>
 } @else if (pelicula(); as peli) {
 
-  <!-- ========== CABECERA ========== -->
+  <!-- CABECERA -->
   <section class="cabecera">
     <img class="fondo" [src]="peli.imagen" alt="" aria-hidden="true" appImagenRespaldo>
 
@@ -68,7 +68,7 @@
 
   <main class="contenido">
 
-    <!-- ========== FUNCIONES ========== -->
+    <!-- FUNCIONES -->
     <section class="seccion">
       <h2 class="titulo-pagina">Tira de entradas</h2>
 
@@ -107,7 +107,7 @@
       }
     </section>
 
-    <!-- ========== RESEÑAS ========== -->
+    <!-- RESEÑAS -->
     <section class="seccion">
       <h2 class="titulo-pagina">El libro de la sala</h2>
 
@@ -143,7 +143,6 @@
           }
         </div>
 
-        <!-- Lista -->
         <!-- Las reseñas como firmas en el libro de la sala -->
         <div class="libro">
           @for (r of resenas(); track r.id) {

@@ -1,8 +1,6 @@
 <main class="cabina">
 
-  <!-- ===================================================== -->
-  <!-- 1. EL PROYECTOR Y LA PANTALLA                          -->
-  <!-- ===================================================== -->
+  <!-- 1. EL PROYECTOR Y LA PANTALLA -->
   <section class="proyeccion" aria-label="Película en el proyector">
     <div class="haz" aria-hidden="true"></div>
     <div class="lente">
@@ -14,8 +12,6 @@
       @if (cargando()) {
         <div class="pantalla-vacia">Calentando el proyector...</div>
       } @else {
-        <!-- El @for con una sola película hace que Angular redibuje el
-             contenido al cambiar de película: así se ve el "parpadeo" -->
         @for (peli of enProyector() ? [enProyector()!] : []; track peli.id) {
           <div class="proyectada">
             <img class="poster" [src]="peli.imagen" [alt]="'Póster de ' + peli.titulo" appImagenRespaldo>
@@ -61,9 +57,7 @@
     </div>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 2. LATAS DE PELÍCULA (filtro por género)               -->
-  <!-- ===================================================== -->
+  <!-- 2. LATAS DE PELÍCULA (filtro por género) -->
   <section class="seccion">
     <h2 class="rotulo-seccion">Latas de película · tocá una para filtrar el rollo</h2>
 
@@ -88,9 +82,7 @@
     </div>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 3. EL ROLLO                                            -->
-  <!-- ===================================================== -->
+  <!-- 3. EL ROLLO -->
   <section class="seccion">
     <div class="encabezado-rollo">
       <h2 class="rotulo-seccion">
@@ -141,9 +133,7 @@
     </div>
   </section>
 
-  <!-- ===================================================== -->
-  <!-- 4. TIRA DE ENTRADAS                                    -->
-  <!-- ===================================================== -->
+  <!-- 4. TIRA DE ENTRADAS -->
   @if (enProyector(); as peli) {
     <section class="seccion" id="tira">
       <div class="encabezado-rollo">
@@ -170,9 +160,7 @@
     </section>
   }
 
-  <!-- ===================================================== -->
-  <!-- 5. EN CAMINO (próximamente)                            -->
-  <!-- ===================================================== -->
+  <!-- 5. EN CAMINO (próximamente) -->
   @if (proximamente().length > 0) {
     <section class="seccion" id="en-camino">
       <h2 class="rotulo-seccion">En camino · latas cerradas</h2>

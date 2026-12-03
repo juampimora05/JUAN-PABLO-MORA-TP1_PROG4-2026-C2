@@ -3,7 +3,7 @@
 } @else if (funcion(); as f) {
 <main class="compra">
 
-  <!-- ===== Pasos ===== -->
+  <!-- Pasos -->
   <ol class="pasos" aria-label="Pasos de la compra">
     @for (p of pasos; track p.numero) {
       <li [class.actual]="paso() === p.numero" [class.hecho]="paso() > p.numero" [attr.aria-current]="paso() === p.numero ? 'step' : null">
@@ -22,9 +22,7 @@
   <div class="grilla" [class.final]="paso() === 4">
     <div class="principal">
 
-      <!-- ===================================================== -->
-      <!-- PASO 1: BUTACAS                                        -->
-      <!-- ===================================================== -->
+      <!-- PASO 1: BUTACAS -->
       @if (paso() === 1) {
         <section class="tarjeta">
           <div class="titulo-paso">
@@ -62,9 +60,7 @@
         </section>
       }
 
-      <!-- ===================================================== -->
-      <!-- PASO 2: CANDY                                          -->
-      <!-- ===================================================== -->
+      <!-- PASO 2: CANDY -->
       @if (paso() === 2) {
         <section class="tarjeta">
           <h1 class="titulo-pagina">¿Algo para la función?</h1>
@@ -127,9 +123,7 @@
         </section>
       }
 
-      <!-- ===================================================== -->
-      <!-- PASO 3: PAGO                                           -->
-      <!-- ===================================================== -->
+      <!-- PASO 3: PAGO -->
       @if (paso() === 3) {
         <section class="tarjeta">
           <h1 class="titulo-pagina">Tus datos y el pago</h1>
@@ -257,9 +251,7 @@
         </section>
       }
 
-      <!-- ===================================================== -->
-      <!-- PASO 4: LA ENTRADA                                     -->
-      <!-- ===================================================== -->
+      <!-- PASO 4: LA ENTRADA -->
       @if (paso() === 4 && resultado(); as r) {
         <section class="confirmacion">
           <h1 class="titulo-pagina">¡Tu entrada está lista!</h1>
@@ -329,9 +321,7 @@
       }
     </div>
 
-    <!-- ===================================================== -->
-    <!-- RESUMEN (siempre visible en los pasos 1 a 3)           -->
-    <!-- ===================================================== -->
+    <!-- RESUMEN (siempre visible en los pasos 1 a 3) -->
     @if (paso() < 4) {
       <aside class="tarjeta resumen">
         <div class="peli">

@@ -1,7 +1,3 @@
-// Íconos dibujados con trazos SVG (viewBox 24x24).
-// Cada ícono es una lista de "d" de <path>.
-// Así no usamos emojis ni librerías externas.
-
 // Ayudas para escribir círculos y rectángulos como path
 function circulo(cx: number, cy: number, r: number): string {
   return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;

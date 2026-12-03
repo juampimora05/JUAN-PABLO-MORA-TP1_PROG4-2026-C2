@@ -9,12 +9,6 @@ export interface IBarra {
   detalle?: string;
 }
 
-/*
-  GRÁFICO DE BARRAS hecho con HTML y CSS (sin librerías).
-  - vertical: una columna por día (facturación).
-  - horizontal: un ranking (películas más vistas, productos más vendidos).
-  El alto/ancho de cada barra es un porcentaje del valor máximo.
-*/
 @Component({
   selector: 'app-grafico-barras',
   templateUrl: './grafico-barras.html',

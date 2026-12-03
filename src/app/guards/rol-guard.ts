@@ -5,12 +5,6 @@ import { Auth } from '../services/auth.service';
 import { Mensajes } from '../services/mensajes.service';
 import { Permiso } from '../interfaces/Usuario';
 
-/*
-  Los roles son configurables (tabla "roles"): por eso los guards no preguntan
-  "¿es admin?" sino "¿su rol tiene este permiso?". El admin tiene todos.
-  De todas formas, la seguridad real está en la base (RLS con tiene_permiso()).
-*/
-
 // Panel de administración: alcanza con tener permiso para alguna sección
 export const adminGuard: CanActivateFn = async () => {
   const authS = inject(Auth);

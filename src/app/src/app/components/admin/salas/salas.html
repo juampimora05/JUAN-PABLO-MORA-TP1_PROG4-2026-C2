@@ -1,6 +1,4 @@
-<!-- ========================================== -->
-<!-- VISTA 1: LISTADO DE SALAS                  -->
-<!-- ========================================== -->
+<!-- VISTA 1: LISTADO DE SALAS -->
 @if (vistaActual() === 'lista') {
   <div class="encabezado-seccion">
     <div>
@@ -71,9 +69,7 @@
   </div>
 }
 
-<!-- ========================================== -->
-<!-- VISTA 2: FORMULARIO ALTA/EDICIÓN           -->
-<!-- ========================================== -->
+<!-- VISTA 2: FORMULARIO ALTA/EDICIÓN -->
 @if (vistaActual() === 'formulario') {
   <button type="button" class="btn btn-fantasma volver" (click)="volverALista()">
     <app-icono nombre="flecha-izq" [tamano]="16" />
@@ -110,9 +106,7 @@
   </form>
 }
 
-<!-- ========================================== -->
-<!-- VISTA 3: DISTRIBUCIÓN DE BUTACAS           -->
-<!-- ========================================== -->
+<!-- VISTA 3: DISTRIBUCIÓN DE BUTACAS -->
 @if (vistaActual() === 'mapa') {
   <button type="button" class="btn btn-fantasma volver" (click)="volverALista()">
     <app-icono nombre="flecha-izq" [tamano]="16" />

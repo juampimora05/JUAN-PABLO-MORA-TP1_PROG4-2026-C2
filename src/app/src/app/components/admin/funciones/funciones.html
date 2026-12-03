@@ -1,6 +1,4 @@
-<!-- ========================================== -->
-<!-- LISTADO SEMANAL                            -->
-<!-- ========================================== -->
+<!-- LISTADO SEMANAL -->
 @if (vista() === 'lista') {
   <div class="encabezado-seccion">
     <div>
@@ -109,9 +107,7 @@
   </div>
 }
 
-<!-- ========================================== -->
-<!-- PROGRAMAR (componente hijo)                -->
-<!-- ========================================== -->
+<!-- PROGRAMAR (componente hijo) -->
 @if (vista() === 'programar') {
   <button type="button" class="btn btn-fantasma volver" (click)="vista.set('lista')">
     <app-icono nombre="flecha-izq" [tamano]="16" />
@@ -129,9 +125,7 @@
   <app-programar-funciones (terminado)="alTerminarProgramacion()" />
 }
 
-<!-- ========================================== -->
-<!-- EDITAR UNA FUNCIÓN                         -->
-<!-- ========================================== -->
+<!-- EDITAR UNA FUNCIÓN -->
 @if (vista() === 'editar' && funcionEditada) {
   <button type="button" class="btn btn-fantasma volver" (click)="vista.set('lista')">
     <app-icono nombre="flecha-izq" [tamano]="16" />

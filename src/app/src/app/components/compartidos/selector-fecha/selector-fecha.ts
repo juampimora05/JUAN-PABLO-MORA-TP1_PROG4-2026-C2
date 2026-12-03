@@ -13,20 +13,6 @@ interface IDia {
 
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
-/*
-  SELECTOR DE FECHA PROPIO (reemplaza al <input type="date">)
-
-  - Se puede ESCRIBIR la fecha (DD/MM/AAAA): es lo más rápido.
-  - O elegirla en el calendario: tocando el año se ve una grilla de
-    12 años, tocando el mes una grilla de meses. Sin scroll.
-
-  Implementa ControlValueAccessor: es la "interfaz" que Angular usa para
-  conectar un componente propio con formControlName, igual que un input.
-  El valor que entrega al formulario es un string 'YYYY-MM-DD'.
-
-  Uso:
-  <app-selector-fecha formControlName="cumpleanos" vistaInicial="anios" [fechaMaxima]="hoy" />
-*/
 @Component({
   imports: [Icono],
   selector: 'app-selector-fecha',
@@ -53,7 +39,7 @@ const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', '
 export class SelectorFecha implements ControlValueAccessor, Validator {
   private elemento = inject(ElementRef);
 
-  // ---------- INPUTS ----------
+  // INPUTS
   vistaInicial = input<Vista>('dias');
   fechaMinima = input<string | null>(null);
   fechaMaxima = input<string | null>(null);
@@ -66,7 +52,7 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
   readonly nombresMeses = MESES;
   readonly diasSemana = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
 
-  // ---------- ESTADO (signals) ----------
+  // ESTADO (signals)
   abierto = signal(false);
   vista = signal<Vista>('dias');
   texto = signal(''); // lo que se ve escrito en el campo
@@ -102,11 +88,11 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
 
   hoy = this.aTexto(new Date());
 
-  // ---------- Funciones que Angular nos pasa ----------
+  // Funciones que Angular nos pasa
   private alCambiar: (valor: string) => void = () => {};
   private alTocar: () => void = () => {};
 
-  // ===== ControlValueAccessor =====
+  // ControlValueAccessor
 
   // Angular nos da un valor (ej: formulario.reset o setValue)
   writeValue(valor: string | null): void {
@@ -132,7 +118,7 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
     this.deshabilitado.set(estado);
   }
 
-  // ===== Validator =====
+  // Validator
   // Angular lo llama cada vez que cambia el valor
   validate(control: AbstractControl): ValidationErrors | null {
     const escrito = this.texto();
@@ -145,7 +131,7 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
     return null;
   }
 
-  // ===== Abrir / cerrar =====
+  // Abrir / cerrar
   alternar() {
     if (this.deshabilitado()) return;
 
@@ -180,7 +166,7 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
     }
   }
 
-  // ===== Escribir la fecha a mano =====
+  // Escribir la fecha a mano
   escribir(evento: Event) {
     const input = evento.target as HTMLInputElement;
 
@@ -217,7 +203,7 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
     this.alCambiar('');
   }
 
-  // ===== Navegación del calendario =====
+  // Navegación del calendario
   anterior() {
     if (this.vista() === 'anios') {
       this.anioVisible.update((a) => a - 12);
@@ -270,7 +256,7 @@ export class SelectorFecha implements ControlValueAccessor, Validator {
     if (cerrarPanel) this.cerrar();
   }
 
-  // ===== Ayudas =====
+  // Ayudas
   anioDeshabilitado(anio: number): boolean {
     const min = this.fechaMinima();
     const max = this.fechaMaxima();

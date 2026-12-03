@@ -67,7 +67,7 @@ export class Funciones implements OnInit {
 
   totalSemana = computed(() => this.dias().reduce((total, d) => total + d.funciones.length, 0));
 
-  // ---------- Edición de una función ----------
+  // Edición de una función
   funcionEditada: IFuncion | null = null;
 
   formEditar = new FormGroup({
@@ -92,7 +92,7 @@ export class Funciones implements OnInit {
     this.cargando.set(false);
   }
 
-  // ---------- Navegación por semanas ----------
+  // Navegación por semanas
   cambiarSemana(cantidad: number) {
     this.semana.update((lunes) => sumarDias(lunes, cantidad * 7));
     this.cargar();
@@ -124,7 +124,7 @@ export class Funciones implements OnInit {
     return new Date(funcion.inicio) < new Date();
   }
 
-  // ---------- Programar ----------
+  // Programar
   abrirProgramar() {
     this.vista.set('programar');
   }
@@ -134,7 +134,7 @@ export class Funciones implements OnInit {
     await this.cargar();
   }
 
-  // ---------- Editar ----------
+  // Editar
   abrirEditar(funcion: IFuncion) {
     this.funcionEditada = funcion;
     this.formEditar.setValue({
@@ -169,7 +169,7 @@ export class Funciones implements OnInit {
     }
   }
 
-  // ---------- Cancelar / eliminar ----------
+  // Cancelar / eliminar
   async cancelar(funcion: IFuncion) {
     const ocupacion = this.ocupacionDe(funcion);
     const vendidas = ocupacion.vendidas;

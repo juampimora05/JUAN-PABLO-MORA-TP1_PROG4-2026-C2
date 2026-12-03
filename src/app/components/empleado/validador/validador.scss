@@ -48,7 +48,7 @@
   gap: 24px;
 }
 
-/* ---------- Modos ---------- */
+/* Modos */
 .modos {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -84,7 +84,7 @@
   align-items: start;
 }
 
-/* ---------- Lectura ---------- */
+/* Lectura */
 .lectura {
   display: flex;
   flex-direction: column;
@@ -165,7 +165,7 @@
   clip: rect(0 0 0 0);
 }
 
-/* ---------- Resultado ---------- */
+/* Resultado */
 .estado-vacio {
   display: flex;
   flex-direction: column;
@@ -282,7 +282,7 @@ dd {
   }
 }
 
-/* ---------- Historial ---------- */
+/* Historial */
 .historial h2 {
   margin-bottom: 12px;
   font-size: 1.05rem;

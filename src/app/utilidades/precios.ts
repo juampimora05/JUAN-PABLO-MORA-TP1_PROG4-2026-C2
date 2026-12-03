@@ -5,11 +5,6 @@ import { ICupon, IRecompensa } from '../interfaces/Promociones';
 import { IButaca } from './plantilla-sala';
 import { estadoVenta } from './venta';
 
-/*
-  CÁLCULO DEL RESUMEN DE COMPRA (vista previa en pantalla)
-  Es la MISMA cuenta que hace la función SQL comprar_entradas().
-  La base vuelve a calcular todo al pagar: lo de acá es solo para mostrar.
-*/
 export interface ILineaResumen {
   concepto: string;
   cantidad: number;

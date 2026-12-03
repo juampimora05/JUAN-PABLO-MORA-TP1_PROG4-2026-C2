@@ -15,16 +15,6 @@ import { DuracionPipe } from '../../../../pipes/duracion-pipe';
 import { minimoUno, rangoDeFechas } from '../../../../validadores/validadores';
 import { DIAS_SEMANA, generarInicios, HORARIOS, hoyTexto } from '../../../../utilidades/fechas';
 
-/*
-  PROGRAMAR FUNCIONES (consigna del 06/02)
-  "Quiero que una película se proyecte los lunes, martes y viernes a las 18 hs.
-   La sala se asigna automáticamente."
-
-  1. El admin elige película, días de la semana, horarios y rango de fechas.
-  2. Angular arma la lista de horarios (generarInicios) y muestra cuántas funciones son.
-  3. La función SQL programar_funciones asigna la sala de cada una.
-  4. Se muestra el resultado: en qué sala quedó cada una o por qué no se pudo.
-*/
 @Component({
   imports: [ReactiveFormsModule, DatePipe, CurrencyPipe, ErrorCampo, Icono, SelectorFecha, DuracionPipe],
   selector: 'app-programar-funciones',
@@ -114,7 +104,7 @@ export class ProgramarFunciones implements OnInit, OnDestroy {
     this.inicios.set(generarInicios(desde, hasta, dias, horas));
   }
 
-  // ---------- Botones de selección (chips) ----------
+  // Botones de selección (chips)
   elegir<T>(control: FormControl<T>, valor: T) {
     control.setValue(valor);
   }
@@ -129,7 +119,7 @@ export class ProgramarFunciones implements OnInit, OnDestroy {
     this.formulario.controls.dias.setValue(this.diasSemana.map((d) => d.valor));
   }
 
-  // ---------- Guardar ----------
+  // Guardar
   async programar() {
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();

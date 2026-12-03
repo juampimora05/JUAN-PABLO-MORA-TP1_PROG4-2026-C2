@@ -1,12 +1,5 @@
 import { Directive, output } from '@angular/core';
 
-/*
-  DIRECTIVA PROPIA (clase 08)
-  Permite mover el rollo de películas con las flechas del teclado.
-  El elemento recibe el foco (tabindex) y avisa qué flecha se tocó.
-
-  Uso: <div appNavegacionTeclado (moverse)="avanzar($event)">
-*/
 @Directive({
   selector: '[appNavegacionTeclado]',
   host: {

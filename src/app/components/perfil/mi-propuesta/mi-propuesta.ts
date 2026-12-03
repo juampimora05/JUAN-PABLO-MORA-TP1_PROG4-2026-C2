@@ -10,11 +10,6 @@ import { ErrorCampo } from '../../compartidos/error-campo/error-campo';
 import { Icono } from '../../compartidos/icono/icono';
 import { sinEspaciosVacios } from '../../../validadores/validadores';
 
-/*
-  PROPONER UNA PELÍCULA (P8)
-  Una propuesta pendiente a la vez: el formulario se oculta mientras haya una
-  esperando respuesta. La base también lo controla (índice único parcial).
-*/
 @Component({
   imports: [ReactiveFormsModule, DatePipe, ErrorCampo, Icono],
   selector: 'app-mi-propuesta',

@@ -104,9 +104,7 @@ export class Peliculas implements OnInit, OnDestroy {
     precio_preventa.updateValueAndValidity();
   }
 
-  // ================================
   // CARGAR PELÍCULAS
-  // ================================
   async cargarPeliculas() {
     this.peliculas.set(await this.peliculaS.obtenerPeliculas());
   }
@@ -116,9 +114,7 @@ export class Peliculas implements OnInit, OnDestroy {
     return !!peli.fecha_estreno && peli.fecha_estreno > this.hoy;
   }
 
-  // ================================
   // GÉNEROS (casillas)
-  // ================================
   tieneGenero(genero: string) {
     return this.formulario.controls.genero.value?.includes(genero) ?? false;
   }
@@ -133,9 +129,7 @@ export class Peliculas implements OnInit, OnDestroy {
     control.markAsTouched();
   }
 
-  // ================================
   // ABRIR FORMULARIO PARA AGREGAR
-  // ================================
   abrirAgregar() {
     this.desdePropuesta.set(false);
     this.modoFormulario.set('agregar');
@@ -160,9 +154,7 @@ export class Peliculas implements OnInit, OnDestroy {
     this.vistaActual.set('formulario');
   }
 
-  // ================================
   // ABRIR FORMULARIO PARA EDITAR
-  // ================================
   abrirEditar(peli: IPelicula) {
     this.modoFormulario.set('editar');
     this.peliculaSeleccionada = peli;
@@ -190,9 +182,7 @@ export class Peliculas implements OnInit, OnDestroy {
     this.vistaActual.set('lista');
   }
 
-  // ================================
   // GUARDAR PELÍCULA
-  // ================================
   async guardarPelicula() {
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
@@ -211,7 +201,7 @@ export class Peliculas implements OnInit, OnDestroy {
     let urlImagen = datos.imagen || '';
     const imagenAnterior = this.peliculaSeleccionada?.imagen || '';
 
-    // ---------- SUBIR IMAGEN NUEVA ----------
+    // SUBIR IMAGEN NUEVA
     if (this.archivoImagen) {
       const url = await this.peliculaS.subirImagen(this.archivoImagen);
 
@@ -224,7 +214,7 @@ export class Peliculas implements OnInit, OnDestroy {
       urlImagen = url;
     }
 
-    // ---------- ARMAR OBJETO PELÍCULA ----------
+    // ARMAR OBJETO PELÍCULA
     const pelicula: IPelicula = {
       titulo: datos.titulo!.trim(),
       duracion: datos.duracion!,
@@ -239,7 +229,7 @@ export class Peliculas implements OnInit, OnDestroy {
       precio_preventa: datos.preventa_activa ? datos.precio_preventa : null,
     };
 
-    // ---------- AGREGAR ----------
+    // AGREGAR
     if (this.modoFormulario() === 'agregar') {
       const resultado = await this.peliculaS.agregarPelicula(pelicula);
 
@@ -253,7 +243,7 @@ export class Peliculas implements OnInit, OnDestroy {
       }
     }
 
-    // ---------- EDITAR ----------
+    // EDITAR
     if (this.modoFormulario() === 'editar' && this.peliculaSeleccionada) {
       pelicula.id = this.peliculaSeleccionada.id;
 
@@ -278,9 +268,7 @@ export class Peliculas implements OnInit, OnDestroy {
     this.guardando.set(false);
   }
 
-  // ================================
   // ACTIVAR / DESACTIVAR
-  // ================================
   async toggleEstado(peli: IPelicula) {
     const resultado = await this.peliculaS.cambiarEstado(peli);
 
@@ -290,9 +278,7 @@ export class Peliculas implements OnInit, OnDestroy {
     }
   }
 
-  // ================================
   // ELIMINAR PELÍCULA
-  // ================================
   async eliminar(peli: IPelicula) {
     if (!peli.id) return;
 
@@ -319,9 +305,7 @@ export class Peliculas implements OnInit, OnDestroy {
     }
   }
 
-  // ================================
   // SELECCIONAR IMAGEN
-  // ================================
   seleccionarImagen(event: Event) {
     const input = event.target as HTMLInputElement;
 

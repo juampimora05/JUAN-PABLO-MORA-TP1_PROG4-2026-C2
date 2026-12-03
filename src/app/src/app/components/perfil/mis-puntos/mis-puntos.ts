@@ -14,12 +14,6 @@ interface IMovimientoPuntos {
   puntos: number; // + ganados / - canjeados
 }
 
-/*
-  PUNTOS (L1, L3, L4, L5)
-  - Se gana 1 punto por cada peso pagado (lo calcula la base al comprar).
-  - Se canjean en el paso de pago de la compra.
-  - Son personales: no hay forma de pasarlos a otra cuenta (solo la base los modifica).
-*/
 @Component({
   imports: [DatePipe, RouterLink, Icono],
   selector: 'app-mis-puntos',

@@ -3,12 +3,6 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import IFuncion from '../../../interfaces/Funcion';
 import { resumenSala } from '../../../utilidades/plantilla-sala';
 
-/*
-  TIRA DE ENTRADAS TROQUELADAS
-  Cada horario es un ticket que se "arranca" para ir a comprar.
-  Se usa en la cartelera (horarios de la película en el proyector)
-  y en el detalle de la película.
-*/
 @Component({
   imports: [DatePipe, CurrencyPipe],
   selector: 'app-tira-entradas',

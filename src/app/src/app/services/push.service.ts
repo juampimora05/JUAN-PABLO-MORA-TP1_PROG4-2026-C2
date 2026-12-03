@@ -9,14 +9,6 @@ import { environment } from '../../environments/environment';
 
 export type EstadoPush = 'no-soportado' | 'bloqueado' | 'inactivo' | 'activo';
 
-/*
-  NOTIFICACIONES PUSH (clase 10)
-  1. SwPush.requestSubscription() pide permiso y crea la suscripción del navegador
-     con nuestra clave pública VAPID.
-  2. La guardamos en Supabase (tabla suscripciones_push) con el usuario logueado.
-  3. La Edge Function "notificar" usa esas suscripciones para mandar los avisos.
-  Solo funciona con el build de producción (el service worker no corre en ng serve).
-*/
 @Service()
 export class PushService {
   private swPush = inject(SwPush);

@@ -1,11 +1,6 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Icono } from '../icono/icono';
 
-/*
-  ESTRELLAS (reutilizable)
-  Mostrar:  <app-estrellas [valor]="4.3" />
-  Elegir:   <app-estrellas [valor]="puntaje()" [editable]="true" (cambio)="puntaje.set($event)" />
-*/
 @Component({
   imports: [Icono],
   selector: 'app-estrellas',

@@ -26,7 +26,6 @@
     }
   </section>
 
-  <!-- Secciones -->
   <nav class="secciones" aria-label="Secciones del perfil">
     @for (s of secciones; track s.ruta) {
       <a [routerLink]="s.ruta" routerLinkActive="activa" [routerLinkActiveOptions]="{ exact: s.exacta }">

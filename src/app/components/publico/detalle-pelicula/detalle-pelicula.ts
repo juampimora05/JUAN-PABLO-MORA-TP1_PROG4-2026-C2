@@ -57,7 +57,7 @@ export class DetallePelicula {
   cargando = signal(true);
   guardandoResena = signal(false);
 
-  // ---------- Datos calculados ----------
+  // Datos calculados
   estado = computed(() => (this.pelicula() ? estadoVenta(this.pelicula()!) : 'en-venta'));
   aperturaPreventa = computed(() => (this.pelicula() ? inicioPreventa(this.pelicula()!) : null));
   edadRequerida = computed(() => (this.pelicula() ? edadMinima(this.pelicula()!.clasificacion) : 0));
@@ -96,7 +96,7 @@ export class DetallePelicula {
     return this.dias().find((d) => d.clave === elegido)?.funciones ?? [];
   });
 
-  // ---------- Formulario de reseña ----------
+  // Formulario de reseña
   puntajeElegido = signal(0);
 
   formResena = new FormGroup({
@@ -127,7 +127,7 @@ export class DetallePelicula {
     this.cargando.set(false);
   }
 
-  // ---------- Funciones ----------
+  // Funciones
   vendidasDe(f: IFuncion) {
     return this.vendidas().get(f.id!) ?? 0;
   }
@@ -149,7 +149,7 @@ export class DetallePelicula {
     this.router.navigate(['/comprar', f.id]);
   }
 
-  // ---------- Reseñas ----------
+  // Reseñas
   private cargarMiResenaEnFormulario() {
     const mia = this.miResena();
     this.puntajeElegido.set(mia?.estrellas ?? 0);

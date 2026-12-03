@@ -8,11 +8,6 @@ import { CategoriasCandy } from './categorias-candy/categorias-candy';
 
 type Pestania = 'combos' | 'productos' | 'categorias';
 
-/*
-  CANDY BAR (admin)
-  El contenedor carga todo y se lo pasa a cada pestaña con input().
-  Cuando una pestaña guarda algo, avisa con output() y se recarga todo.
-*/
 @Component({
   imports: [CombosCandy, ProductosCandy, CategoriasCandy],
   selector: 'app-candybar',

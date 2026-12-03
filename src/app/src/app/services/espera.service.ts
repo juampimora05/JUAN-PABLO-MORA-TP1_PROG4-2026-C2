@@ -17,11 +17,6 @@ export interface IMiEspera {
   sala: string;
 }
 
-/*
-  LISTA DE ESPERA (K3-K5)
-  Todo pasa por funciones SQL: la base controla que la función esté agotada,
-  calcula la posición y reparte los turnos de 15 minutos.
-*/
 @Service()
 export class EsperaService {
   private supabaseS = inject(Supabase);

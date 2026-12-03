@@ -1,19 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { claveButaca, generarSala, IButaca } from '../../../utilidades/plantilla-sala';
 
-/*
-  MAPA DE BUTACAS REUTILIZABLE
-
-  En el admin:   <app-mapa-butacas />                       (solo mirar)
-  En la compra:  <app-mapa-butacas
-                    [seleccionable]="true"
-                    [ocupadas]="ocupadas()"
-                    [seleccionadas]="elegidas()"
-                    (alternar)="tocarButaca($event)" />
-
-  input()  = datos que recibe del componente padre
-  output() = evento que le avisa al padre (qué butaca se tocó)
-*/
 @Component({
   imports: [],
   selector: 'app-mapa-butacas',

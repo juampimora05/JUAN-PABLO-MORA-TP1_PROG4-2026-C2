@@ -3,7 +3,7 @@
   gap: 8px;
 }
 
-/* ---------- Rango ---------- */
+/* Rango */
 .rango {
   display: grid;
   gap: 14px;
@@ -44,7 +44,7 @@
   color: var(--error);
 }
 
-/* ---------- Totales ---------- */
+/* Totales */
 .totales {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -82,7 +82,7 @@
   }
 }
 
-/* ---------- Bloques ---------- */
+/* Bloques */
 .bloque {
   display: grid;
   grid-template-columns: minmax(0, 1fr); // el gráfico no puede ensanchar la tarjeta

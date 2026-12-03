@@ -11,11 +11,6 @@ import { ErrorCampo } from '../../compartidos/error-campo/error-campo';
 import { SECCIONES_ADMIN } from '../admin-secciones';
 import { soloLetras } from '../../../validadores/validadores';
 
-/*
-  ROLES Y PERMISOS (U6, A8)
-  Un rol es una lista de permisos: cada permiso abre una sección del admin
-  (o el validador de entradas). Las reglas de seguridad las controla la base.
-*/
 @Component({
   imports: [ReactiveFormsModule, Icono, ErrorCampo],
   selector: 'app-roles',
@@ -73,9 +68,7 @@ export class Roles implements OnInit {
     return this.usuarios().filter((u) => u.rol === rol).length;
   }
 
-  // =====================================================
   // PERMISOS DE UN ROL
-  // =====================================================
   permisosDe(rol: IRol): Permiso[] {
     if (rol.nombre === 'admin') return this.permisos.map((p) => p.valor);
     return this.cambios()[rol.nombre] ?? rol.permisos;
@@ -120,9 +113,7 @@ export class Roles implements OnInit {
     await this.cargar();
   }
 
-  // =====================================================
   // NUEVO ROL
-  // =====================================================
   alternarPermisoNuevo(permiso: Permiso) {
     this.permisosNuevo.update((p) => (p.includes(permiso) ? p.filter((x) => x !== permiso) : [...p, permiso]));
   }
@@ -149,9 +140,7 @@ export class Roles implements OnInit {
     await this.cargar();
   }
 
-  // =====================================================
   // ASIGNAR ROL A UN USUARIO
-  // =====================================================
   async cambiarRol(usuario: IPerfil, evento: Event) {
     const select = evento.target as HTMLSelectElement;
     const nuevo = select.value;

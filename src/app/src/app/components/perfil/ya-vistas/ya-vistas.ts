@@ -19,10 +19,6 @@ interface IPeliculaVista {
   veces: number;
 }
 
-/*
-  YA VISTAS: historial visual de las películas que el cliente ya vio,
-  con su calificación (que puede cambiar desde acá mismo).
-*/
 @Component({
   imports: [DatePipe, RouterLink, Estrellas, ImagenRespaldo, Icono],
   selector: 'app-ya-vistas',

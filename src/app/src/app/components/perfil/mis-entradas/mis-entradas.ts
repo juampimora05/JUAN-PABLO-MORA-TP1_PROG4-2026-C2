@@ -12,10 +12,6 @@ import { Confirmacion } from '../../../services/confirmacion.service';
 import { Mensajes } from '../../../services/mensajes.service';
 import { ImagenRespaldo } from '../../../directivas/imagen-respaldo';
 
-/*
-  MIS ENTRADAS: funciones que todavía no terminaron.
-  Desde acá se puede volver a ver el QR o bajar el PDF en cualquier momento.
-*/
 @Component({
   imports: [DatePipe, CurrencyPipe, RouterLink, Icono, ImagenRespaldo],
   selector: 'app-mis-entradas',
@@ -54,9 +50,7 @@ export class MisEntradas implements OnInit {
     if (perfil) this.compras.set(await this.perfilS.obtenerCompras(perfil.id));
   }
 
-  // =====================================================
   // CANCELAR (K1): hasta 2 horas antes y si no se usó
-  // =====================================================
   puedeCancelar(c: ICompra) {
     const limite = new Date(c.funciones!.inicio).getTime() - 2 * 60 * 60 * 1000;
     return !c.entrada_validada_en && !c.candy_entregado_en && Date.now() < limite;

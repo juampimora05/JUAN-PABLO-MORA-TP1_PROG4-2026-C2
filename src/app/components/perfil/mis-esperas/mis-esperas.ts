@@ -8,10 +8,6 @@ import { Confirmacion } from '../../../services/confirmacion.service';
 import { Icono } from '../../compartidos/icono/icono';
 import { ImagenRespaldo } from '../../../directivas/imagen-respaldo';
 
-/*
-  MIS LISTAS DE ESPERA (K5): en qué funciones agotadas estoy anotado y en qué posición.
-  Si me toca el turno, tengo 15 minutos para comprar (cuenta regresiva).
-*/
 @Component({
   imports: [DatePipe, RouterLink, Icono, ImagenRespaldo],
   selector: 'app-mis-esperas',

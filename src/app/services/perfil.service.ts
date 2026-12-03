@@ -5,13 +5,6 @@ import ICompra from '../interfaces/Compra';
 import { ICanje, IMovimientoCredito, IRecompensa } from '../interfaces/Promociones';
 import { IPropuesta, IResena } from '../interfaces/Comunidad';
 
-/*
-  PERFIL DEL CLIENTE
-  Todo lo que se lee acá está protegido por RLS: cada usuario ve SOLO lo suyo
-  (compras, canjes, movimientos de crédito, propuestas). Por eso no hace falta
-  filtrar por usuario_id para la seguridad, pero lo filtramos igual porque el
-  admin y el empleado también pueden leer compras de otros.
-*/
 @Service()
 export class PerfilService {
   private supabaseS = inject(Supabase);
@@ -37,9 +30,7 @@ export class PerfilService {
     return (data ?? []) as IResena[];
   }
 
-  // =====================================
   // CANCELAR UNA COMPRA (K1): hasta 2 horas antes, vuelve como crédito
-  // =====================================
   async cancelarCompra(compraId: string): Promise<{ credito?: number; error?: string }> {
     const { data, error } = await this.supabaseS.Supabase.rpc('cancelar_compra', { p_compra_id: compraId });
 
@@ -56,9 +47,7 @@ export class PerfilService {
     return { credito: Number(data) };
   }
 
-  // =====================================
   // PUNTOS
-  // =====================================
   async obtenerRecompensas(): Promise<IRecompensa[]> {
     const { data } = await this.supabaseS.Supabase.from('recompensas')
       .select('*, productos(nombre)')
@@ -75,9 +64,7 @@ export class PerfilService {
     return (data ?? []) as ICanje[];
   }
 
-  // =====================================
   // CRÉDITO
-  // =====================================
   async obtenerMovimientosCredito(usuarioId: string): Promise<IMovimientoCredito[]> {
     const { data } = await this.supabaseS.Supabase.from('movimientos_credito')
       .select('*')
@@ -86,9 +73,7 @@ export class PerfilService {
     return (data ?? []) as IMovimientoCredito[];
   }
 
-  // =====================================
   // PROPUESTAS (una pendiente a la vez: lo controla un índice único en la base)
-  // =====================================
   async obtenerPropuestas(usuarioId: string): Promise<IPropuesta[]> {
     const { data } = await this.supabaseS.Supabase.from('propuestas')
       .select('*')

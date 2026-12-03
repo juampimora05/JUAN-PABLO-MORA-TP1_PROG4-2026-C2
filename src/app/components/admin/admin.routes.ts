@@ -1,10 +1,6 @@
 import { Routes } from '@angular/router';
 import { permisoGuard } from '../../guards/rol-guard';
 
-/*
-  Cada sección pide el permiso de su rol (los roles se configuran en /admin/roles).
-  El adminGuard de app.routes.ts solo controla que pueda entrar a ALGUNA sección.
-*/
 const adminRoutes: Routes = [
   {
     // El layout (menú lateral + barra) envuelve a todas las páginas del admin

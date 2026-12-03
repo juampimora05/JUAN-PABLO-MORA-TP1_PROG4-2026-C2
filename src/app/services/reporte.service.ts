@@ -30,11 +30,6 @@ export interface ILog {
   usuarios: { nombre: string; apellido: string; rol: string } | null;
 }
 
-/*
-  REPORTES (A3, A5, A6, A7)
-  Las cuentas las hace la base (funciones SQL con permiso "reportes"):
-  Angular solo pide el rango de fechas y muestra el resultado.
-*/
 @Service()
 export class ReporteService {
   private supabaseS = inject(Supabase);
@@ -67,9 +62,7 @@ export class ReporteService {
     return data as IProductoVendido[];
   }
 
-  // =====================================
   // LOG DE ACTIVIDAD (paginado: de a 25)
-  // =====================================
   async actividad(pagina: number, accion: string, desde: string, hasta: string): Promise<{ filas: ILog[]; total: number }> {
     const porPagina = 25;
     let consulta = this.supabaseS.Supabase.from('log_actividad')

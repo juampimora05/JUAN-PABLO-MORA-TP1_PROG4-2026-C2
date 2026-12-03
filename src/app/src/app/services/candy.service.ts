@@ -16,9 +16,7 @@ export class CandyService {
     return this.supabaseS.Supabase;
   }
 
-  // =====================================
   // CATEGORÍAS
-  // =====================================
   async obtenerCategorias(): Promise<ICategoria[]> {
     const { data, error } = await this.sup.from('categorias').select('*').order('orden').order('nombre');
     if (error) console.log('Error al obtener categorías:', error.message);
@@ -42,9 +40,7 @@ export class CandyService {
     return !error;
   }
 
-  // =====================================
   // PRODUCTOS
-  // =====================================
   async obtenerProductos(): Promise<IProducto[]> {
     const { data, error } = await this.sup.from('productos').select('*').order('nombre');
     if (error) console.log('Error al obtener productos:', error.message);
@@ -80,9 +76,7 @@ export class CandyService {
     return !error;
   }
 
-  // =====================================
   // COMBOS (con sus productos)
-  // =====================================
   async obtenerCombos(): Promise<ICombo[]> {
     const { data, error } = await this.sup
       .from('combos')

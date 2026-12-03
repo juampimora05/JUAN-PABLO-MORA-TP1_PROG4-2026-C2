@@ -1,7 +1,7 @@
 @if (!resultados()) {
   <form class="grilla" [formGroup]="formulario" (ngSubmit)="programar()">
 
-    <!-- ========== COLUMNA IZQUIERDA: DATOS ========== -->
+    <!-- COLUMNA IZQUIERDA: DATOS -->
     <div class="columna">
 
       <section class="tarjeta seccion">
@@ -108,7 +108,7 @@
       </section>
     </div>
 
-    <!-- ========== COLUMNA DERECHA: VISTA PREVIA ========== -->
+    <!-- COLUMNA DERECHA: VISTA PREVIA -->
     <aside class="tarjeta vista-previa">
       <h3>Resumen</h3>
 
@@ -155,7 +155,7 @@
     </aside>
   </form>
 } @else {
-  <!-- ========== RESULTADO ========== -->
+  <!-- RESULTADO -->
   <div class="tarjeta resultado">
     <div class="resultado-encabezado">
       <div>

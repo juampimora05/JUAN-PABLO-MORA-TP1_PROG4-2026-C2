@@ -7,11 +7,6 @@ import { SelectorFecha } from '../../compartidos/selector-fecha/selector-fecha';
 import { Icono } from '../../compartidos/icono/icono';
 import { hoyTexto } from '../../../utilidades/fechas';
 
-/*
-  LOG DE ACTIVIDAD (A7)
-  Lo llenan triggers de la base: nadie lo escribe desde Angular, así no se puede "olvidar"
-  registrar algo ni falsificarlo. Acá solo se lee, con filtros y de a 25 filas.
-*/
 @Component({
   imports: [ReactiveFormsModule, DatePipe, SelectorFecha, Icono],
   selector: 'app-actividad',

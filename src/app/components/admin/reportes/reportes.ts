@@ -13,13 +13,6 @@ import { aTexto, desdeTexto, hoyTexto, inicioDeSemana, sumarDias } from '../../.
 
 type Periodo = 'semana' | 'mes';
 
-/*
-  REPORTES (A3-A6)
-  - Facturación y entradas por día en un rango (con gráfico y tabla).
-  - Exportar a PDF y Excel.
-  - Películas más vistas por semana o por mes (se navega con flechas).
-  - Productos del candy más vendidos en el rango.
-*/
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, GraficoBarras, SelectorFecha, Icono],
   selector: 'app-reportes',
@@ -33,7 +26,7 @@ export class Reportes implements OnInit {
 
   hoy = hoyTexto();
 
-  // ---------- Rango del reporte ----------
+  // Rango del reporte
   rango = new FormGroup(
     {
       desde: new FormControl(aTexto(sumarDias(new Date(), -13)), { nonNullable: true }),
@@ -90,7 +83,7 @@ export class Reportes implements OnInit {
     })),
   );
 
-  // ---------- Películas más vistas por semana / mes ----------
+  // Películas más vistas por semana / mes
   periodo = signal<Periodo>('semana');
   referencia = signal(new Date()); // una fecha dentro del período que se muestra
   peliculas = signal<IPeliculaVista[]>([]);
@@ -120,9 +113,7 @@ export class Reportes implements OnInit {
     await Promise.all([this.consultar(), this.cargarPeliculas()]);
   }
 
-  // =====================================================
   // RANGO
-  // =====================================================
   usarAtajo(dias: number) {
     this.rango.setValue({ desde: aTexto(sumarDias(new Date(), -(dias - 1))), hasta: hoyTexto() });
     this.consultar();
@@ -147,9 +138,7 @@ export class Reportes implements OnInit {
     this.cargando.set(false);
   }
 
-  // =====================================================
   // PELÍCULAS MÁS VISTAS
-  // =====================================================
   cambiarPeriodo(periodo: Periodo) {
     this.periodo.set(periodo);
     this.referencia.set(new Date());
@@ -175,9 +164,7 @@ export class Reportes implements OnInit {
     this.peliculas.set(await this.reporteS.peliculasMasVistas(aTexto(desde), aTexto(hasta)));
   }
 
-  // =====================================================
   // EXPORTAR (A4): incluye las películas del período elegido arriba
-  // =====================================================
   async exportar(formato: 'pdf' | 'excel') {
     this.exportando.set(formato);
     try {

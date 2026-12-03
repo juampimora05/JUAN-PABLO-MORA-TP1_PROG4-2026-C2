@@ -6,10 +6,6 @@ export interface IPropuestaAdmin extends IPropuesta {
   usuarios: { nombre: string; apellido: string; email: string } | null;
 }
 
-/*
-  PROPUESTAS DE PELÍCULAS (P9, A9)
-  Al responder, un trigger de la base avisa al cliente y deja el registro en el log.
-*/
 @Service()
 export class PropuestaService {
   private supabaseS = inject(Supabase);

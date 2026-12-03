@@ -22,7 +22,7 @@
   gap: 16px;
 }
 
-/* ---------- 1. Proyector y pantalla ---------- */
+/* 1. Proyector y pantalla */
 .proyeccion {
   position: relative;
   padding-top: 64px;
@@ -183,7 +183,7 @@
   50% { opacity: 0.7; }
 }
 
-/* ---------- 2. Latas ---------- */
+/* 2. Latas */
 .latas {
   display: flex;
   flex-wrap: wrap;
@@ -238,7 +238,7 @@
   line-height: 1.2;
 }
 
-/* ---------- 3. Rollo ---------- */
+/* 3. Rollo */
 .encabezado-rollo {
   display: flex;
   align-items: center;
@@ -311,7 +311,7 @@
   }
 }
 
-/* ---------- 4. Tira ---------- */
+/* 4. Tira */
 .aviso-tira {
   display: flex;
   align-items: center;
@@ -321,7 +321,7 @@
   font-size: 0.88rem;
 }
 
-/* ---------- 5. En camino ---------- */
+/* 5. En camino */
 .en-camino {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));

@@ -9,12 +9,6 @@ export interface IDatosReporte {
   productos: IProductoVendido[];
 }
 
-/*
-  EXPORTAR EL REPORTE (A4)
-  - PDF con jsPDF (la misma librería de las entradas).
-  - Excel (.xlsx real) con write-excel-file: chica y sin vulnerabilidades conocidas.
-  Las dos se cargan con import() dinámico: solo se descargan cuando se aprieta el botón.
-*/
 @Service()
 export class ReporteExportarService {
   // 'YYYY-MM-DD' -> 'DD/MM/YYYY'
@@ -43,9 +37,7 @@ export class ReporteExportarService {
     );
   }
 
-  // =====================================================
   // PDF
-  // =====================================================
   async pdf(datos: IDatosReporte) {
     const { jsPDF } = await import('jspdf');
     const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -152,9 +144,7 @@ export class ReporteExportarService {
     pdf.save(this.nombreArchivo(datos, 'pdf'));
   }
 
-  // =====================================================
   // EXCEL: una hoja por tabla
-  // =====================================================
   async excel(datos: IDatosReporte) {
     const { default: writeXlsxFile } = await import('write-excel-file/browser');
 

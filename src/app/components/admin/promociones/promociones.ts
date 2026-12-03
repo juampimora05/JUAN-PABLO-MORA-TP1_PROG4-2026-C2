@@ -10,12 +10,6 @@ import { Confirmacion } from '../../../services/confirmacion.service';
 import { Icono } from '../../compartidos/icono/icono';
 import { ErrorCampo } from '../../compartidos/error-campo/error-campo';
 
-/*
-  PROMOCIONES
-  - Cupón de primera compra (A1): uno solo, se cambia el porcentaje.
-  - Cupones para mayores de 50 (A2): la edad la controla la base al comprar.
-  - Recompensas del programa de puntos (L2).
-*/
 @Component({
   imports: [ReactiveFormsModule, Icono, ErrorCampo],
   selector: 'app-promociones',
@@ -35,7 +29,7 @@ export class Promociones implements OnInit {
   primeraCompra = computed(() => this.cupones().find((c) => c.tipo === 'primera_compra') ?? null);
   cuponesMayores = computed(() => this.cupones().filter((c) => c.tipo === 'mayores_50'));
 
-  // ---------- Formularios ----------
+  // Formularios
   formPrimera = new FormGroup({
     porcentaje: new FormControl<number | null>(null, [Validators.required, Validators.min(1), Validators.max(100)]),
     activo: new FormControl(true),
@@ -89,9 +83,7 @@ export class Promociones implements OnInit {
     if (primera) this.formPrimera.setValue({ porcentaje: Number(primera.porcentaje), activo: primera.activo });
   }
 
-  // =====================================================
   // CUPÓN DE PRIMERA COMPRA
-  // =====================================================
   async guardarPrimera() {
     const primera = this.primeraCompra();
     if (this.formPrimera.invalid || !primera) {
@@ -108,9 +100,7 @@ export class Promociones implements OnInit {
     }
   }
 
-  // =====================================================
   // CUPONES PARA MAYORES DE 50
-  // =====================================================
   editarCupon(c: ICupon) {
     this.cuponEditando.set(c.id!);
     this.formCupon.setValue({ nombre: c.nombre, porcentaje: Number(c.porcentaje), activo: c.activo });
@@ -159,9 +149,7 @@ export class Promociones implements OnInit {
     }
   }
 
-  // =====================================================
   // RECOMPENSAS
-  // =====================================================
   editarRecompensa(r: IRecompensa) {
     this.recompensaEditando.set(r.id!);
     this.formRecompensa.setValue({

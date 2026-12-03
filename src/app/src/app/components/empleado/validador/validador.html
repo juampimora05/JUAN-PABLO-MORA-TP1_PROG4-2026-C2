@@ -20,7 +20,7 @@
   </header>
 
   <main class="contenido">
-    <!-- ===== Modo ===== -->
+    <!-- Modo -->
     <div class="modos" role="tablist" aria-label="Qué se valida">
       <button role="tab" [attr.aria-selected]="modo() === 'sala'" [class.activo]="modo() === 'sala'" (click)="cambiarModo('sala')">
         <app-icono nombre="sala" [tamano]="20" />
@@ -33,7 +33,7 @@
     </div>
 
     <div class="grilla">
-      <!-- ===== Lectura ===== -->
+      <!-- Lectura -->
       <section class="tarjeta lectura">
         <h2>Escanear QR</h2>
 
@@ -73,7 +73,7 @@
         </form>
       </section>
 
-      <!-- ===== Resultado ===== -->
+      <!-- Resultado -->
       <section class="resultado" aria-live="assertive">
         @if (procesando() && !compra()) {
           <div class="tarjeta estado-vacio">Buscando la entrada...</div>
@@ -140,7 +140,7 @@
       </section>
     </div>
 
-    <!-- ===== Historial del turno ===== -->
+    <!-- Historial del turno -->
     @if (historial().length > 0) {
       <section class="historial">
         <h2>Últimas lecturas</h2>

@@ -1,23 +1,4 @@
-// =====================================================================
 // EDGE FUNCTION "notificar" (basada en la de la clase 10)
-//
-// Manda una notificación push a todos los dispositivos de UN usuario.
-// Se llama de dos formas:
-//
-//  1. Database Webhook (automático): cada vez que la base inserta una fila
-//     en "notificaciones", Supabase llama a esta función con esa fila.
-//     Viene con el header "x-webhook-secret" (lo configuramos nosotros).
-//
-//  2. Desde la app (botón "Probar aviso" del perfil): Angular la llama con
-//     HttpClient; el interceptor le agrega el token del usuario logueado.
-//     En ese caso se manda un aviso de prueba al mismo usuario.
-//
-// Secrets que hay que cargar en Supabase (Edge Functions > Secrets):
-//   VAPID_PUBLIC, VAPID_SECRET, VAPID_MAIL, WEBHOOK_SECRET
-// SUPABASE_URL y la clave secreta ya vienen cargados por Supabase.
-// Al crearla, desactivar "Verify JWT": el webhook no manda un token de usuario
-// (por eso usa WEBHOOK_SECRET) y la llamada de la app se valida acá con getUser().
-// =====================================================================
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 
@@ -60,7 +41,7 @@ Deno.serve(async (req) => {
   let aviso: IAviso;
 
   if (req.headers.get('x-webhook-secret')) {
-    // ---------- 1. Llamada del Database Webhook ----------
+    // 1. Llamada del Database Webhook
     if (req.headers.get('x-webhook-secret') !== WEBHOOK_SECRET) {
       return responder({ error: 'Webhook no autorizado' }, 401);
     }
@@ -70,7 +51,7 @@ Deno.serve(async (req) => {
     usuarioId = fila.usuario_id;
     aviso = { titulo: fila.titulo, mensaje: fila.mensaje, enlace: fila.enlace };
   } else {
-    // ---------- 2. Llamada desde la app (aviso de prueba) ----------
+    // 2. Llamada desde la app (aviso de prueba)
     const token = req.headers.get('Authorization')?.replace('Bearer ', '') ?? '';
     const { data, error } = await supabase.auth.getUser(token);
     if (error || !data.user) return responder({ error: 'Sesión inválida' }, 401);

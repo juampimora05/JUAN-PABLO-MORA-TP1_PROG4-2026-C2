@@ -6,9 +6,6 @@ export interface IPregunta {
   textoAceptar: string;
 }
 
-// Reemplaza a confirm(). Uso:
-//   const ok = await this.confirmacion.preguntar('¿Eliminar?', 'No se puede deshacer');
-//   if (!ok) return;
 @Service()
 export class Confirmacion {
   // Si tiene valor, el diálogo se muestra

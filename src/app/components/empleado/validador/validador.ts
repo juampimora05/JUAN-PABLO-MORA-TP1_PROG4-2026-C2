@@ -24,13 +24,6 @@ interface ILectorQr {
   resume(): void;
 }
 
-/*
-  VALIDADOR DE ENTRADAS (mail del 06/02)
-  - Modo "Sala" o "Candy bar": el mismo QR sirve para los dos, por separado.
-  - Lectura con la cámara (librería html5-qrcode) o código a mano.
-  - Primero se CONSULTA (se ven los datos) y después se VALIDA con un toque.
-  - La base garantiza que cada QR se use una sola vez por modo.
-*/
 @Component({
   imports: [ReactiveFormsModule, RouterLink, DatePipe, Icono],
   selector: 'app-validador',
@@ -75,9 +68,7 @@ export class Validador implements OnDestroy {
     this.limpiar();
   }
 
-  // =====================================
   // CÁMARA
-  // =====================================
   async encenderCamara() {
     this.errorCamara.set(null);
 
@@ -104,7 +95,6 @@ export class Validador implements OnDestroy {
       try {
         await this.lector.stop();
       } catch {
-        // ya estaba apagada
       }
     }
     this.camaraActiva.set(false);
@@ -116,9 +106,7 @@ export class Validador implements OnDestroy {
     this.consultar(texto);
   }
 
-  // =====================================
   // CÓDIGO A MANO
-  // =====================================
   buscarManual() {
     const control = this.formManual.controls.codigo;
     if (control.invalid) {
@@ -128,9 +116,7 @@ export class Validador implements OnDestroy {
     this.consultar(control.value!.trim());
   }
 
-  // =====================================
   // CONSULTAR Y VALIDAR
-  // =====================================
   private async consultar(codigo: string) {
     this.procesando.set(true);
     this.codigoLeido.set(codigo);

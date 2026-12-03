@@ -7,16 +7,6 @@ import { Cargando } from '../services/cargando.service';
 import { Mensajes } from '../services/mensajes.service';
 import { environment } from '../../environments/environment';
 
-/*
-  INTERCEPTOR (clase 09)
-  Se mete en el medio de TODAS las peticiones de HttpClient. Para las que van a
-  las Edge Functions de Supabase:
-   1. Agrega el token del usuario logueado (Authorization: Bearer ...) y la apikey.
-      Así cada llamada no tiene que acordarse de hacerlo.
-   2. Prende la barra de carga y la apaga al terminar (finalize).
-   3. Si falla, muestra un aviso en castellano.
-  La request original no se puede modificar: se hace una copia con clone().
-*/
 export const funcionesInterceptor: HttpInterceptorFn = (req, next) => {
   const urlFunciones = `${environment.SUPABASE_URL}/functions/v1/`;
 

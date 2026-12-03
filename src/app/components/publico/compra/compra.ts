@@ -26,14 +26,6 @@ type Paso = 1 | 2 | 3 | 4;
 
 const MAXIMO_BUTACAS = 10;
 
-/*
-  COMPRA DE ENTRADAS  (/comprar/:id)
-  1. Butacas: mapa en tiempo real (ocupadas y las que otros están eligiendo).
-  2. Candy: combos destacados y productos.
-  3. Pago: datos, cupón automático, crédito y tarjeta (simulada).
-  4. Entrada: QR en pantalla y PDF para descargar.
-  La compra real la hace la función SQL comprar_entradas() en una sola transacción.
-*/
 @Component({
   imports: [ReactiveFormsModule, RouterLink, DatePipe, CurrencyPipe, Icono, MapaButacas, ErrorCampo, SelectorFecha, ImagenRespaldo],
   selector: 'app-compra',
@@ -59,7 +51,7 @@ export class Compra implements OnInit, OnDestroy {
   readonly maximo = MAXIMO_BUTACAS;
   readonly hoy = hoyTexto();
 
-  // ---------- Estado ----------
+  // Estado
   cargando = signal(true);
   paso = signal<Paso>(1);
   funcion = signal<IFuncion | null>(null);
@@ -81,7 +73,7 @@ export class Compra implements OnInit, OnDestroy {
 
   private canal?: { publicarSeleccion: (claves: string[]) => void; cerrar: () => void };
 
-  // ---------- Calculados ----------
+  // Calculados
   pelicula = computed(() => this.funcion()?.peliculas ?? null);
   clavesElegidas = computed(() => new Set(this.elegidas().map((b) => claveButaca(b.fila, b.numero))));
   hayVip = computed(() => this.elegidas().some((b) => b.tipo === 'vip'));
@@ -105,7 +97,7 @@ export class Compra implements OnInit, OnDestroy {
     return aplicables.sort((a, b) => b.porcentaje - a.porcentaje)[0] ?? null;
   });
 
-  // ---------- Canje de puntos ----------
+  // Canje de puntos
   recompensaElegida = computed(() => this.recompensas().find((r) => r.id === this.recompensaId()) ?? null);
 
   // La entrada gratis necesita una entrada común que no esté dentro de un combo
@@ -158,7 +150,7 @@ export class Compra implements OnInit, OnDestroy {
 
   precioComun = computed(() => (this.funcion() && this.pelicula() ? precioComun(this.funcion()!, this.pelicula()!) : 0));
 
-  // ---------- Formularios ----------
+  // Formularios
   formDatos = new FormGroup({
     nombre: new FormControl('', [Validators.required, Validators.minLength(3)]),
     email: new FormControl('', [Validators.required, Validators.email]),
@@ -173,9 +165,7 @@ export class Compra implements OnInit, OnDestroy {
     cvv: new FormControl('', [Validators.required, digitosExactos(3)]),
   });
 
-  // =====================================================
   // INICIO
-  // =====================================================
   async ngOnInit() {
     const funcionId = Number(this.id());
 
@@ -249,9 +239,7 @@ export class Compra implements OnInit, OnDestroy {
     return null;
   }
 
-  // =====================================================
   // PASO 1: BUTACAS
-  // =====================================================
   tocarButaca(butaca: IButaca) {
     const clave = claveButaca(butaca.fila, butaca.numero);
 
@@ -280,9 +268,7 @@ export class Compra implements OnInit, OnDestroy {
     }
   }
 
-  // =====================================================
   // PASO 2: CANDY
-  // =====================================================
   cantidadProducto(p: IProducto) {
     return this.cantProductos().get(p.id!) ?? 0;
   }
@@ -322,9 +308,7 @@ export class Compra implements OnInit, OnDestroy {
     return [c.incluye_entrada ? '1 entrada común' : null, ...items].filter(Boolean).join(' + ');
   }
 
-  // =====================================================
   // NAVEGACIÓN ENTRE PASOS
-  // =====================================================
   irAPaso(paso: Paso) {
     if (paso >= 2 && this.elegidas().length === 0) {
       this.mensajes.error('Elegí al menos una butaca.');
@@ -338,7 +322,7 @@ export class Compra implements OnInit, OnDestroy {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // ---------- Formato de la tarjeta mientras se escribe ----------
+  // Formato de la tarjeta mientras se escribe
   formatearNumero(evento: Event) {
     const input = evento.target as HTMLInputElement;
     const digitos = input.value.replace(/\D/g, '').slice(0, 16);
@@ -352,9 +336,7 @@ export class Compra implements OnInit, OnDestroy {
     this.formTarjeta.controls.vencimiento.setValue(digitos.length > 2 ? `${digitos.slice(0, 2)}/${digitos.slice(2)}` : digitos);
   }
 
-  // =====================================================
   // PASO 3: PAGAR
-  // =====================================================
   async pagar() {
     const resumen = this.resumen();
     if (!resumen) return;
@@ -417,9 +399,7 @@ export class Compra implements OnInit, OnDestroy {
     if (this.authS.perfil()) await this.authS.recargarPerfil();
   }
 
-  // =====================================================
   // PASO 4: ENTRADA
-  // =====================================================
   candyComprado() {
     const items: { nombre: string; cantidad: number }[] = [];
     for (const c of this.combos()) if (this.cantidadCombo(c) > 0) items.push({ nombre: c.nombre, cantidad: this.cantidadCombo(c) });

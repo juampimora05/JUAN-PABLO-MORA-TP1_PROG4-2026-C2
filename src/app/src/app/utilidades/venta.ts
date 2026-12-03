@@ -2,13 +2,6 @@ import IPelicula, { Clasificacion } from '../interfaces/Pelicula';
 import { calcularEdad } from '../validadores/validadores';
 import { desdeTexto, hoyTexto, sumarDias, aTexto } from './fechas';
 
-/*
-  REGLAS DE VENTA DE UNA PELÍCULA (mail del 08/03)
-
-  - Sin fecha de estreno, o ya estrenada  -> se vende normal.
-  - Estreno futuro CON preventa           -> se vende desde 7 días antes, con precio de preventa.
-  - Estreno futuro SIN preventa            -> todavía no se vende ("Próximamente").
-*/
 export type EstadoVenta = 'en-venta' | 'preventa' | 'proximamente';
 
 export const DIAS_PREVENTA = 7;
@@ -32,7 +25,7 @@ export function estadoVenta(peli: IPelicula): EstadoVenta {
   return 'proximamente';
 }
 
-// ---------- Restricción de edad (mail del 12/02) ----------
+// Restricción de edad (mail del 12/02)
 export function edadMinima(clasificacion: Clasificacion): number {
   if (clasificacion === '+18') return 18;
   if (clasificacion === '+13') return 13;

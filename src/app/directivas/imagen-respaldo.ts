@@ -1,12 +1,5 @@
 import { Directive, ElementRef, inject, input } from '@angular/core';
 
-/*
-  DIRECTIVA PROPIA (clase 08)
-  Si la imagen no carga (URL rota, sin internet, póster borrado),
-  la reemplaza por una imagen de respaldo.
-
-  Uso: <img [src]="peli.imagen" appImagenRespaldo>
-*/
 @Directive({
   selector: 'img[appImagenRespaldo]',
   host: {

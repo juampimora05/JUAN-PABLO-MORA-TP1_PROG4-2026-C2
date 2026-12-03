@@ -2,12 +2,6 @@ import { inject, Service } from '@angular/core';
 import { Supabase } from './supabase.service';
 import { IPerfil, IRol } from '../interfaces/Usuario';
 
-/*
-  ROLES CONFIGURABLES (U6, A8)
-  La base controla las reglas (trigger controlar_roles):
-  el rol admin no se toca, los de sistema no se borran, un rol con usuarios no se borra
-  y nadie se cambia el rol a sí mismo.
-*/
 @Service()
 export class RolService {
   private supabaseS = inject(Supabase);

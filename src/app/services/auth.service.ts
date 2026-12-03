@@ -48,9 +48,7 @@ export class Auth {
     return this.permisos().includes(permiso);
   }
 
-  // =====================================
   // CARGAR PERFIL (lo usan los guards)
-  // =====================================
   async cargarPerfil(): Promise<IPerfil | null> {
     const { data: sesion } = await this.supabaseS.Supabase.auth.getSession();
     const usuario = sesion.session?.user;
@@ -88,11 +86,7 @@ export class Auth {
     return this.cargarPerfil();
   }
 
-  // =====================================
   // REGISTRO
-  // La fila en "usuarios" la crea un trigger en Supabase
-  // (ver supabase/01-roles-y-usuarios.sql)
-  // =====================================
   async registrar(usuario: IUsuario): Promise<boolean> {
     const { data, error } = await this.supabaseS.Supabase.auth.signUp({
       email: usuario.email,
@@ -126,9 +120,7 @@ export class Auth {
     return true;
   }
 
-  // =====================================
   // LOGIN
-  // =====================================
   async loguear(usuario: IUsuario): Promise<boolean> {
     const { error } = await this.supabaseS.Supabase.auth.signInWithPassword({
       email: usuario.email,
@@ -144,9 +136,7 @@ export class Auth {
     return true;
   }
 
-  // =====================================
   // CERRAR SESIÓN
-  // =====================================
   async cerrarSesion() {
     const { error } = await this.supabaseS.Supabase.auth.signOut();
 

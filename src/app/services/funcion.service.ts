@@ -42,9 +42,7 @@ export class FuncionService {
   private readonly columnas =
     '*, peliculas(id, titulo, duracion, imagen, clasificacion), salas(id, nombre)';
 
-  // =====================================
   // FUNCIONES ENTRE DOS FECHAS
-  // =====================================
   async obtenerFunciones(desde: Date, hasta: Date): Promise<IFuncion[]> {
     const { data, error } = await this.supabaseS.Supabase.from('funciones')
       .select(this.columnas)
@@ -60,9 +58,7 @@ export class FuncionService {
     return data as IFuncion[];
   }
 
-  // =====================================
   // PRÓXIMAS FUNCIONES DE UNA PELÍCULA (cartelera pública)
-  // =====================================
   async obtenerProximasDePelicula(peliculaId: number): Promise<IFuncion[]> {
     const { data, error } = await this.supabaseS.Supabase.from('funciones')
       .select(this.columnas)
@@ -79,12 +75,7 @@ export class FuncionService {
     return data as IFuncion[];
   }
 
-  // =====================================
   // OCUPACIÓN POR FUNCIÓN (vista funciones_ventas)
-  // vendidas: butacas compradas
-  // reservadas: butacas guardadas 15 minutos para alguien de la lista de espera
-  // en_espera: personas esperando lugar
-  // =====================================
   async obtenerOcupacion(ids: number[]): Promise<Map<number, IOcupacion>> {
     const ocupacion = new Map<number, IOcupacion>();
     if (ids.length === 0) return ocupacion;
@@ -113,10 +104,7 @@ export class FuncionService {
     return vendidas;
   }
 
-  // =====================================
   // PROGRAMAR (asignación automática de sala en la base)
-  // .rpc() llama a una función SQL de Supabase
-  // =====================================
   async programar(datos: IDatosProgramacion): Promise<IResultadoProgramacion[] | null> {
     const { data, error } = await this.supabaseS.Supabase.rpc('programar_funciones', {
       p_pelicula_id: datos.pelicula_id,
@@ -135,9 +123,7 @@ export class FuncionService {
     return data as IResultadoProgramacion[];
   }
 
-  // =====================================
   // EDITAR (formato, idioma y precios; el horario y la sala no se tocan)
-  // =====================================
   async editar(id: number, cambios: Pick<IFuncion, 'formato' | 'idioma' | 'precio' | 'precio_vip'>) {
     const { error } = await this.supabaseS.Supabase.from('funciones').update(cambios).eq('id', id);
 
@@ -149,10 +135,7 @@ export class FuncionService {
     return true;
   }
 
-  // =====================================
   // CANCELAR una función (F5): función SQL atómica.
-  // Todas las compras pasan a crédito, se liberan las butacas y se avisa.
-  // =====================================
   async cancelar(id: number, motivo: string | null = null): Promise<IResultadoCancelacion | null> {
     const { data, error } = await this.supabaseS.Supabase.rpc('cancelar_funcion', {
       p_funcion_id: id,
@@ -167,9 +150,7 @@ export class FuncionService {
     return data as IResultadoCancelacion;
   }
 
-  // =====================================
   // ELIMINAR (la base no deja si tiene compras)
-  // =====================================
   async eliminar(id: number) {
     const { error } = await this.supabaseS.Supabase.from('funciones').delete().eq('id', id);
 

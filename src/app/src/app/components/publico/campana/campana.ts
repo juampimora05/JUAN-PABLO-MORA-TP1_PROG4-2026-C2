@@ -6,11 +6,6 @@ import { Auth } from '../../../services/auth.service';
 import { INotificacion, NotificacionService } from '../../../services/notificacion.service';
 import { Icono } from '../../compartidos/icono/icono';
 
-/*
-  CAMPANITA DE NOTIFICACIONES (barra superior)
-  Muestra cuántas hay sin leer y, al abrirla, la lista.
-  Se cierra al hacer clic afuera (escuchamos los clics del documento con "host").
-*/
 @Component({
   imports: [DatePipe, Icono],
   selector: 'app-campana',

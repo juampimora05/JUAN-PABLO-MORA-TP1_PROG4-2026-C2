@@ -27,11 +27,6 @@ function productosValidos(): ValidatorFn {
   };
 }
 
-/*
-  COMBOS: "entrada + pochoclos + bebida a un precio fijo" (mail del 03/03)
-  La lista de productos del combo es un FormArray (clase 04): se agregan y
-  quitan filas, cada una un FormGroup con producto y cantidad.
-*/
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe, Icono, ErrorCampo],
   selector: 'app-combos-candy',
@@ -77,7 +72,7 @@ export class CombosCandy implements OnInit, OnDestroy {
     this.suscripcion?.unsubscribe();
   }
 
-  // ---------- FormArray ----------
+  // FormArray
   private nuevaFila(productoId: number | null = null, cantidad = 1): FilaCombo {
     return new FormGroup({
       producto_id: new FormControl<number | null>(productoId, Validators.required),
@@ -101,7 +96,7 @@ export class CombosCandy implements OnInit, OnDestroy {
     this.valorSuelto.set(total);
   }
 
-  // ---------- Abrir / guardar ----------
+  // Abrir / guardar
   abrirNuevo() {
     this.editandoId.set(null);
     this.items.clear();
@@ -158,7 +153,7 @@ export class CombosCandy implements OnInit, OnDestroy {
     }
   }
 
-  // ---------- Lista ----------
+  // Lista
   detalle(c: ICombo) {
     const items = (c.combo_productos ?? []).map((cp) => `${cp.cantidad} ${cp.productos?.nombre}`);
     return [c.incluye_entrada ? '1 entrada' : null, ...items].filter(Boolean).join(' + ');

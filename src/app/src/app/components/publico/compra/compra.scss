@@ -10,7 +10,7 @@
   padding: 28px 32px 64px;
 }
 
-/* ---------- Pasos ---------- */
+/* Pasos */
 .pasos {
   display: flex;
   gap: 8px;
@@ -62,7 +62,7 @@
   font-size: 0.8rem;
 }
 
-/* ---------- Grilla ---------- */
+/* Grilla */
 .principal {
   min-width: 0;
 }
@@ -150,7 +150,7 @@
   }
 }
 
-/* ---------- Candy ---------- */
+/* Candy */
 .combos,
 .productos {
   display: grid;
@@ -217,7 +217,7 @@
   }
 }
 
-/* ---------- Pago ---------- */
+/* Pago */
 .formulario {
   display: flex;
   flex-direction: column;
@@ -261,7 +261,7 @@
   font-size: 0.78rem;
 }
 
-/* ---------- Resumen ---------- */
+/* Resumen */
 .resumen {
   position: sticky;
   top: 88px;
@@ -368,7 +368,7 @@
   font-size: 0.82rem;
 }
 
-/* ---------- Canje de puntos ---------- */
+/* Canje de puntos */
 .canjes {
   display: grid;
   gap: 8px;
@@ -454,7 +454,7 @@
   color: var(--dorado);
 }
 
-/* ---------- Entrada final ---------- */
+/* Entrada final */
 .confirmacion {
   max-width: 820px;
   margin: 0 auto;
