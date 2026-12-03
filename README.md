@@ -1,5 +1,9 @@
 # Gran Sala
 
+CUENTA ADMIN
+Email: paredes@gmail.com
+Contraseña: Paredes5!
+
 Trabajo Práctico 1 de **Programación IV** (2026, 2.º cuatrimestre).
 
 **Alumno:** Juan Pablo Mora
