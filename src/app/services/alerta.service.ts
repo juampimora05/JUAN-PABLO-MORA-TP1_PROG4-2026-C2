@@ -36,4 +36,10 @@ export class AlertaService {
       .eq('usuario_id', usuarioId);
     return !error;
   }
+
+  // La cartelera la llama al abrirse (también los invitados): la base revisa si alguna
+  // película con alertas salió a la venta y si venció algún turno de lista de espera.
+  async procesarAvisos() {
+    await this.supabaseS.Supabase.rpc('procesar_avisos');
+  }
 }
